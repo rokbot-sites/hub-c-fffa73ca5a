@@ -1,0 +1,21 @@
+{
+  "name": "hub-c-fffa73ca5a",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  },
+  "vars": {
+    "BASE_DOMAIN": "accrepo.com"
+  },
+  "routes": [
+    {
+      "pattern": "fg-dashboard.accrepo.com",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": false
+}

@@ -1,0 +1,1 @@
+# 由 rokbot-mcp-site 服务端管理。保证 public/ 在 git 里存在（站点都删光时 Worker 也能发布）
