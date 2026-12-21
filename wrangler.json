@@ -15,6 +15,10 @@
     {
       "pattern": "fg-dashboard.accrepo.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "xiaohe-skill-test.accrepo.com",
+      "custom_domain": true
     }
   ],
   "workers_dev": false
