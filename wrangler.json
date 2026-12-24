@@ -17,6 +17,10 @@
       "custom_domain": true
     },
     {
+      "pattern": "workflow-editor-prototype.accrepo.com",
+      "custom_domain": true
+    },
+    {
       "pattern": "xiaohe-skill-test.accrepo.com",
       "custom_domain": true
     }
