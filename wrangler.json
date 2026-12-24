@@ -21,6 +21,10 @@
       "custom_domain": true
     },
     {
+      "pattern": "workflow-board-two-designs.accrepo.com",
+      "custom_domain": true
+    },
+    {
       "pattern": "workflow-editor-prototype.accrepo.com",
       "custom_domain": true
     },

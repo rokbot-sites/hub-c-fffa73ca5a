@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>工作流程实例看板 · 方向A 轨道为主</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-row">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m0 0H5v4m7-4h7v4"/></svg>
+        </span>
+        <h1>工作流程实例看板</h1>
+        <span class="demo-notice">示例数据，不是真实进度</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="工作项实例标签页" id="tabs"></nav>
+    </div>
+    <div class="info-strip" id="info-strip"></div>
+  </header>
+
+  <main class="workspace">
+    <section class="track-card" aria-label="流程进度">
+      <div class="track-head">
+        <div class="track-title-wrap">
+          <h2>流程节点进度</h2>
+          <span class="track-hint">点击任意节点查看详细执行参数</span>
+        </div>
+        <div class="legend" aria-label="节点状态图例">
+          <span class="legend-item"><span class="legend-swatch st-completed" aria-hidden="true">✓</span>已完成</span>
+          <span class="legend-item"><span class="legend-swatch st-in_progress" aria-hidden="true">▶</span>进行中</span>
+          <span class="legend-item"><span class="legend-swatch st-waiting" aria-hidden="true">!</span>等用户确认</span>
+          <span class="legend-item"><span class="legend-swatch st-pending" aria-hidden="true">○</span>未开始</span>
+        </div>
+      </div>
+      <div class="track-wrap">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="rail-progress" id="rail-progress" aria-hidden="true"></div>
+        <div class="track" id="track" role="list"></div>
+      </div>
+      <p class="end-notice" id="end-notice" hidden>示例数据已走到最后</p>
+    </section>
+
+    <section class="detail-card" aria-label="节点详情" id="detail-card">
+      <div class="detail-head">
+        <div class="detail-title-wrap">
+          <h3 id="detail-title">节点详情</h3>
+          <span class="selected-badge" id="selected-badge">当前选中</span>
+        </div>
+        <span class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> 方向键切换节点 · <kbd>Esc</kbd> 回到当前步</span>
+      </div>
+      <dl class="detail-grid" id="detail-grid"></dl>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
