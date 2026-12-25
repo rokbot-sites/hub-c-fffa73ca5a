@@ -21,6 +21,10 @@
       "custom_domain": true
     },
     {
+      "pattern": "flow-mgmt-overview.accrepo.com",
+      "custom_domain": true
+    },
+    {
       "pattern": "workflow-board-prototype.accrepo.com",
       "custom_domain": true
     },
