@@ -4,7 +4,7 @@
 window.FLOW_DATA = {
   // ===== 页头状态 =====
   header: {
-  "state": "里程碑 1、2、3、4 已完成。现在停下，等主公指示要不要开始里程碑 5（总验收）",
+  "state": "里程碑 1、2、3、4 已完成。里程碑 5（总验收）进行中",
   "title": "项目里程碑总览：工作流程管理第一期优化"
 },
   // ===== 总览 =====
@@ -188,13 +188,13 @@ window.FLOW_DATA = {
       {
         "href": "#m5",
         "name": "5. 总验收",
-        "status": "",
+        "status": "（进行中）",
         "who": "张良验收，韩信改",
         "items": "3 项",
         "time": "约 92 分钟",
-        "timeActual": "还没开始",
+        "timeActual": "进行中",
         "cost": "9.55 美元",
-        "costActual": "还没开始"
+        "costActual": "进行中"
       }
     ],
     "foot": [
@@ -1298,7 +1298,9 @@ window.FLOW_DATA = {
     }
   ],
   "progress": "<b>完成标准：</b>14 条验收标准逐条通过。",
-  "extra": [],
+  "extra": [
+    "主公 12 月 26 日同意加一项：在副本上演练“整套替换后再退回旧版”，韩信做，张良复核。没做完，第 14 条不算通过。这一项不在下面的预计里。"
+  ],
   "actual": null,
   "plan": {
     "title": "开工前的预计",
@@ -1308,9 +1310,9 @@ window.FLOW_DATA = {
         "items": [
           {
             "title": "5.1 总验收",
-            "status": "未开始",
-            "actualMin": "",
-            "actualCost": "",
+            "status": "进行中",
+            "actualMin": "刚开始",
+            "actualCost": "还没统计",
             "who": [
               {
                 "name": "张良",
