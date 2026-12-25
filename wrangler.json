@@ -14,6 +14,10 @@
   },
   "routes": [
     {
+      "pattern": "hub-c-fffa73ca5a.accrepo.com",
+      "custom_domain": true
+    },
+    {
       "pattern": "fg-dashboard.accrepo.com",
       "custom_domain": true
     },

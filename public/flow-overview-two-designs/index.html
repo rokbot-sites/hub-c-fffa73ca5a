@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目里程碑总览 · 两版优化稿</title>
+<style>
+  :root{--canvas:#f7f9fb;--surface:#fff;--line:#c6c6cd;--ink:#191c1e;--ink2:#45464d;--link:#1d4ed8;--ok:#006c4a;--ok-bg:#e6f7ef;--doing:#6e3900;--doing-bg:#ffdcc3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.65 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+  a{color:var(--link)}
+  a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px;border-radius:6px}
+  .wrap{max-width:960px;margin:0 auto;padding:44px 24px 60px}
+  h1{font-size:30px;font-weight:600;line-height:1.35;letter-spacing:-.01em;margin:0 0 8px}
+  .lead{color:var(--ink2);margin:0 0 10px}
+  .state{display:flex;gap:9px;align-items:flex-start;background:var(--doing-bg);color:#4a2500;border:1px solid #ffb77d;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;line-height:1.6;margin:16px 0 28px}
+  .state svg{flex:none;margin-top:3px}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+  .tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid transparent}
+  .tag.a{color:var(--ok);background:var(--ok-bg);border-color:#a7f3d0}
+  .tag.b{color:#1e40af;background:#eff6ff;border-color:#bfdbfe}
+  h2{font-size:20px;font-weight:600;line-height:1.4;margin:0}
+  .desc{color:var(--ink2);font-size:13.5px;margin:0;flex:1}
+  .go{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:9px 13px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600}
+  .go:hover{opacity:.9}
+  .go span{font-size:12px;font-weight:400;opacity:.85}
+  .note{color:var(--ink2);font-size:12.5px;line-height:1.7;margin:22px 0 0}
+  @media (max-width:720px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>项目里程碑总览 · 两版优化稿</h1>
+  <p class="lead">工作流程管理第一期优化。两版使用同一份内容源（data.js），只出优化稿，不改现有页面。</p>
+  <div class="state">
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r="1" fill="currentColor" stroke="none"/></svg>
+    <span>正在做里程碑 3：韩信写代码，张良同时写用例；两边都完成后停下，等主公指示。里程碑 1、2 已完成</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <span class="tag a">方向 A</span>
+      <h2>左侧导航的进度驾驶舱</h2>
+      <p class="desc">左侧固定竖向导航（总览 + 5 个里程碑，带状态）；首屏先看到现在做到哪、下一步等谁和三个总数；预计与实际用对比条；工作项是紧凑表格行，点开看详情，可全部展开。浅色、克制、信息密。</p>
+      <a class="go" id="go-a" href="a/index.html#overview">打开方向 A<span>6 个标签页</span></a>
+    </div>
+    <div class="card">
+      <span class="tag b">方向 B</span>
+      <h2>横向路线图</h2>
+      <p class="desc">顶部横向 5 段里程碑路线图兼作标签切换（当前里程碑醒目）；工作项是卡片，点卡片在右侧抽屉看详情（Esc 关闭）；里程碑 3 左右两条泳道并排体现同时进行。版式更舒展、大字号。</p>
+      <a class="go" id="go-b" href="b/index.html#overview">打开方向 B<span>6 个标签页</span></a>
+    </div>
+  </div>
+  <p class="note">地址 #overview、#m1～#m5 可直接打开对应标签页，浏览器前进后退可用，键盘方向键也可切换。从任一版返回入口或切到另一版时，会保留当前所在的标签页。</p>
+</div>
+<script>
+  (function () {
+    var h = (location.hash || '').replace(/^#/, '');
+    var ok = /^(overview|m[1-5])$/.test(h) ? h : 'overview';
+    var a = document.getElementById('go-a');
+    var b = document.getElementById('go-b');
+    if (a) { a.setAttribute('href', 'a/index.html#' + ok); }
+    if (b) { b.setAttribute('href', 'b/index.html#' + ok); }
+  })();
+</script>
+</body>
+</html>

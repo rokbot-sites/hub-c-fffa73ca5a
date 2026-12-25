@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>项目里程碑总览：工作流程管理第一期优化</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-top">
+    <div class="state-bar">
+      <span class="state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      </span>
+      <p id="header-state"></p>
+    </div>
+    <div class="version-links">
+      <a id="link-entry" class="version-link" href="../index.html#overview">入口页</a>
+      <a id="link-a" class="version-link" href="../a/index.html#overview">切换到 A 版（左侧导航）</a>
+    </div>
+  </div>
+  <div class="wrap header-title-wrap">
+    <h1 id="header-title"></h1>
+  </div>
+  <div class="wrap roadmap-wrap">
+    <div class="roadmap" id="roadmap" role="tablist" aria-label="里程碑横向路线图">
+      <a class="overview-tab" id="tab-overview" href="#overview" role="tab" aria-controls="overview" aria-selected="false">总览</a>
+      <div class="route" id="route-nodes"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><main class="main-card" id="main"></main></div>
+
+<footer class="wrap page-footer" id="footer"></footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="工作项详情" hidden></aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
