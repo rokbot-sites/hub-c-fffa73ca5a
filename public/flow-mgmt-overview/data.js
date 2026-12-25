@@ -31,12 +31,12 @@ window.FLOW_DATA = {
     },
     {
       "label": "到目前实际用时",
-      "value": "约 6.6 小时",
+      "value": "约 7.9 小时",
       "note": "里程碑 1～3 相加，不含两段之间的空档"
     },
     {
       "label": "到目前实际金额",
-      "value": "63.87 美元",
+      "value": "70.46 美元",
       "note": "不含前台费用"
     }
   ],
@@ -75,7 +75,7 @@ window.FLOW_DATA = {
         "num": "3",
         "name": "代码和用例",
         "minutes": "预计代码 347 分钟，用例 126 分钟",
-        "actual": "实际到 22:07 已用 171 分钟",
+        "actual": "实际到 23:25 已用 249 分钟",
         "bars": [
           {
             "who": "han",
@@ -170,9 +170,9 @@ window.FLOW_DATA = {
         "who": "韩信、张良，萧何 peer review",
         "items": "8 项",
         "time": "约 347 分钟",
-        "timeActual": "到 22:07 已用 171 分钟",
+        "timeActual": "到 23:25 已用 249 分钟",
         "cost": "26.70 美元",
-        "costActual": "已花 36.08 美元",
+        "costActual": "已花 42.67 美元",
         "actualNote": "还没做完"
       },
       {
@@ -204,9 +204,9 @@ window.FLOW_DATA = {
         "",
         "20 项",
         "约 13.7 小时",
-        "到目前约 6.6 小时",
+        "到目前约 7.9 小时",
         "约 60.25 美元",
-        "到目前 63.87 美元"
+        "到目前 70.46 美元"
       ]
     ]
   },
@@ -346,10 +346,6 @@ window.FLOW_DATA = {
                 "value": "更新后的系统设计、看板设计"
               },
               {
-                "label": "完成情况",
-                "value": "12 月 25 日已做完，4 处也已补完"
-              },
-              {
                 "label": "用什么模型",
                 "value": "Sonnet"
               }
@@ -381,10 +377,6 @@ window.FLOW_DATA = {
               {
                 "label": "做完交出",
                 "value": "评审通过的系统设计"
-              },
-              {
-                "label": "完成情况",
-                "value": "12 月 25 日已通过"
               },
               {
                 "label": "用什么模型",
@@ -537,10 +529,6 @@ window.FLOW_DATA = {
                 "value": "详细设计"
               },
               {
-                "label": "完成情况",
-                "value": "12 月 25 日已做完"
-              },
-              {
                 "label": "用什么模型",
                 "value": "Sonnet"
               }
@@ -572,10 +560,6 @@ window.FLOW_DATA = {
               {
                 "label": "做完交出",
                 "value": "评审通过的详细设计"
-              },
-              {
-                "label": "完成情况",
-                "value": "12 月 25 日已通过"
               },
               {
                 "label": "用什么模型",
@@ -637,7 +621,7 @@ window.FLOW_DATA = {
       "note": ""
     }
   ],
-  "progress": "<b>现在的进度（12 月 25 日 22:07）：</b>代码 6 项写完 3 项（3.1、3.2、3.3），正在写 3.4；3.3 的还原场景测试已补齐（补了 16 条，全过）。用例和脚本写了 83 个，前三次评审后通过；主公又加做评审，第 3 次复审后还剩 1 条，主公同意改完只复核这一处，已改好并通过。详细设计加做了第 3 次评审，没过，有 3 条必须改；主公同意现在改，已改好并复核通过。跟着设计改的 1 个用例也已复核通过。功能测试还没跑。<b>完成标准：</b>代码写完并通过单元测试，用例和脚本也过了 peer review。",
+  "progress": "<b>更新到 12 月 25 日 23:25。</b>每一项的状态、实际用时和金额，见下面的明细。功能测试还没跑。",
   "extra": [
     "写代码时发现设计要改：韩信改设计并直接告诉张良；涉及接口或验收标准的，由萧何报主公。"
   ],
@@ -646,12 +630,12 @@ window.FLOW_DATA = {
     "totals": [
       {
         "label": "实际用时",
-        "value": "171 分钟",
-        "note": "12 月 25 日 19:16 到 22:07，还没做完"
+        "value": "249 分钟",
+        "note": "12 月 25 日 19:16 到 23:25，还没做完"
       },
       {
         "label": "实际金额",
-        "value": "36.08 美元",
+        "value": "42.67 美元",
         "note": "不含前台费用"
       },
       {
@@ -671,9 +655,9 @@ window.FLOW_DATA = {
       "rows": [
         [
           "写代码",
-          "3.1～3.3",
-          "约 156 分钟",
-          "5.64 美元"
+          "3.1～3.6",
+          "约 240 分钟",
+          "12.23 美元"
         ],
         [
           "写用例和脚本",
@@ -699,11 +683,11 @@ window.FLOW_DATA = {
           "合计",
           "",
           "不相加（两边同时做）",
-          "36.08 美元"
+          "42.67 美元"
         ]
       ]
     },
-    "soft": "韩信、张良两边同时做，所以各行的用时不能相加，实际过了多久看上面的 171 分钟。金额各行四舍五入，相加会差 0.01 美元。"
+    "soft": "韩信、张良两边同时做，所以各行的用时不能相加，实际过了多久看上面的 249 分钟。3.6 用 DeepSeek 写，系统没有记到它的价格，所以没算进金额。各行四舍五入，相加会差 0.01 美元。"
   },
   "plan": {
     "title": "小工作项：预计和实际",
@@ -737,10 +721,6 @@ window.FLOW_DATA = {
                 "value": "改好的派活脚本和单元测试"
               },
               {
-                "label": "完成情况",
-                "value": "已做完"
-              },
-              {
                 "label": "用什么模型",
                 "value": "Sonnet"
               }
@@ -769,10 +749,6 @@ window.FLOW_DATA = {
               {
                 "label": "做完交出",
                 "value": "改好的开工交接脚本、流程管理脚本和单元测试"
-              },
-              {
-                "label": "完成情况",
-                "value": "已做完"
               },
               {
                 "label": "用什么模型",
@@ -807,10 +783,6 @@ window.FLOW_DATA = {
                 "value": "改好的开工交接脚本、提问脚本和单元测试"
               },
               {
-                "label": "完成情况",
-                "value": "已做完"
-              },
-              {
                 "label": "用什么模型",
                 "value": "Sonnet"
               }
@@ -819,9 +791,9 @@ window.FLOW_DATA = {
           },
           {
             "title": "3.4 审核脚本，并搬进技能包",
-            "status": "正在做",
-            "actualMin": "做完再填",
-            "actualCost": "做完再填",
+            "status": "已完成",
+            "actualMin": "约 40 分钟",
+            "actualCost": "约 3.00 美元",
             "who": [
               {
                 "name": "韩信",
@@ -842,10 +814,6 @@ window.FLOW_DATA = {
                 "value": "改好的审核脚本、技能包里的脚本和单元测试"
               },
               {
-                "label": "完成情况",
-                "value": "正在做"
-              },
-              {
                 "label": "用什么模型",
                 "value": "Sonnet"
               }
@@ -854,9 +822,9 @@ window.FLOW_DATA = {
           },
           {
             "title": "3.5 填写页面",
-            "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "status": "已完成",
+            "actualMin": "约 41 分钟",
+            "actualCost": "约 3.59 美元",
             "who": [
               {
                 "name": "韩信",
@@ -877,10 +845,6 @@ window.FLOW_DATA = {
                 "value": "改好的填写页面和测试"
               },
               {
-                "label": "完成情况",
-                "value": "未开始"
-              },
-              {
                 "label": "用什么模型",
                 "value": "Sonnet"
               }
@@ -889,9 +853,9 @@ window.FLOW_DATA = {
           },
           {
             "title": "3.6 技能包说明、审核标准和样例",
-            "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "status": "进行中",
+            "actualMin": "约 4 分钟",
+            "actualCost": "没记到",
             "who": [
               {
                 "name": "韩信",
@@ -909,10 +873,6 @@ window.FLOW_DATA = {
               {
                 "label": "做完交出",
                 "value": "技能包说明文件"
-              },
-              {
-                "label": "完成情况",
-                "value": "未开始"
               },
               {
                 "label": "用什么模型",
@@ -953,10 +913,6 @@ window.FLOW_DATA = {
                 "value": "用例、对照表、自动测试脚本"
               },
               {
-                "label": "完成情况",
-                "value": "已做完"
-              },
-              {
                 "label": "用什么模型",
                 "value": "Sonnet"
               }
@@ -988,10 +944,6 @@ window.FLOW_DATA = {
               {
                 "label": "做完交出",
                 "value": "定稿的用例和脚本"
-              },
-              {
-                "label": "完成情况",
-                "value": "已做完"
               },
               {
                 "label": "用什么模型",
@@ -1066,8 +1018,8 @@ window.FLOW_DATA = {
           {
             "title": "4.1 调通测试脚本",
             "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "actualMin": "",
+            "actualCost": "",
             "who": [
               {
                 "name": "张良",
@@ -1098,8 +1050,8 @@ window.FLOW_DATA = {
           {
             "title": "4.2 跑功能测试和全套测试",
             "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "actualMin": "",
+            "actualCost": "",
             "who": [
               {
                 "name": "张良",
@@ -1132,8 +1084,8 @@ window.FLOW_DATA = {
           {
             "title": "4.3 改没通过的地方",
             "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "actualMin": "",
+            "actualCost": "",
             "who": [
               {
                 "name": "韩信",
@@ -1169,8 +1121,8 @@ window.FLOW_DATA = {
           {
             "title": "4.4 联调",
             "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "actualMin": "",
+            "actualCost": "",
             "who": [
               {
                 "name": "韩信",
@@ -1202,8 +1154,8 @@ window.FLOW_DATA = {
           {
             "title": "4.5 更新说明文档",
             "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "actualMin": "",
+            "actualCost": "",
             "who": [
               {
                 "name": "韩信",
@@ -1295,8 +1247,8 @@ window.FLOW_DATA = {
           {
             "title": "5.1 总验收",
             "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "actualMin": "",
+            "actualCost": "",
             "who": [
               {
                 "name": "张良",
@@ -1328,8 +1280,8 @@ window.FLOW_DATA = {
           {
             "title": "5.2 改没通过的地方，再复验",
             "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "actualMin": "",
+            "actualCost": "",
             "who": [
               {
                 "name": "韩信",
@@ -1364,8 +1316,8 @@ window.FLOW_DATA = {
           {
             "title": "5.3 告诉全队有这个技能包",
             "status": "未开始",
-            "actualMin": "还没开始",
-            "actualCost": "还没开始",
+            "actualMin": "",
+            "actualCost": "",
             "who": [
               {
                 "name": "韩信",

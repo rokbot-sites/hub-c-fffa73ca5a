@@ -69,18 +69,31 @@
     }).join('');
   }
 
+  // 明细：已完成写实际；进行中写已进行、已花；未开始只写预计
   function itemHtml(it) {
-    var detail = '<ul>' + it.bullets.map(function (b) { return '<li>' + rich(b) + '</li>'; }).join('') + '</ul>' +
-      '<dl class="meta">' + it.meta.map(function (m) {
+    var done = it.status === '已完成', doing = it.status === '进行中';
+    var minWord = done ? '实际' : '已进行', costWord = done ? '实际' : '已花';
+    var facts = [{ label: '当前状态', value: it.status }];
+    if (done || doing) {
+      facts.push({ label: done ? '实际用时' : '已进行', value: it.actualMin });
+      facts.push({ label: done ? '实际金额' : '已花', value: it.actualCost });
+    }
+    facts.push({ label: '预计用时', value: it.minutes }, { label: '预计金额', value: it.cost });
+    var detail = '<dl class="meta">' + facts.concat(it.meta).map(function (m) {
         return '<div><dt>' + esc(m.label) + '</dt><dd>' + esc(m.value) + '</dd></div>';
       }).join('') + '</dl>' +
+      '<ul>' + it.bullets.map(function (b) { return '<li>' + rich(b) + '</li>'; }).join('') + '</ul>' +
       (it.set ? '<p class="set">' + rich(it.set) + '</p>' : '');
+    function cell(cls, est, word, act) {
+      return '<span class="' + cls + '"><span>预计 ' + esc(est) + '</span>' +
+        (done || doing ? '<b>' + word + ' ' + esc(act) + '</b>' : '') + '</span>';
+    }
     return '<div class="item-row">' +
       '<div class="item-summary" role="button" tabindex="0" aria-expanded="false">' +
         '<span class="item-title">' + esc(it.title) + ' ' + tagHtml(it.status).html + '</span>' +
         '<span class="item-who">' + whoHtml(it.who) + '</span>' +
-        '<span class="item-min"><span>预计 ' + esc(it.minutes) + '</span><b>实际 ' + esc(it.actualMin) + '</b></span>' +
-        '<span class="item-cost"><span>预计 ' + esc(it.cost) + '</span><b>实际 ' + esc(it.actualCost) + '</b></span>' +
+        cell('item-min', it.minutes, minWord, it.actualMin) +
+        cell('item-cost', it.cost, costWord, it.actualCost) +
         ICON.chevron +
       '</div>' +
       '<div class="item-detail" hidden>' + detail + '</div>' +
