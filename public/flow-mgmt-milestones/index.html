@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>工作流程管理第一期优化：里程碑和工作事项</title>
+<style>
+:root{--ink:#17242b;--soft:#52636c;--line:#d3dcdf;--bg:#f3f6f6;--card:#fff;
+--han:#1f5f8b;--han-bg:#e3eef6;--zhang:#2b6e4f;--zhang-bg:#e2f0e8;--xiao:#6a4c86;--xiao-bg:#eee7f4;--boss:#a4480f;--boss-bg:#fdeee0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:960px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.25;margin:0 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.35;margin:0}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:0 0 12px}
+.lead{color:var(--soft);max-width:42em}
+.state{display:inline-block;background:var(--boss-bg);color:var(--boss);font-weight:700;padding:4px 12px;border-radius:4px;margin-bottom:18px}
+.totals{display:flex;flex-wrap:wrap;gap:12px 48px;margin:28px 0 36px}
+.totals dt{color:var(--soft);font-size:14px}
+.totals dd{margin:0;font-size:28px;font-weight:700;line-height:1.3}
+.totals small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+.track{display:grid;grid-template-columns:88fr 95fr 347fr 200fr 92fr;gap:3px;margin:14px 0 12px}
+.track a{display:block;min-width:0;color:inherit;text-decoration:none;font-size:14px;line-height:1.4}
+.track b{display:block;font-size:18px}
+.bar{height:26px;border-radius:3px;margin-bottom:3px;background:var(--han)}
+.bar.z{background:var(--zhang)}
+.bar.short{width:36.3%}
+.track span{color:var(--soft)}
+a:focus-visible{outline:3px solid var(--boss);outline-offset:3px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;border-top:0}
+td:nth-child(n+4),th:nth-child(n+4){text-align:right;white-space:nowrap;padding-right:0;padding-left:16px}
+tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+.ms{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:26px 24px;margin-top:20px;scroll-margin-top:16px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-bottom:14px}
+.head span{color:var(--soft);font-size:15px}
+ol,ul{margin:0;padding-left:1.5em}
+li{margin:5px 0}
+.who{font-weight:700;padding:1px 7px;border-radius:3px;white-space:nowrap}
+.h{color:var(--han);background:var(--han-bg)}.z{color:var(--zhang)}.who.z{background:var(--zhang-bg)}
+.x{color:var(--xiao);background:var(--xiao-bg)}.m{color:var(--boss);background:var(--boss-bg)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.done,.wait{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.wait{color:var(--boss)}
+section.plain{margin-top:44px}
+section.plain h2{margin-bottom:12px}
+footer{margin-top:44px;color:var(--soft);font-size:14px}
+@media(max-width:700px){main{padding-top:32px}.lanes{grid-template-columns:1fr}.ms,.plan{padding:20px 16px}.track span{display:none}.totals{gap:16px 32px}}
+@media print{body{background:#fff}.ms{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="state">还没开工，等主公指示</div>
+<h1>工作流程管理第一期优化：里程碑和工作事项</h1>
+<p class="lead">先定系统设计，再定详细设计，然后写代码和写测试用例同时进行，最后做功能测试和总验收。时间和费用都是推算，每处评审和退改先按 1 轮算。</p>
+<dl class="totals">
+<div><dt>从开工到做完</dt><dd>约 13.7 小时<small>不含等主公答复和正式上线</small></dd></div>
+<div><dt>费用</dt><dd>约 60.25 美元<small>可能 41～95 美元，不含韩信、张良、萧何自己对话的费用</small></dd></div>
+</dl>
+</header>
+
+<div class="plan">
+<h2>时间怎么排</h2>
+<nav class="track" aria-label="五个里程碑，色条长短按用时比例">
+<a href="#m1"><div class="bar"></div><b>1</b>系统设计<br><span>88 分钟</span></a>
+<a href="#m2"><div class="bar"></div><b>2</b>详细设计<br><span>95 分钟</span></a>
+<a href="#m3"><div class="bar"></div><div class="bar z short"></div><b>3</b>写代码，同时写用例<br><span>代码 347 分钟，用例和脚本 126 分钟</span></a>
+<a href="#m4"><div class="bar z"></div><b>4</b>功能测试<br><span>200 分钟</span></a>
+<a href="#m5"><div class="bar z"></div><b>5</b>总验收<br><span>92 分钟</span></a>
+</nav>
+<div class="key"><span><i style="background:var(--han)"></i>韩信主做</span><span><i style="background:var(--zhang)"></i>张良主做</span><span>色条越长，用时越久</span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="里程碑总览表">
+<table>
+<thead><tr><th>里程碑</th><th>谁做</th><th>做到什么算完成</th><th>用时</th><th>费用</th></tr></thead>
+<tbody>
+<tr><td>1. 系统设计</td><td>韩信写，张良评审</td><td>张良评审通过</td><td>88 分钟</td><td>7.70 美元</td></tr>
+<tr><td>2. 详细设计</td><td>韩信写，张良评审</td><td>张良评审通过</td><td>95 分钟</td><td>8.70 美元</td></tr>
+<tr><td>3. 写代码，同时写用例</td><td>韩信、张良，萧何 peer review</td><td>单元测试通过，用例和脚本定稿</td><td>约 347 分钟</td><td>26.70 美元</td></tr>
+<tr><td>4. 功能测试</td><td>张良测，韩信改</td><td>功能测试和联调通过，说明文档改好</td><td>200 分钟</td><td>7.60 美元</td></tr>
+<tr><td>5. 总验收</td><td>张良</td><td>14 条验收标准逐条通过</td><td>92 分钟</td><td>9.55 美元</td></tr>
+</tbody>
+<tfoot><tr><td>合计</td><td></td><td></td><td>约 13.7 小时</td><td>约 60.25 美元</td></tr></tfoot>
+</table>
+</div>
+</div>
+
+<article class="ms" id="m1">
+<div class="head"><h2>里程碑 1：系统设计</h2><span>88 分钟，7.70 美元</span></div>
+<ol>
+<li><b class="who h">韩信</b> 按优化说明 v6 更新现有的系统设计，不从头写；看板设计一起更新。</li>
+<li><b class="who h">韩信</b> 写清整体怎么改、数据和接口格式、各部分怎么配合。</li>
+<li><b class="who z">张良</b> 用 Opus 评审，只找缺口、提修改意见；韩信改，张良复看。</li>
+</ol>
+<p class="done"><b>完成标准：</b>张良评审通过。</p>
+</article>
+
+<article class="ms" id="m2">
+<div class="head"><h2>里程碑 2：详细设计</h2><span>95 分钟，8.70 美元</span></div>
+<ol>
+<li><b class="who h">韩信</b> 依据系统设计、v6 说明和 14 条验收标准来写。</li>
+<li><b class="who h">韩信</b> 写清改哪个文件、哪个函数，现在怎样、改成怎样，以及字段名、报错文字和先后顺序。不重抄系统设计，不逐行写代码。</li>
+<li><b class="who z">张良</b> 用 Opus 评审，已通过的内容不再审；韩信改，张良复看。</li>
+</ol>
+<p class="done"><b>完成标准：</b>张良评审通过。</p>
+<p class="wait"><b>待定：</b>韩信写和改这两份设计，用不用 Sonnet。建议用。</p>
+</article>
+
+<article class="ms" id="m3">
+<div class="head"><h2>里程碑 3：写代码，同时写用例</h2><span>约 347 分钟，26.70 美元</span></div>
+<div class="lanes">
+<section>
+<h3><b class="who h">韩信</b> 写代码和单元测试</h3>
+<p>每块改完，都要通过相关的小测试。</p>
+<ol>
+<li>派活时登记属于哪个流程、哪一步；同时做自动数上限、和规则库脱钩。</li>
+<li>开工和退回的规则，包括“批准方案”这道关。</li>
+<li>审核脚本，并把 flow_change.py 搬进技能包。</li>
+<li>填写页面。</li>
+<li>写技能包说明、审核标准和样例。</li>
+</ol>
+</section>
+<section>
+<h3><b class="who z">张良</b> 写功能测试用例和自动测试脚本</h3>
+<ol>
+<li>对照详细设计、v6 说明和 14 条验收标准来写。</li>
+<li>附一张和 14 条验收标准的对照表，每条至少一个用例。</li>
+<li><b class="who x">萧何</b> 做 peer review，只提缺口和建议；张良改。</li>
+</ol>
+</section>
+</div>
+<p class="done"><b>写代码时发现设计要改：</b>韩信改设计并直接告诉张良；涉及接口或验收标准的，由萧何报主公。</p>
+<p class="done"><b>完成标准：</b>代码写完并通过单元测试，用例和脚本也过了 peer review。</p>
+<p class="wait"><b>待定：</b>第 5 步的说明文字用不用 DeepSeek 写，代码不用它。建议用。</p>
+</article>
+
+<article class="ms" id="m4">
+<div class="head"><h2>里程碑 4：功能测试</h2><span>200 分钟，7.60 美元</span></div>
+<p><b>开始条件：</b>里程碑 3 的两边都做完。</p>
+<ol>
+<li><b class="who z">张良</b> 把测试脚本调通。</li>
+<li><b class="who z">张良</b> 跑功能测试和全套测试，最多 3 个线程；会互相影响的单独跑。</li>
+<li><b class="who h">韩信</b> 改没通过的地方，改完重跑受影响的部分。</li>
+<li><b class="who h">韩信</b> 做联调，再更新说明文档。</li>
+</ol>
+<p class="done"><b>完成标准：</b>功能测试和联调通过，说明文档改好。</p>
+<p class="wait"><b>待定：</b>测试脚本只为跑通而改的，不用再给萧何看；改了“测什么”或“怎么算通过”的，要给萧何看。建议这样做。</p>
+</article>
+
+<article class="ms" id="m5">
+<div class="head"><h2>里程碑 5：总验收</h2><span>92 分钟，9.55 美元</span></div>
+<ol>
+<li><b class="who z">张良</b> 看测试结果，另开一个执行者用 Opus 逐条对照 14 条，不只看用例过没过。</li>
+<li><b class="who h">韩信</b> 改没通过的地方，张良复验。</li>
+<li><b class="who x">萧何</b> 在通过后报主公。</li>
+<li><b class="who m">主公</b> 同意后，才正式上线。上线的时间不在合计里。</li>
+</ol>
+<p class="done"><b>完成标准：</b>14 条验收标准逐条通过。</p>
+</article>
+
+<section class="plain">
+<h2>全程规则</h2>
+<ul>
+<li>韩信和张良直接沟通，不经过萧何。</li>
+<li>每处评审或退改，<b>超过 2 轮就停下</b>，由萧何报主公判断是否继续。</li>
+<li>正常情况下，开工后只在上线前找主公一次。</li>
+</ul>
+</section>
+
+<section class="plain">
+<h2>另外三个待定的小处理</h2>
+<p>会写进设计里，建议都同意。</p>
+<ul>
+<li>新插入的步骤可以退回。</li>
+<li>上线后要退回的，先还原已上线的内容。</li>
+<li>暂停的工作恢复时超过上限，只提醒不拦。</li>
+</ul>
+</section>
+
+<footer>萧何整理，2026-12-25。数字来自韩信的第三次评估。</footer>
+</main>
+</body>
+</html>
