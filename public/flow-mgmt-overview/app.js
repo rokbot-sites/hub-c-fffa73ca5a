@@ -22,12 +22,18 @@
   }
   function rich(s) { return s == null ? '' : String(s); }
 
+  function tagHtml(text) {
+    var t = String(text || '');
+    var k = t.indexOf('已完成') >= 0 ? { cls: 'ok', text: '已完成', icon: ICON.check }
+      : (t.indexOf('进行中') >= 0 || t.indexOf('正在做') >= 0) ? { cls: 'doing', text: t.indexOf('正在做') >= 0 ? '正在做' : '进行中', icon: ICON.play }
+      : { cls: 'todo', text: '未开始', icon: ICON.circle };
+    k.html = '<span class="nav-status ' + k.cls + '">' + k.icon + k.text + '</span>';
+    return k;
+  }
+
   function statusOf(id) {
     var row = D.overview.table.rows.filter(function (r) { return r.href === '#' + id; })[0];
-    var s = row ? row.status : '';
-    if (s.indexOf('已完成') >= 0) { return { cls: 'ok', text: '已完成', icon: ICON.check }; }
-    if (s.indexOf('进行中') >= 0) { return { cls: 'doing', text: '进行中', icon: ICON.play }; }
-    return { cls: 'todo', text: '未开始', icon: ICON.circle };
+    return tagHtml(row ? row.status : '');
   }
 
   function totalsHtml(list) {
@@ -37,15 +43,21 @@
     }).join('') + '</dl>';
   }
 
+  function cellsHtml(head, cells) {
+    return cells.map(function (c, i) {
+      return '<td data-label="' + esc(head[i]) + '"' + (c === '' ? ' class="empty"' : '') + '>' + rich(c) + '</td>';
+    }).join('');
+  }
+
   function tableHtml(t) {
     var head = '<thead><tr>' + t.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>';
     var body = '<tbody>' + t.rows.map(function (r) {
-      return '<tr>' + r.map(function (c) { return '<td>' + rich(c) + '</td>'; }).join('') + '</tr>';
+      return '<tr>' + cellsHtml(t.head, r) + '</tr>';
     }).join('') + '</tbody>';
     var foot = '';
     if (t.foot && t.foot.length) {
       foot = '<tfoot>' + t.foot.map(function (r) {
-        return '<tr>' + r.map(function (c) { return '<td>' + rich(c) + '</td>'; }).join('') + '</tr>';
+        return '<tr>' + cellsHtml(t.head, r) + '</tr>';
       }).join('') + '</tfoot>';
     }
     return '<div class="scroll" tabindex="0" role="region" aria-label="' + esc(t.aria || '') + '"><table>' + head + body + foot + '</table></div>';
@@ -65,10 +77,10 @@
       (it.set ? '<p class="set">' + rich(it.set) + '</p>' : '');
     return '<div class="item-row">' +
       '<div class="item-summary" role="button" tabindex="0" aria-expanded="false">' +
-        '<span class="item-title">' + esc(it.title) + '</span>' +
+        '<span class="item-title">' + esc(it.title) + ' ' + tagHtml(it.status).html + '</span>' +
         '<span class="item-who">' + whoHtml(it.who) + '</span>' +
-        '<span class="item-min">' + esc(it.minutes) + '</span>' +
-        '<span class="item-cost">' + esc(it.cost) + '</span>' +
+        '<span class="item-min"><span>预计 ' + esc(it.minutes) + '</span><b>实际 ' + esc(it.actualMin) + '</b></span>' +
+        '<span class="item-cost"><span>预计 ' + esc(it.cost) + '</span><b>实际 ' + esc(it.actualCost) + '</b></span>' +
         ICON.chevron +
       '</div>' +
       '<div class="item-detail" hidden>' + detail + '</div>' +
@@ -81,42 +93,57 @@
     }).join('') + '</div>';
   }
 
+  // 从“到 22:07 已用 171 分钟”这类文字里取分钟数
+  function minutesOf(text) {
+    var m = String(text || '').match(/([0-9.]+)\s*分钟/);
+    return m ? parseFloat(m[1]) : 0;
+  }
+
+  // “到 22:07 已用…”“到目前…”在表里分两行写，窄一点的屏幕不会乱折行
+  function breakLead(text) {
+    return esc(text).replace(/^(到目前|到 [0-9:]+) ?/, '$1<br>');
+  }
+
   function overviewHtml(o) {
     var maxMin = 0;
     o.table.rows.forEach(function (r) {
-      var m = parseFloat(String(r.time).replace(/[^0-9.]/g, ''));
-      if (m > maxMin) { maxMin = m; }
+      maxMin = Math.max(maxMin, minutesOf(r.time), minutesOf(r.timeActual));
     });
     if (!maxMin) { maxMin = 1; }
+    var head = o.table.head;
+    function timeCell(text, kind) {
+      var min = minutesOf(text);
+      return breakLead(text) + (min ? '<span class="cmp"><span class="cmp-bar ' + kind + '" style="width:' + Math.max(3, Math.round(min / maxMin * 100)) + '%"></span></span>' : '');
+    }
+    function actual(html, r) {
+      return '<b>' + html + '</b>' + (r.actualNote ? '<span class="cell-note">' + esc(r.actualNote) + '</span>' : '');
+    }
     var rows = o.table.rows.map(function (r) {
-      var est = parseFloat(String(r.time).replace(/[^0-9.]/g, '')) || 0;
-      var act = parseFloat(String(r.timeActual).replace(/[^0-9.]/g, '')) || 0;
-      var timeCell = '<div class="cmp">' +
-        '<div class="cmp-line"><span class="cmp-bar est" style="width:' + Math.max(3, Math.round(est / maxMin * 100)) + '%"></span><span class="cmp-val">' + esc(r.time) + '</span></div>' +
-        (r.timeActual ? '<div class="cmp-line"><span class="cmp-bar act" style="width:' + Math.max(3, Math.round(act / maxMin * 100)) + '%"></span><b class="cmp-val">' + esc(r.timeActual) + '</b></div>' : '') +
-        '</div>';
-      var costCell = esc(r.cost) + (r.costActual ? '<br><b>' + esc(r.costActual) + '</b>' : '');
-      return '<tr>' +
-        '<td><a href="' + esc(r.href) + '">' + esc(r.name) + '</a>' + esc(r.status) + '</td>' +
-        '<td>' + esc(r.who) + '</td>' +
-        '<td>' + esc(r.items) + '</td>' +
-        '<td class="time-cell">' + timeCell + '</td>' +
-        '<td>' + costCell + '</td>' +
-      '</tr>';
+      var cells = [
+        '<a href="' + esc(r.href) + '">' + esc(r.name) + '</a><span class="row-status">' + tagHtml(r.status).html + '</span>',
+        esc(r.who),
+        esc(r.items),
+        timeCell(r.time, 'est'),
+        actual(timeCell(r.timeActual, 'act'), r),
+        esc(r.cost),
+        actual(esc(r.costActual), r)
+      ];
+      return '<tr>' + cellsHtml(head, cells) + '</tr>';
     }).join('');
-    var table = '<div class="scroll" tabindex="0" role="region" aria-label="' + esc(o.table.aria) + '"><table>' +
-      '<thead><tr>' + o.table.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' +
+    var table = '<div class="scroll ov" tabindex="0" role="region" aria-label="' + esc(o.table.aria) + '"><table>' +
+      '<thead><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' +
       '<tbody>' + rows + '</tbody>' +
       '<tfoot>' + o.table.foot.map(function (row) {
-        return '<tr>' + row.map(function (c) { return '<td>' + rich(c) + '</td>'; }).join('') + '</tr>';
+        return '<tr>' + cellsHtml(head, row.map(function (c) { return String(c).replace(/^到目前 ?/, '到目前<br>'); })) + '</tr>';
       }).join('') + '</tfoot>' +
       '</table></div>';
 
+    var trackMax = Math.max.apply(null, o.track.items.map(function (it) { return minutesOf(it.minutes) || 1; }));
     var track = '<nav class="track" aria-label="' + esc(o.track.aria) + '">' + o.track.items.map(function (it) {
       var bars = it.bars.map(function (b) {
         return '<div class="bar' + (b.who === 'zhang' ? ' z' : '') + (b.short ? ' short' : '') + '"></div>';
       }).join('');
-      return '<a href="' + esc(it.href) + '">' + bars + '<b>' + esc(it.num) + '</b>' + esc(it.name) + '<br><span>' + esc(it.minutes) + '</span></a>';
+      return '<a href="' + esc(it.href) + '" style="--w:' + Math.round((minutesOf(it.minutes) || 1) / trackMax * 100) + '%">' + bars + '<b>' + esc(it.num) + '</b>' + esc(it.name) + '<br><span>' + esc(it.minutes) + '</span>' + (it.actual ? '<strong>' + esc(it.actual) + '</strong>' : '') + '</a>';
     }).join('') + '</nav>';
 
     var key = '<div class="key">' + o.key.map(function (k) {
@@ -128,6 +155,7 @@
       totalsHtml(o.totals) +
       '<h3>' + esc(o.track.title) + '</h3>' +
       track + key + table +
+      (o.note ? '<p class="done">' + rich(o.note) + '</p>' : '') +
       '<p class="soft">' + esc(o.soft) + '</p>' +
       '<h3 class="gap">' + esc(o.rules.title) + '</h3>' +
       '<ul>' + o.rules.items.map(function (li) { return '<li>' + rich(li) + '</li>'; }).join('') + '</ul>' +
@@ -136,7 +164,7 @@
   }
 
   function milestoneHtml(m) {
-    var html = '<h2>' + esc(m.title) + '</h2>' +
+    var html = '<h2>' + esc(m.title) + ' ' + statusOf(m.id).html + '</h2>' +
       '<p class="lead">' + esc(m.lead) + '</p>' +
       totalsHtml(m.totals) +
       (m.progress ? '<p class="done">' + rich(m.progress) + '</p>' : '') +
@@ -150,7 +178,7 @@
     }
 
     var hasItems = m.plan.groups.some(function (g) { return g.items && g.items.length; });
-    if (m.actual) { html += '<h3 class="gap">' + esc(m.plan.title) + '</h3>'; }
+    if (m.actual || m.plan.title !== '开工前的预计') { html += '<h3 class="gap">' + esc(m.plan.title) + '</h3>'; }
     if (hasItems) {
       html += '<div class="items-toolbar"><button class="btn-expand-all" type="button" data-ui>全部展开</button></div>';
     }

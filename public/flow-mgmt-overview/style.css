@@ -104,10 +104,10 @@ p{margin:0 0 10px}
 .gap{margin-top:22px}
 
 /* 总数卡片 */
-.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0 16px}
 .total-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
 .totals dt{color:var(--ink-2);font-size:12px;line-height:1.4;margin-bottom:2px}
-.totals dd{margin:0;font-size:28px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.totals dd{margin:0;font-size:25px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .totals small{display:block;font-size:11.5px;font-weight:400;color:var(--ink-2);line-height:1.5;margin-top:3px}
 
 /* 时间怎么排 */
@@ -115,7 +115,9 @@ p{margin:0 0 10px}
 .track a{min-width:0;color:inherit;text-decoration:none;font-size:12px;line-height:1.4;display:block;border-radius:4px;padding-bottom:2px}
 .track a:hover{background:var(--surface-2)}
 .track b{display:block;font-size:14px;line-height:1.35}
-.track span{color:var(--ink-2);font-size:11.5px}
+.track span{display:block;color:var(--ink-2);font-size:11.5px}
+.track strong{display:block;font-size:11.5px;font-weight:700}
+.track br{display:none}
 .bar{height:22px;border-radius:3px;margin-bottom:3px;background:var(--bar-han)}
 .bar.z{background:var(--bar-zhang)}
 .bar.short{width:36.3%}
@@ -135,14 +137,17 @@ td:nth-child(n+3),th:nth-child(n+3){text-align:right;white-space:nowrap}
 td a{color:var(--link);text-decoration:none}
 td a:hover{text-decoration:underline}
 tfoot td{font-weight:700;border-top:2px solid var(--ink)}
-.time-cell{min-width:210px}
-.cmp{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
-.cmp-line{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:6px;width:100%}
-.cmp-bar{display:block;height:8px;border-radius:2px;min-width:3px;max-width:100%}
+.ov{margin-bottom:0}
+.ov th,.ov td{padding-left:8px;padding-right:8px}
+.ov th:first-child,.ov td:first-child{padding-left:14px}
+.ov th:last-child,.ov td:last-child{padding-right:14px}
+.ov td:nth-child(n+4){font-variant-numeric:tabular-nums}
+.row-status{display:block;margin-top:3px}
+.cell-note{display:block;font-size:11.5px;font-weight:600;color:var(--doing)}
+.cmp{display:flex;justify-content:flex-end;width:90px;max-width:100%;margin:3px 0 0 auto}
+.cmp-bar{display:block;height:8px;border-radius:2px;min-width:3px}
 .cmp-bar.est{background:var(--bar-est)}
 .cmp-bar.act{background:var(--bar-act)}
-.cmp-val{font-size:12px;line-height:1.4;white-space:nowrap;text-align:right}
-.cmp-line b.cmp-val{font-weight:700}
 
 /* 进度说明 */
 .done{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.65;margin:12px 0}
@@ -170,8 +175,13 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 .who.x{color:#5b21b6;background:#f5f3ff;border-color:#ddd6fe}
 .who.m{color:#9a3412;background:#fff7ed;border-color:#fed7aa}
 .item-min,.item-cost{font-size:12.5px;line-height:1.4;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.item-min{min-width:64px}
-.item-cost{min-width:74px;font-weight:600}
+.item-min{min-width:124px}
+.item-cost{min-width:124px}
+.item-min span,.item-cost span{display:block;color:var(--ink-2)}
+.item-min b,.item-cost b{display:block}
+h2 .nav-status,.item-title .nav-status{vertical-align:2px;font-weight:600;margin-left:4px}
+h2 .nav-status{font-size:12px;padding:2px 8px}
+.nav-status svg{width:13px;height:13px}
 .item-chevron{width:18px;height:18px;color:var(--ink-2);transition:transform .15s ease}
 .item-row.open .item-chevron{transform:rotate(180deg)}
 .item-detail{padding:2px 14px 12px 14px;background:var(--surface-2);border-top:1px solid var(--line)}
@@ -199,9 +209,37 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 @media (max-width:1100px){
   :root{--side-w:200px}
   .main-inner{padding:18px 18px 32px}
-  .totals{grid-template-columns:1fr}
   .meta{grid-template-columns:1fr}
   .acc{columns:1}
+}
+/* 很窄的窗口：导航放到顶上，表格每行竖着排 */
+@media (max-width:700px){
+  body::before{display:none}
+  .sidebar{position:static;width:auto;background:var(--surface);border-bottom:1px solid var(--line);padding:12px}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .main{margin-left:0}
+  .main-inner{padding:14px 12px 28px}
+  .track{grid-template-columns:1fr;gap:10px}
+  .track .bar{width:var(--w)}
+  .track .bar.short{width:calc(var(--w) * .363)}
+  .scroll{overflow:visible}
+  table,tbody,tfoot,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{padding:8px 0;border-top:1px solid var(--line)}
+  tbody tr:first-child{border-top:0}
+  tfoot tr{border-top:2px solid var(--ink)}
+  .scroll td,.scroll td:first-child,.scroll td:last-child{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 12px;text-align:right;white-space:normal}
+  .scroll td::before{content:attr(data-label);color:var(--ink-2);font-weight:400;text-align:left;flex:none}
+  .scroll td.empty{display:none}
+  .scroll td .cmp{display:none}
+  .scroll td br{display:none}
+  .row-status,.cell-note{display:inline;margin:0 0 0 6px}
+  .item-summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 20px;gap:4px 10px}
+  .item-title{grid-column:1 / 3}
+  .item-chevron{grid-column:3;grid-row:1}
+  .item-who{grid-column:1 / -1;justify-content:flex-start}
+  .item-min,.item-cost{min-width:0;text-align:left;white-space:normal}
+  .sum-row{grid-template-columns:minmax(0,1fr) auto auto;gap:10px}
 }
 @media print{
   .sidebar,.items-toolbar{display:none}
