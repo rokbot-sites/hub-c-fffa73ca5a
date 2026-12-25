@@ -4,7 +4,7 @@
 window.FLOW_DATA = {
   // ===== 页头状态 =====
   header: {
-  "state": "里程碑 1、2、3 已完成。现在停下，等主公指示要不要开始里程碑 4（功能测试）",
+  "state": "里程碑 1、2、3 已完成。里程碑 4（功能测试）进行中",
   "title": "项目里程碑总览：工作流程管理第一期优化"
 },
   // ===== 总览 =====
@@ -177,13 +177,13 @@ window.FLOW_DATA = {
       {
         "href": "#m4",
         "name": "4. 功能测试",
-        "status": "",
+        "status": "（进行中）",
         "who": "张良测，韩信改",
         "items": "5 项",
         "time": "约 200 分钟",
-        "timeActual": "还没开始",
+        "timeActual": "进行中",
         "cost": "7.60 美元",
-        "costActual": "还没开始"
+        "costActual": "进行中"
       },
       {
         "href": "#m5",
@@ -1016,9 +1016,9 @@ window.FLOW_DATA = {
         "items": [
           {
             "title": "4.1 调通测试脚本",
-            "status": "未开始",
-            "actualMin": "",
-            "actualCost": "",
+            "status": "进行中",
+            "actualMin": "刚开始",
+            "actualCost": "还没统计",
             "who": [
               {
                 "name": "张良",
