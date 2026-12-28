@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>缓存为什么频繁未命中</title>
+<link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+<main class="page">
+<header id="top">
+<h1>缓存为什么频繁“未命中”，多花了多少钱</h1>
+<p class="soft">统计时间：2026-12-20 00:00 到 12-28 10:36（北京时间），走 cc 渠道的 23,467 次请求。只查看记录，没有改任何设置。金额按会话记录里的单价算，cc 渠道的实际账单未核实。</p>
+<nav class="toc" aria-label="目录"><b>目录</b><ol><li><a href="#s1">一句话结论和三个大数字</a></li><li><a href="#s2">缓存是什么</a></li><li><a href="#s3">四个原因</a></li><li><a href="#s4">三张截图逐次对上</a></li><li><a href="#s5">每天多花的走势</a></li><li><a href="#s6">被排除的猜测</a></li><li><a href="#s7">解决办法</a></li><li><a href="#s8">给 cc 渠道的问题</a></li><li><a href="#s9">改模型配置的试法</a></li><li><a href="#s10">还没核实的和口径说明</a></li></ol></nav>
+</header>
+
+<section id="s1">
+<h2>① 一句话结论</h2>
+<p class="box answer">大部分多花的钱，是因为每次发给模型的“对话开头”变了：后面整段内容要按贵 40 倍的价格重新收费。</p>
+<dl class="totals">
+<div class="total-card"><dt>这段时间总花费</dt><dd>约 2,123 美元</dd></div>
+<div class="total-card"><dt>其中因未命中多花</dt><dd>约 716 美元<small>占 34%，共 1,069 次</small></dd></div>
+<div class="total-card"><dt>12-25 起平均每天多花</dt><dd>约 35 美元<small>12-25 起 3 天半共多花 122 美元，总花 546 美元（22%）</small></dd></div>
+</dl>
+<p><b>建议先做两件事</b>（都要主公同意后才动手）：</p>
+<ol>
+<li>找 cc 渠道确认，能不能把同一个会话固定在一条线路上。最多每天省约 18.6 美元。</li>
+<li>在模型配置里打开“对话中途可以追加系统消息”。最多每天省约 9.2 美元。</li>
+</ol>
+</section>
+
+<section id="s2">
+<h2>② 缓存是什么，为什么贵 40 倍</h2>
+<p><b>打个比方：</b>请人帮忙看一本越写越厚的笔记本，对方记不住事，每次提问都得把整本交过去。如果前面的页和上次一字不差，对方翻一翻就接着看，只收很少的“翻页费”。可只要开头那几页有一点不同，对方就认不出这是同一本，后面每一页都要重新抄一遍，按“抄写费”收钱。</p>
+<p>我们和模型对话就是这样：每次请求都把整段对话重发一遍。“翻一翻”叫读缓存，“重新抄”叫写缓存，读得上叫命中，读不上叫未命中。</p>
+<div class="price">
+<div class="box">读缓存（翻一翻）<strong>0.2 美元</strong><span class="soft">每百万 token（模型计字数的单位），opus-5-6</span></div>
+<div class="box">写缓存（重新抄）<strong>8 美元</strong><span class="soft">每百万 token，是上面的 40 倍</span></div>
+</div>
+<p>实际例子（12-28 萧何，前后两次的对话长度差不多）：10:06:57 命中，花 0.0977 美元；10:08:17 未命中，花 1.8803 美元。</p>
+<p class="soft">缓存能保留 1 小时，超过 1 小时没有新请求就过期。</p>
+</section>
+
+<section id="s3">
+<h2>③ 四个原因</h2>
+<p>按多花的钱分（合计约 716 美元）：</p>
+<div class="share" role="img" aria-label="四个原因占多花金额的比例：开头来回切换 62%，连接状态变化 27%，缓存过期 9%，换模型 2%"><i class="c1" style="flex:61.8"></i><i class="c2" style="flex:27"></i><i class="c3" style="flex:9.2"></i><i class="c4" style="flex:2"></i></div>
+<ul class="legend">
+<li><i class="c1"></i><span>1. 同一会话的开头来回切换</span><span><b>62%</b>　442 美元</span></li>
+<li><i class="c2"></i><span>2. 工具服务的连接状态变了</span><span><b>27%</b>　193 美元</span></li>
+<li><i class="c3"></i><span>3. 闲置超过 1 小时，缓存过期</span><span><b>9%</b>　66 美元</span></li>
+<li><i class="c4"></i><span>4. 中途换模型</span><span><b>2%</b>　14 美元</span></li>
+</ul>
+
+<h3>原因 1：同一个会话的开头来回切换（623 次）</h3>
+<p><span class="tag ok">已证实</span> 我们这边记录的内容什么都没变，计费的开头却一会儿是 12,037、一会儿是 12,181 个 token，差 144。换过去要整段重算一次，换回来往往又算一次，所以常常两次一组。两边的缓存同时存在，切回去能精确接上。</p>
+<p><span class="tag likely">很可能</span> cc 渠道后面有两条线路，请求被随机分过去。理由：同时在跑的其他会话越多，发生得越频繁（没有别的会话时 0.8%，有 5 个以上时 7.6%）；不同会话常在前后 1 分钟内一起出现。但还没有直接证据。</p>
+<p><span class="tag no">未证实</span> 多出来的 144 个 token 是什么、由谁加的。不能完全排除是我们用的工具（pi 或 pi-web）发请求时加的。</p>
+<p class="soft">并不是每次都会切换：记录内容没变的 22,089 次请求里，97.2% 正常命中。对话越长，切一次越贵：超过 20 万 token 的 79 次就花了 162 美元。</p>
+
+<h3>原因 2：工具服务的连接状态变了（283 次）</h3>
+<p><span class="tag ok">已证实</span> 每次开新一轮，开头的固定说明里会写上爬虫、建站等工具服务是“连接中”还是“已连上”。状态一变，开头就变，缓存失效。少量是因为改了项目说明或技能列表。12-24 13 点之前，这类变化有 114 次还能接上（约三分之一）；之后 64 次全部未命中。</p>
+<p><span class="tag ok">已证实</span> 官方说明：打开“对话中途可以追加系统消息”后，变化只追加在后面，前面的缓存保留。这个开关默认关闭，我们现在没有打开。</p>
+<p><span class="tag no">未证实</span> 12-24 下午为什么变成全部未命中。前一天晚上 pi-web 换过安装包，时间接近，只是推测有关。</p>
+
+<h3>原因 3：闲置超过 1 小时，缓存过期（139 次）</h3>
+<p><span class="tag ok">已证实</span> 间隔超过 1 小时的 139 次全部未命中；间隔 30～60 分钟的只有 14% 未命中，符合 1 小时的有效期。</p>
+
+<h3>原因 4：中途换模型（24 次）</h3>
+<p><span class="tag ok">已证实</span> 24 次换模型全部未命中。</p>
+</section>
+
+<section id="s4">
+<h2>④ 三张截图逐次对上</h2>
+<p>时间为 12-28，金额单位是美元，读、写缓存单位是 token。</p>
+<div class="scroll"><table class="shots"><thead><tr><th>截图</th><th>时间</th><th>谁</th><th>触发</th><th class="num">读缓存</th><th class="num">写缓存</th><th class="num">本次花费</th><th class="num">作废的思考记录</th><th>解释</th></tr></thead><tbody>
+<tr><td data-label="截图">截图 2 之前</td><td data-label="时间">10:06:57</td><td data-label="谁">萧何</td><td data-label="触发">工具调用之间</td><td data-label="读缓存" class="num">245,006</td><td data-label="写缓存" class="num">4,109</td><td data-label="本次花费" class="num">0.0977</td><td data-label="作废的思考记录" class="num">1</td><td data-label="解释" class="long">正常命中的回复</td></tr>
+<tr><td data-label="截图">截图 2</td><td data-label="时间">10:08:17</td><td data-label="谁">萧何</td><td data-label="触发">韩信的消息，隔 68 秒</td><td data-label="读缓存" class="num">12,181</td><td data-label="写缓存" class="num">233,286</td><td data-label="本次花费" class="num">1.8803</td><td data-label="作废的思考记录" class="num">0</td><td data-label="解释" class="long">切到 12,181 的开头，记录里没有任何变化</td></tr>
+<tr><td data-label="截图">截图 1</td><td data-label="时间">10:08:28</td><td data-label="谁">萧何</td><td data-label="触发">工具调用之间</td><td data-label="读缓存" class="num">12,037</td><td data-label="写缓存" class="num">218,993</td><td data-label="本次花费" class="num">1.7686</td><td data-label="作废的思考记录" class="num">49</td><td data-label="解释" class="long">切到 12,037 的开头，之前的思考记录全部作废</td></tr>
+<tr><td data-label="截图">截图 3 第一次</td><td data-label="时间">10:27:03</td><td data-label="谁">张良</td><td data-label="触发">萧何的消息，隔 185 秒</td><td data-label="读缓存" class="num">12,181</td><td data-label="写缓存" class="num">71,450</td><td data-label="本次花费" class="num">0.5896</td><td data-label="作废的思考记录" class="num">2</td><td data-label="解释" class="long">连接状态从“连接中”变“已连上”（有记录），同时在 12,181 的开头上</td></tr>
+<tr><td data-label="截图">截图 3 第二次</td><td data-label="时间">10:27:09</td><td data-label="谁">张良</td><td data-label="触发">工具调用之间</td><td data-label="读缓存" class="num">12,037</td><td data-label="写缓存" class="num">70,373</td><td data-label="本次花费" class="num">0.5710</td><td data-label="作废的思考记录" class="num">7</td><td data-label="解释" class="long">切到 12,037 的开头</td></tr>
+</tbody></table></div>
+<p class="soft">截图 1、2 属于原因 1；截图 3 的第一次属于原因 2，第二次属于原因 1。“思考记录”是模型回复前的思考内容，开头一变，之前的思考内容就通不过检查、会被丢掉。</p>
+</section>
+
+<section id="s5">
+<h2>⑤ 每天多花了多少（美元）</h2>
+<div class="box"><ol class="days" aria-label="12-20 到 12-28 每天因未命中多花的美元"><li><div class="col"><b>25</b><i style="height:21px"></i></div><span>12-20</span></li><li><div class="col"><b>35</b><i style="height:30px"></i></div><span>12-21</span></li><li><div class="col"><b>182</b><i style="height:155px"></i></div><span>12-22</span></li><li><div class="col"><b>206</b><i style="height:176px"></i></div><span>12-23</span></li><li><div class="col"><b>146</b><i style="height:125px"></i></div><span>12-24</span></li><li><div class="col"><b>49</b><i style="height:41px"></i></div><span>12-25</span></li><li><div class="col"><b>13</b><i style="height:11px"></i></div><span>12-26</span></li><li><div class="col"><b>45</b><i style="height:38px"></i></div><span>12-27</span></li><li class="half"><div class="col"><b>15</b><i style="height:13px"></i></div><span>12-28</span></li></ol></div>
+<p class="soft">斜纹的 12-28 只统计到上午 10:36，不能和整天直接比。12-25 以后比 12-22 到 12-24 低，各天请求量也不同（12-23 有 4,838 次，12-26 只有 676 次）。</p>
+</section>
+
+<section id="s6">
+<h2>⑥ 被排除的猜测</h2>
+<h3>“是收到机器人消息造成的” <span class="tag no">基本是巧合</span></h3>
+<p>单看原因 1：主公发消息时发生率 3.4%，机器人发消息时 4.4%，工具调用之间 3.4%，差不多。</p>
+<p>把所有原因算在一起，前台会话收到机器人消息时未命中率 14.3%，主公或其他消息 12.5%，子代理通知 10.8%，都高于工具调用之间的 3.5%。这是因为缓存过期和连接状态变化都集中在开新一轮的时候。</p>
+<h3>“是丢弃思考块造成的” <span class="tag no">不是源头</span></h3>
+<p>两者常同时出现：丢弃数有增减时，未命中率 30%～49%。但有 349 次未命中，前后丢弃数都是 0。丢弃思考记录是开头变了的另一个后果。</p>
+</section>
+
+<section id="s7">
+<h2>⑦ 解决办法（按省钱多少排）</h2>
+<p>省钱数按 12-25 起的 3.4 天折算，是<b>上限</b>，几条之间有重叠，不能直接相加。</p>
+<div class="scroll"><table><thead><tr><th>序</th><th>办法</th><th>谁来做</th><th>最多每天省</th><th>风险</th><th>怎么验证</th></tr></thead><tbody>
+<tr><td data-label="序">1</td><td data-label="办法" class="long">问 cc 渠道：是否有多条线路、是否会加系统文字、能否把同一会话固定在一条线路。若支持按会话标识固定，再在模型配置里给 cc 打开“发送会话标识”（sendSessionAffinityHeaders）</td><td data-label="谁来做">cc 渠道回答；配置我们改</td><td data-label="最多每天省">约 18.6 美元</td><td data-label="风险" class="long">渠道不认这个标识就没有效果</td><td data-label="怎么验证" class="long">重新跑统计，看中途换线的发生率是否从 1.7% 降到接近 0</td></tr>
+<tr><td data-label="序">2</td><td data-label="办法" class="long">给 cc 的 opus-5-6、sonnet-5-6 打开“对话中途可以追加系统消息”（supportsMidConvoSystemMessages）</td><td data-label="谁来做">我们改</td><td data-label="最多每天省">约 9.2 美元</td><td data-label="风险" class="long">渠道不支持时可能报错。官方文档写明两个模型都支持，12-24 前也有 114 次能接上。先在一个会话试</td><td data-label="怎么验证" class="long">连接状态变化后仍能读到前文</td></tr>
+<tr><td data-label="序">3</td><td data-label="办法" class="long">每个前台会话的对话长度控制在 10 万 token 以内，到了就收尾清空</td><td data-label="谁来做">各前台</td><td data-label="最多每天省">约 8.2 美元（只算未命中部分）</td><td data-label="风险" class="long">清空前要记好要点</td><td data-label="怎么验证" class="long">看 10 万以上的未命中次数</td></tr>
+<tr><td data-label="序">4</td><td data-label="办法" class="long">预计闲置超过 1 小时，先记要点再清空</td><td data-label="谁来做">各前台</td><td data-label="最多每天省">约 6.4 美元</td><td data-label="风险" class="long">同第 3 条</td><td data-label="怎么验证" class="long">看过期次数</td></tr>
+<tr><td data-label="序">5</td><td data-label="办法" class="long">少让多个会话同时跑</td><td data-label="谁来做">萧何排活</td><td data-label="最多每天省">未估</td><td data-label="风险" class="long">活会变慢；只是看到两者一起变化，不保证有效</td><td data-label="怎么验证" class="long">对比不同并发数下的发生率</td></tr>
+<tr><td data-label="序">6</td><td data-label="办法" class="long">不在长对话中途换模型</td><td data-label="谁来做">主公、各前台</td><td data-label="最多每天省">约 1.2 美元</td><td data-label="风险" class="long">无</td><td data-label="怎么验证" class="long">看换模型次数</td></tr>
+</tbody></table></div>
+<p class="soft">针对原因 2 还有一条路：请 pi 不把“连接中”写进开头的固定说明。</p>
+</section>
+
+<section id="s8">
+<div class="copy-head"><h2>⑧ 给 cc 渠道的问题</h2><button type="button" id="copy">复制</button></div>
+<p class="soft" id="copy-state" role="status">点“复制”后直接转发。</p>
+<div id="msg">我们用 claude-opus-5-6 时，同一个会话、内容没变，缓存却经常整段失效。计费的开头在 12,037 和 12,181 token 之间来回变，差 144。例如北京时间 2026-12-28 10:08:17 和 10:08:28 的两次请求。请确认：
+① 后面是不是有多条线路或多个账号？
+② 会不会在请求里加系统文字？
+③ 能不能把同一会话固定在一条线路上，需要我们传什么标识？
+
+更多例子（北京时间 2026-12-28，单位 token；每组两次是同一个会话）：
+- 会话甲 10:21:53　读缓存 12,181，写缓存 79,054
+- 会话甲 10:22:12　读缓存 12,037，写缓存 79,324
+- 会话乙 10:23:07　读缓存 12,181，写缓存 112,607
+- 会话乙 10:23:13　读缓存 12,037，写缓存 109,824</div>
+</section>
+
+<section id="s9">
+<h2>⑨ 改模型配置的试法（只是办法，现在什么都没改）</h2>
+<p>要验证的是第 ⑦ 节第 2 条。它只针对原因 2，解决不了开头来回切换。</p>
+<h3>怎样只影响一个测试会话</h3>
+<ol>
+<li>模型配置文件（models.json）里现有的 cc 设置<b>不动</b>。直接改它，所有会话都会受影响。</li>
+<li>另外新增一个名字不同的接入项，比如 <code>cc-test</code>，地址、接口类型、凭据、模型清单和现有 cc 相同。官方说明：新名字会算作一个新增的接入项。</li>
+<li>只在新增项的 opus-5-6、sonnet-5-6 的 <code>compat</code> 里加 <code>"supportsMidConvoSystemMessages": true</code>。</li>
+<li>新开一个测试会话，在模型列表（<code>/model</code>）里选 <code>cc-test</code> 下的模型。其他会话继续用 cc。不要在已经很长的会话里切换，换模型本身就要整段重算一次。</li>
+</ol>
+<p class="soft">这个文件里有凭据。新增接入项要由脚本照搬，全程不显示内容；动手前先请主公同意。</p>
+<h3>要不要重启</h3>
+<p>官方说明：打开 <code>/model</code> 列表时会重新读这个文件，pi 本身不用重启。经 pi-web 网页使用时要不要重启：<b>未核实</b>。如果列表里看不到 <code>cc-test</code>，再考虑重启，重启会影响正在跑的会话，要另行确认。</p>
+<h3>看什么算成功</h3>
+<ul>
+<li>请求不报错，工具能正常使用。</li>
+<li>开新一轮、工具服务连接状态发生变化后，读缓存仍接近上一次的对话长度，而不是掉到 1.2 万左右。</li>
+<li>作废的思考记录数没有因为这次状态变化而增加。</li>
+<li>只看一两次不够：开头来回切换（原因 1）也会造成未命中，要分清是哪一种。</li>
+</ul>
+<p class="soft">怎样稳定地触发一次连接状态变化：官方说明里没查到，<b>未核实</b>；只能多开几轮，等它自然出现。</p>
+<h3>怎样退回</h3>
+<ol>
+<li>测试会话用 <code>/model</code> 换回 cc 下的同名模型，或直接关掉这个会话。</li>
+<li>删掉新增的 <code>cc-test</code> 接入项。现有 cc 设置没动过，不需要恢复；改之前仍先留一份备份。</li>
+</ol>
+<p>测试通过后，再请主公决定是否给正式的 cc 设置打开。</p>
+</section>
+
+<section id="s10">
+<h2>⑩ 还没核实的和口径说明</h2>
+<h3>还没核实</h3>
+<ul>
+<li>多出来的 144 个 token 由谁加的。先问 cc 渠道；还不清楚的话，可以装一个小扩展，只记录每次请求开头部分的长度（不记内容）：长度不变而计费在变，就是渠道加的。</li>
+<li>cc 渠道后面是否真有两条线路（很可能，没有直接证据）。</li>
+<li>12-24 下午为什么连接状态变化后全部未命中。</li>
+<li>张良 10:23:37 那次，第一块思考记录之前的内容能读到缓存，这块仍被判不符，原因不明。</li>
+<li>cc 渠道的实际账单。</li>
+<li>经 pi-web 使用时改配置要不要重启；怎样稳定触发连接状态变化。</li>
+</ul>
+<h3>口径说明</h3>
+<ul>
+<li>怎样算“未命中”：读缓存比应读到的少 1 万 token 以上，且不到上次对话长度的六成。更小的损失没算。</li>
+<li>怎样算“多花”：本来能读到却重写的 token ×（写价 − 读价）。</li>
+<li>按原因分的请求数，不含每个会话的第一次请求。</li>
+<li>清空对话（/clear）不会造成大额重算：清空后的第一次请求共 284 次，平均 0.018 美元。</li>
+</ul>
+<h3>官方文档（2026-12-28 读取）</h3>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="noreferrer">缓存机制</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks" rel="noreferrer">思考内容的开头检查</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching" rel="noreferrer">思考内容与缓存</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages" rel="noreferrer">对话中途追加系统消息</a></li>
+</ul>
+<p class="soft">pi 的配置和扩展说明取自随安装包附带的官方文档。</p>
+</section>
+<a class="back" href="#top">回目录</a>
+</main>
+<script src="./app.js?v=1"></script>
+</body>
+</html>
