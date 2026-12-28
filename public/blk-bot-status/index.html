@@ -248,8 +248,8 @@ window.FLOW_DATA = {
   header: {
     title: 'BLK_Bot 安装包：状态页',
     brand: '安装包状态',
-    now: '现在到第 5 步（共 8 步）：韩信正在带执行者开发，15 个小批里 9 批已完成、3 批在做。',
-    updated: '数据更新到 12 月 28 日 17:45（北京时间），要最新的请让萧何更新。',
+    now: '现在到第 5 步（共 8 步）：韩信正在带执行者开发，15 个小批里 14 批已完成，最后一批整体测试在做。',
+    updated: '数据更新到 12 月 28 日 19:13（北京时间），要最新的请让萧何更新。',
     pill: '正在做'
   },
   overview: {
@@ -261,7 +261,8 @@ window.FLOW_DATA = {
     todo: {
       title: '要主公做的',
       items: [
-        '现在没有要主公定的事。测试用的 Cloudflare 凭据延期，主公已经处理好。',
+        '开发记录里有一件请主公定的小事：在批准这一步里选“退回”，现在看板上的退回次数不会加 1。开发建议算进去，另开一件事来改。',
+        '测试用的 Cloudflare 凭据延期，主公已经处理好。',
         '之后第 6、7、8 步有拿不准的事，会来问主公。',
         '第 8 步上线前，要主公点头。'
       ]
@@ -307,9 +308,9 @@ window.FLOW_DATA = {
     { id: 'm5', num: '5', name: '执行开发', tab: '5 执行开发', who: '韩信', cls: 'h', status: '正在做', ask: '萧何',
       estMin: 30.3, estUsd: 3.13, actMin: null, actUsd: null,
       what: '按详细设计定好的顺序开发。每一小步都单独测试，全部做完后再自动测一遍功能。',
-      note: '韩信 15:24 接活，整步还没交件。开发分 15 个小批（含安全审查、试部署和整体测试），每批进度见下表。安全审查 17:32 交了：正常使用没发现凭据泄露，但有 1 条必须改（安装失败退回时，可能误删别人的同名程序），另有 9 条建议改，正在一起改。改完并复核通过，才会用真账号试部署。',
+      note: '韩信 15:24 接活，整步还没交件。开发分 15 个小批，14 批已完成，整体测试在做，进度见下表。安全审查的 10 条改完后复核过，10 条都可关闭；复核又发现 1 条（卸载提示会让用户删掉别人的同名程序），之后改了，改后单独再复核的记录没查到。真账号试部署通过：建成、验证通过、删干净。安装包已出。整体测试里装之前的检查没有不通过项（有两项要等装的时候才能查完），装、用、卸载这部分正在测。费用小计不含真账号试部署这一批，它没有费用记录。',
       devTable: {
-        asOf: '12-28 17:45',
+        asOf: '12-28 19:13',
         rows: [
           { batch: 1, name: 'B0 骨架', what: '开发目录、打包脚本、安装程序公共代码', waits: '无', model: 'Sonnet', estMin: 15.5, estUsd: 1.02, state: '完成', progress: '', actSec: 587, actUsd: 1.6782 },
           { batch: 2, name: 'B2 安装卸载', what: '装前检查、安装 8 步、失败退回、卸载', waits: 'B0', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '完成', progress: '', actSec: 1061, actUsd: 2.4889 },
@@ -319,13 +320,13 @@ window.FLOW_DATA = {
           { batch: 2, name: 'B1c 乙 网页', what: '保险箱网页打包、流程填写页改通用', waits: 'B0', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '完成', progress: '', actSec: 1071, actUsd: 1.9723 },
           { batch: 2, name: 'B1b 工作项、看板、派活', what: '这三块脚本改通用', waits: 'B1a', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '完成', progress: '', actSec: 5602, actUsd: 7.0919 },
           { batch: 2, name: 'B1c 丙 流程变更脚本', what: '流程取回、审核、生效改通用', waits: 'B1b、B1c 乙', model: 'Sonnet', estMin: 15.5, estUsd: 1.02, state: '完成', progress: '', actSec: 1437, actUsd: 1.7128 },
-          { batch: 3, name: 'M1 联调', what: '流程从新建到关闭走通 8 步', waits: 'B1b、B1c 甲乙丙', model: 'Sonnet', estMin: 15.5, estUsd: 1.02, state: '在做', progress: '1/5', actSec: 186, actUsd: null },
-          { batch: 3, name: 'B4 首次登记和规则', what: '首个机器人登记、配置检查、规则和技能说明', waits: 'B1a、B1b、B1c 甲乙丙', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '在做', progress: '甲 5/6，乙 排队', actSec: 650, actUsd: null },
+          { batch: 3, name: 'M1 联调', what: '流程从新建到关闭走通 8 步', waits: 'B1b、B1c 甲乙丙', model: 'Sonnet', estMin: 15.5, estUsd: 1.02, state: '完成', progress: '', actSec: 1155, actUsd: 1.6309 },
+          { batch: 3, name: 'B4 首次登记和规则', what: '首个机器人登记、配置检查、规则和技能说明', waits: 'B1a、B1b、B1c 甲乙丙', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '完成', progress: '', actSec: 2082, actUsd: 3.2902 },
           { batch: 3, name: 'B3K 凭据代码', what: '读取、存放、清空凭据', waits: 'B2、B3、B1c 甲', model: 'Opus', estMin: 30.3, estUsd: 3.13, state: '完成', progress: '', actSec: 1893, actUsd: 3.7715 },
-          { batch: 3, name: 'B3S 安全审查', what: '换人审查凭据相关代码', waits: 'B3K、B3、B1c 甲', model: 'Opus', estMin: 12.4, estUsd: 2.31, state: '在做', progress: '审查已交，改 10 条 1/6', actSec: 1768, actUsd: null },
-          { batch: 3, name: 'B3R 真账号试部署', what: '用 blk-test 建一次、验证、删干净', waits: 'B3S 通过，另需 B2、B1c 乙', model: 'Sonnet', estMin: 8, estUsd: 0.27, state: '没开始', progress: '', actSec: null, actUsd: null },
-          { batch: 4, name: 'B5 出包', what: '扫描内容，生成安装包和安装说明', waits: '除 B3R 外的以上各项', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '没开始', progress: '', actSec: null, actUsd: null },
-          { batch: 5, name: 'B6 整体测试', what: '按 22 条验收标准跑一遍', waits: 'B5、B3R', model: 'Sonnet', estMin: [60, 150], estUsd: [6, 15], state: '没开始', progress: '', actSec: null, actUsd: null }
+          { batch: 3, name: 'B3S 安全审查', what: '换人审查凭据相关代码', waits: 'B3K、B3、B1c 甲', model: 'Opus', estMin: 12.4, estUsd: 2.31, state: '完成', progress: '', actSec: 3714, actUsd: 7.2259 },
+          { batch: 3, name: 'B3R 真账号试部署', what: '用 blk-test 建一次、验证、删干净', waits: 'B3S 通过，另需 B2、B1c 乙', model: 'Sonnet', estMin: 8, estUsd: 0.27, state: '完成', progress: '', actSec: 469, actUsd: null },
+          { batch: 4, name: 'B5 出包', what: '扫描内容，生成安装包和安装说明', waits: '除 B3R 外的以上各项', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '完成', progress: '', actSec: 2015, actUsd: 2.1723 },
+          { batch: 5, name: 'B6 整体测试', what: '按 22 条验收标准跑一遍', waits: 'B5、B3R', model: 'Sonnet', estMin: [60, 150], estUsd: [6, 15], state: '在做', progress: '甲完成，乙 4/8', actSec: 3449, actUsd: null }
         ]
       }, will: '做好的安装包和测试结果', files: [] },
     { id: 'm6', num: '6', name: '总验收', tab: '6 总验收', who: '张良', cls: 'z', status: '未开始', ask: '主公',
