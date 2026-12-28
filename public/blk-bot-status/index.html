@@ -211,6 +211,22 @@ h2 .nav-status{vertical-align:2px;font-weight:600;margin-left:4px;font-size:12px
 .done h3{font-size:16px}
 .done ul{margin:0 0 10px;padding-left:1.5em}
 .done p:last-child,.done ul:last-child{margin-bottom:0}
+/* 开发步骤表 */
+.dev-cap{margin:18px 0 0}
+.dev-scroll{overflow-x:auto;margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.dev{font-size:12px;min-width:900px}
+.dev th,.dev td,.dev th:first-child,.dev td:first-child,.dev th:last-child,.dev td:last-child{padding:7px 6px;text-align:left;white-space:normal;overflow-wrap:break-word}
+.dev th{white-space:nowrap}
+.dev td.nw{white-space:nowrap}
+.dev td.num,.dev th.num{text-align:right}
+@media (max-width:700px){
+  .dev{display:table;width:100%}
+  .dev thead{display:table-header-group}
+  .dev tbody{display:table-row-group}
+  .dev tfoot{display:table-footer-group}
+  .dev tr{display:table-row;padding:0}
+  .dev td{display:table-cell;width:auto}
+}
 </style>
 </head>
 <body>
@@ -223,18 +239,24 @@ h2 .nav-status{vertical-align:2px;font-weight:600;margin-left:4px;font-size:12px
       没做完的 actMin、actUsd 填 null，页面显示“做完再填”；做完了但没有数字也填 null，显示“暂无”。
    3. estMin、estUsd 是预计。合计、色条、导航状态都由页面自动算，不用改。
    4. todo：要主公做的事。
+   5. 某一步有小步骤表时加 devTable：asOf 填截至时间；rows 每行 batch、name、what、waits、model、
+      estMin、estUsd（数字；范围写 [低, 高]）、state（完成 / 在做 / 没开始 / 卡住、失败照实写）、
+      progress（在做时填“已完成小步数/总小步数”）、actSec（实际秒数；在做的填到截至时已用秒数）、actUsd。
+      小计由脚本算。没有 devTable 的步骤照旧显示。
 */
 window.FLOW_DATA = {
   header: {
     title: 'BLK_Bot 安装包：状态页',
-    now: '现在到第 5 步（共 8 步）：第 4 步已通过，韩信正在带执行者开发。',
-    updated: '数据更新到 12 月 28 日 16:01（北京时间），要最新的请让萧何更新。',
+    brand: '安装包状态',
+    now: '现在到第 5 步（共 8 步）：韩信正在带执行者开发，15 个小批里 5 批已完成、2 批在做。',
+    updated: '数据更新到 12 月 28 日 16:23（北京时间），要最新的请让萧何更新。',
     pill: '正在做'
   },
   overview: {
     tab: '总览',
     title: '总览',
     lead: 'BLK_Bot 安装包，是把现在这套机器人团队管理办法做成一个 Linux 安装包。别人在自己的机器上装好，用 pi-web 打开目标目录，说一句话就有第一个机器人（助理兼项目负责人）。之后可以像我们现在一样加机器人、派活、改流程、看进度，团队成员由使用的人自己配。',
+    estLow: true,
     warn: '预计合计明显偏低，不能当准数：它是按“每步只派一个执行者”算的。韩信在系统设计里按现在的方案重新粗估：第 2～8 步加上返工，约 9～20 小时、64～161 美元，不含等主公的时间和各机器人前台的花费。',
     todo: {
       title: '要主公做的',
@@ -286,7 +308,27 @@ window.FLOW_DATA = {
     { id: 'm5', num: '5', name: '执行开发', tab: '5 执行开发', who: '韩信', cls: 'h', status: '正在做', ask: '萧何',
       estMin: 30.3, estUsd: 3.13, actMin: null, actUsd: null,
       what: '按详细设计定好的顺序开发。每一小步都单独测试，全部做完后再自动测一遍功能。',
-      note: '韩信 15:24 接活，整步还没交件。开发分 15 个小批（含安全审查、试部署和整体测试）。截至 16:01：安装包骨架、本机安装和卸载、保险箱程序这 3 批的执行者已交件；通讯和清理改通用、云端部署和退回、保险箱网页和流程填写页这 3 批正在做；其余还没派。', will: '做好的安装包和测试结果', files: [] },
+      note: '韩信 15:24 接活，整步还没交件。开发分 15 个小批（含安全审查、试部署和整体测试），每批进度见下表。',
+      devTable: {
+        asOf: '12-28 16:23',
+        rows: [
+          { batch: 1, name: 'B0 骨架', what: '开发目录、打包脚本、安装程序公共代码', waits: '无', model: 'Sonnet', estMin: 15.5, estUsd: 1.02, state: '完成', progress: '', actSec: 587, actUsd: 1.6782 },
+          { batch: 2, name: 'B2 安装卸载', what: '装前检查、安装 8 步、失败退回、卸载', waits: 'B0', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '完成', progress: '', actSec: 1061, actUsd: 2.4889 },
+          { batch: 2, name: 'B1c 甲 保险箱程序', what: '改成通用版，放宽目录检查', waits: 'B0', model: 'Opus', estMin: 30.3, estUsd: 3.13, state: '完成', progress: '', actSec: 983, actUsd: 2.2242 },
+          { batch: 2, name: 'B1a 通讯和清理', what: '发消息、清理上下文、协议改通用', waits: 'B0', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '完成', progress: '', actSec: 1861, actUsd: 3.7995 },
+          { batch: 2, name: 'B3 云端部署', what: '部署到用户的 Cloudflare、验证、退回', waits: 'B0；验证部分等 B1c 甲', model: 'Opus', estMin: 30.3, estUsd: 3.13, state: '在做', progress: '4/6', actSec: 1752, actUsd: null },
+          { batch: 2, name: 'B1c 乙 网页', what: '保险箱网页打包、流程填写页改通用', waits: 'B0', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '完成', progress: '', actSec: 1071, actUsd: 1.9723 },
+          { batch: 2, name: 'B1b 工作项、看板、派活', what: '这三块脚本改通用', waits: 'B1a', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '在做', progress: '1/8', actSec: 915, actUsd: null },
+          { batch: 2, name: 'B1c 丙 流程变更脚本', what: '流程取回、审核、生效改通用', waits: 'B1b、B1c 乙', model: 'Sonnet', estMin: 15.5, estUsd: 1.02, state: '没开始', progress: '', actSec: null, actUsd: null },
+          { batch: 3, name: 'M1 联调', what: '流程从新建到关闭走通 8 步', waits: 'B1b、B1c 甲乙丙', model: 'Sonnet', estMin: 15.5, estUsd: 1.02, state: '没开始', progress: '', actSec: null, actUsd: null },
+          { batch: 3, name: 'B4 首次登记和规则', what: '首个机器人登记、配置检查、规则和技能说明', waits: 'B1a、B1b、B1c 甲乙丙', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '没开始', progress: '', actSec: null, actUsd: null },
+          { batch: 3, name: 'B3K 凭据代码', what: '读取、存放、清空凭据', waits: 'B2、B3、B1c 甲', model: 'Opus', estMin: 30.3, estUsd: 3.13, state: '没开始', progress: '', actSec: null, actUsd: null },
+          { batch: 3, name: 'B3S 安全审查', what: '换人审查凭据相关代码', waits: 'B3K、B3、B1c 甲', model: 'Opus', estMin: 12.4, estUsd: 2.31, state: '没开始', progress: '', actSec: null, actUsd: null },
+          { batch: 3, name: 'B3R 真账号试部署', what: '用 blk-test 建一次、验证、删干净', waits: 'B3S 通过，另需 B2、B1c 乙', model: 'Sonnet', estMin: 8, estUsd: 0.27, state: '没开始', progress: '', actSec: null, actUsd: null },
+          { batch: 4, name: 'B5 出包', what: '扫描内容，生成安装包和安装说明', waits: '除 B3R 外的以上各项', model: 'Sonnet', estMin: 30.3, estUsd: 2.22, state: '没开始', progress: '', actSec: null, actUsd: null },
+          { batch: 5, name: 'B6 整体测试', what: '按 22 条验收标准跑一遍', waits: 'B5、B3R', model: 'Sonnet', estMin: [60, 150], estUsd: [6, 15], state: '没开始', progress: '', actSec: null, actUsd: null }
+        ]
+      }, will: '做好的安装包和测试结果', files: [] },
     { id: 'm6', num: '6', name: '总验收', tab: '6 总验收', who: '张良', cls: 'z', status: '未开始', ask: '主公',
       estMin: 12.4, estUsd: 2.31, actMin: null, actUsd: null,
       what: '对着验收标准检查做好的东西。有缺口就说明并提建议交回去，不直接改；通过了进下一步。',
@@ -363,6 +405,45 @@ window.FLOW_DATA = {
     return '<ul>' + items.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ul>';
   }
 
+  function range(v, f) { return Array.isArray(v) ? f(v[0]) + '～' + f(v[1]) : f(v); }
+  function devTableHtml(t) {
+    var head = ['批', '开发步骤', '状态', '做什么', '要等谁', '模型', '预计用时', '实际用时', '预计费用', '实际费用'];
+    function min(v) { return String(v); }
+    function usd(v) { return v.toFixed(2); }
+    function estMin(v) { return (Array.isArray(v) ? '' : '约 ') + range(v, min) + ' 分钟'; }
+    function estUsd(v) { return (Array.isArray(v) ? '' : '约 ') + '$' + (Array.isArray(v) ? range(v, String) : usd(v)); }
+    function mins(sec) { return (Math.round(sec / 6) / 10).toFixed(1); }
+    var done = t.rows.filter(function (r) { return r.state === '完成'; });
+    // 只加已完成的步骤；预计是范围时，小计也给范围
+    function total(key, i) {
+      return done.reduce(function (a, r) { var v = r[key]; return a + (v == null ? 0 : Array.isArray(v) ? v[i] : v); }, 0);
+    }
+    function totalEst(key) {
+      var lo = Math.round(total(key, 0) * 100) / 100, hi = Math.round(total(key, 1) * 100) / 100;
+      return lo === hi ? lo : [lo, hi];
+    }
+    function row(cells, tag) {
+      return '<tr>' + cells.map(function (c, i) {
+        var cls = i >= 6 ? 'num nw' : (i === 0 || i === 2 || i === 5) ? 'nw' : '';
+        return '<' + tag + (cls ? ' class="' + cls + '"' : '') + '>' + c + '</' + tag + '>';
+      }).join('') + '</tr>';
+    }
+    var body = t.rows.map(function (r) {
+      var state = r.state === '完成' ? '✅ 完成' : r.state === '在做' ? '在做 ' + r.progress : r.state;
+      var act = r.actSec == null ? '' : (r.state === '完成' ? '' : '已用约 ') + mins(r.actSec) + ' 分钟';
+      return row([esc(r.batch), esc(r.name), esc(state), esc(r.what), esc(r.waits), esc(r.model),
+        esc(estMin(r.estMin)), esc(act), esc(estUsd(r.estUsd)),
+        r.actUsd == null || r.state === '在做' ? '' : '$' + usd(r.actUsd)], 'td');
+    }).join('');
+    var foot = row(['', '已完成 ' + done.length + ' 步小计', '', '', '', '',
+      esc(estMin(totalEst('estMin'))), mins(total('actSec', 0)) + ' 分钟',
+      esc(estUsd(totalEst('estUsd'))), '$' + usd(total('actUsd', 0))], 'td');
+    return '<h3 class="dev-cap">开发步骤</h3>' +
+      '<p class="soft">截至 ' + esc(t.asOf) + '。实际用时按建卡到完成算，费用只含执行者。</p>' +
+      '<div class="dev-scroll" tabindex="0" role="region" aria-label="开发步骤表"><table class="dev">' +
+      '<thead>' + row(head.map(esc), 'th') + '</thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>';
+  }
+
   function overviewHtml(o, steps) {
     var head = ['步骤', '谁做', '状态', '预计用时', '实际用时', '预计金额', '实际金额'];
     var maxMin = 1;
@@ -383,10 +464,10 @@ window.FLOW_DATA = {
     }).join('');
     var em = sum(steps, 'estMin'), eu = sum(steps, 'estUsd'), am = sum(steps, 'actMin'), au = sum(steps, 'actUsd');
     var doneCount = steps.filter(function (s) { return s.status === '已完成'; }).length;
-    var emText = '约 ' + round(em.v, 1) + ' 分钟', euText = '约 ' + eu.v.toFixed(2) + ' 美元';
+    var emText = em.n ? '约 ' + round(em.v, 1) + ' 分钟' : '暂无', euText = eu.n ? '约 ' + eu.v.toFixed(2) + ' 美元' : '暂无';
     var amText = am.n ? round(am.v, 1) + ' 分钟' : (doneCount === steps.length ? '暂无' : '做完再填');
     var auText = au.n ? au.v.toFixed(2) + ' 美元' : (doneCount === steps.length ? '暂无' : '做完再填');
-    var foot = ['合计', '', '', emText + '<br>（明显偏低）', amText, euText + '<br>（明显偏低）', auText];
+    var foot = ['合计', '', '', emText + (o.estLow ? '<br>（明显偏低）' : ''), amText, euText + (o.estLow ? '<br>（明显偏低）' : ''), auText];
     var table = '<div class="scroll ov" tabindex="0" role="region" aria-label="八个步骤总览表"><table>' +
       '<thead><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' +
       '<tbody>' + rows + '</tbody>' +
@@ -401,19 +482,24 @@ window.FLOW_DATA = {
         '<span>预计 ' + esc(estTime(s).replace('约 ', '')) + '</span>' +
         (s.actMin != null ? '<strong>实际 ' + esc(actTime(s)) + '</strong>' : '') + '</a>';
     }).join('') + '</nav>';
-    var key = '<div class="key"><span><i class="han"></i>韩信做</span><span><i class="zhang"></i>张良做</span>' +
-      '<span><i class="xiao"></i>萧何做</span><span>色条越长，预计用时越久</span></div>';
+    var keyCls = { h: 'han', z: 'zhang', m: 'xiao' }, seen = {};
+    var key = '<div class="key">' + steps.filter(function (s) {
+      if (seen[s.who]) { return false; }
+      seen[s.who] = true;
+      return true;
+    }).map(function (s) { return '<span><i class="' + esc(keyCls[s.cls]) + '"></i>' + esc(s.who) + '做</span>'; }).join('') +
+      '<span>色条越长，预计用时越久</span></div>';
 
     var sc = o.scope;
     return '<h2>' + esc(o.title) + '</h2>' +
       '<p class="lead">' + esc(o.lead) + '</p>' +
       totalsHtml([
-        { label: '预计用时合计', value: emText, note: '偏低，不能当准数' },
-        { label: '预计金额合计', value: euText, note: '偏低，不能当准数' },
+        { label: '预计用时合计', value: emText, note: o.estLow ? '偏低，不能当准数' : '' },
+        { label: '预计金额合计', value: euText, note: o.estLow ? '偏低，不能当准数' : '' },
         { label: '到目前实际用时', value: amText, note: '做完的步骤才计入' },
         { label: '到目前实际金额', value: auText, note: '做完的步骤才计入' }
       ]) +
-      '<p class="warn-box">' + esc(o.warn) + '</p>' +
+      (o.warn ? '<p class="warn-box">' + esc(o.warn) + '</p>' : '') +
       '<div class="done todo-box"><h3>' + esc(o.todo.title) + '</h3>' + listHtml(o.todo.items) + '</div>' +
       '<h3 class="gap">时间怎么排</h3>' + track + key + table +
       '<h3 class="gap">' + esc(sc.title) + '</h3>' +
@@ -432,6 +518,7 @@ window.FLOW_DATA = {
         { label: '实际金额', value: actCost(s) }
       ]) +
       '<p class="done">' + esc(s.note) + '</p>' +
+      (s.devTable ? devTableHtml(s.devTable) : '') +
       '<p>谁做：<span class="who ' + esc(s.cls) + '">' + esc(s.who) + '</span></p>' +
       '<p>拿不准问：' + esc(s.ask) + '</p>' +
       '<h3 class="gap">会交什么</h3><p>' + esc(s.will) + '</p>' +
@@ -454,7 +541,7 @@ window.FLOW_DATA = {
   }).join('');
 
   var sidebar = '<aside class="sidebar" aria-label="步骤导航">' +
-    '<div class="brand" data-ui><span class="brand-mark">' + ICON.brand + '</span><span class="brand-text">安装包状态</span></div>' +
+    '<div class="brand" data-ui><span class="brand-mark">' + ICON.brand + '</span><span class="brand-text">' + esc(D.header.brand) + '</span></div>' +
     '<div class="side-pill" data-ui>' + tagHtml(D.header.pill).html + '</div>' +
     '<nav class="nav" aria-label="标签页">' + navHtml + '</nav>' +
   '</aside>';
