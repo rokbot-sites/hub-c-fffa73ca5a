@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>规则与记忆文件</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--bg:#fbfcfc;--fg:#1d2427;--mute:#59666b;--line:#d8dfe0;--soft:#eef2f2;--acc:#0b6a72;--bar:56px}
+:root.dark{color-scheme:dark;--bg:#141819;--fg:#e2e7e8;--mute:#a2aeb2;--line:#2f383b;--soft:#1e2426;--acc:#62c3cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:3;height:var(--bar);background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:center;align-items:stretch;gap:8px}
+.tab{display:flex;align-items:center;padding:0 20px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.tab[aria-current]{color:var(--fg);font-weight:600;border-bottom-color:var(--acc)}
+.page{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding:0 24px}
+.js .page:not(.active){display:none}
+article{min-width:0;max-width:820px;padding:24px 0 30vh}
+.toc{position:sticky;top:var(--bar);align-self:start;max-height:calc(100vh - var(--bar));overflow:auto;padding:20px 0;font-size:14px;line-height:1.5}
+.toc summary{display:none}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc ul ul{padding-left:12px;border-left:1px solid var(--line);margin:2px 0 8px}
+.toc a{display:block;padding:4px 6px;color:var(--fg);text-decoration:none}
+.toc a:hover{color:var(--acc);text-decoration:underline}
+h1{font-size:28px;line-height:1.35;margin:0 0 16px}
+h2{font-size:22px;line-height:1.4;margin:48px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;line-height:1.4;margin:36px 0 6px}
+h1,h2,h3{scroll-margin-top:calc(var(--bar) + 12px)}
+p{margin:10px 0}
+ul,ol{padding-left:1.4em}
+code{font:0.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 4px;border-radius:3px}
+pre{overflow:auto;background:var(--soft);padding:14px;border-radius:6px;font-size:13px;line-height:1.6;overflow-wrap:normal}
+pre code{padding:0;background:none;font-size:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+h4{font-size:16px;line-height:1.4;margin:28px 0 6px}
+h4{scroll-margin-top:calc(var(--bar) + 12px)}
+.toc ul ul ul{margin-bottom:2px}
+html.narrow .page{display:block;padding:0 16px}
+html.narrow .toc{top:var(--bar);z-index:2;background:var(--bg);margin:0 -16px;padding:0 16px;border-bottom:1px solid var(--line);max-height:none;overflow:visible}
+html.narrow .toc summary{display:list-item;padding:10px 0;cursor:pointer;font-weight:600}
+html.narrow .toc nav{max-height:65vh;overflow:auto;padding-bottom:12px}
+html.narrow .toc a{padding:7px 6px}
+html.narrow h1,html.narrow h2,html.narrow h3,html.narrow h4{scroll-margin-top:calc(var(--bar) + 58px)}
+html.narrow h1{font-size:23px}
+html.narrow article{padding-top:20px}
+html.narrow table,html.narrow tbody,html.narrow tr,html.narrow td{display:block;width:100%}
+html.narrow thead{display:none}
+html.narrow tr{margin-bottom:10px;border:1px solid var(--line);border-radius:6px;padding:4px 0}
+html.narrow td{border:0;padding:3px 10px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}
+html.narrow td::before{content:attr(data-l);color:var(--mute)}
+</style>
+<script>(function(){var r=document.documentElement;r.className='js';
+[['(prefers-color-scheme:dark)','dark'],['(max-width:859px)','narrow']].forEach(function(x){var m=matchMedia(x[0]);function f(){r.classList.toggle(x[1],m.matches)}m.addEventListener('change',f);f()})})()</script>
+</head>
+<body>
+<header><a class="tab" href="#team" data-tab="team">团队通用</a><a class="tab" href="#bots" data-tab="bots">各机器人</a></header>
+<main>
+<div class="page" id="team" data-title="团队通用"><details class="toc" open><summary>本页目录</summary><nav aria-label="团队通用目录"><ul><li><a href="#team/team-1">一、结论</a><ul><li><a href="#team/team-2">总表</a></li></ul></li><li><a href="#team/team-3">二、全队通用</a><ul><li><a href="#team/team-4">1. 两份 AGENTS.md</a></li><li><a href="#team/team-5">2. protocol.md（总纲）</a></li><li><a href="#team/team-6">3. protocol_detail/ 分册</a></li><li><a href="#team/team-7">4. 通讯录、共用备忘录、专项规定</a></li><li><a href="#team/team-8">5. 影响记忆的配置</a></li><li><a href="#team/team-9">6. 共享技能包 <code>shared/</code></a></li><li><a href="#team/team-10">7. 规则库（暂停中）</a></li><li><a href="#team/team-11">8. 其他相关</a></li></ul></li><li><a href="#team/team-12">四、读取顺序</a><ul><li><a href="#team/team-13">新会话打开时</a></li><li><a href="#team/team-14">清理上下文后恢复时</a></li><li><a href="#team/team-15">平时干活时</a></li></ul></li><li><a href="#team/team-16">五、用户说的话记到哪里</a></li><li><a href="#team/team-17">六、核对中发现的问题（只列事实，没改）</a><ul><li><a href="#team/team-18">同一条规则写在多处</a></li><li><a href="#team/team-19">说法不一致</a></li><li><a href="#team/team-20">内容过期</a></li></ul></li></ul></nav></details><article><h1>机器人团队的规则、长期记忆和偏好放在哪些文件</h1>
+<p>整理时间：2026-12-30 上午。大小和数量是当时的快照。只做整理，没有改任何规则、记忆、脚本或配置。</p>
+<h2 id="team-1">一、结论</h2>
+<ul><li><strong>全队规则</strong>主要在两处：项目 AGENTS.md（红线和总约定）、<code>team-memory/team/</code> 下的 protocol.md 和它的分册。</li><li><strong>每个机器人的长期偏好</strong>在自己的 INDEX.md 里。这是清理上下文后一定会读的个人文件。</li><li><strong>memo.md（工作笔记）和 decisions-log.md（决定的来历）平时不会自动读到</strong>。要机器人以后一定照做的话，不能只写在这两处。</li><li><strong>“什么时候读”大多靠机器人照规则自己做</strong>。系统能保证的只有：会话打开时自动带进 AGENTS.md，清理后脚本发一条“去读哪些文件”的指令。</li><li><strong>规则库</strong>（单独存规则的库）目前暂停，平时不起作用。</li></ul>
+<p>几个词：</p>
+<ul><li><strong>系统提示</strong>：会话一打开就塞给机器人的底稿。</li><li><strong>清理上下文</strong>：清空对话，让机器人重新读文件接着干。</li><li><strong>前台</strong>：和用户对话的机器人会话。<strong>执行者</strong>：前台派去后台干活的临时帮手。</li></ul>
+<p>读取时机分四种，下表用 ①～④ 表示：</p>
+<div class="tw"><table><thead><tr><th>记号</th><th>意思</th></tr></thead><tbody><tr><td data-l="记号"><div>① 自动带入</div></td><td data-l="意思"><div>会话打开时自动进系统提示</div></td></tr><tr><td data-l="记号"><div>② 恢复必读</div></td><td data-l="意思"><div>接手，或清理上下文后必须读</div></td></tr><tr><td data-l="记号"><div>③ 碰到才读</div></td><td data-l="意思"><div>遇到某类事才读</div></td></tr><tr><td data-l="记号"><div>④ 只供查</div></td><td data-l="意思"><div>平时不读，要查时才看；有些只给脚本用</div></td></tr></tbody></table></div>
+<h3 id="team-2">总表</h3>
+<p>路径没写全的，都相对项目根目录。</p>
+<div class="tw"><table><thead><tr><th>文件</th><th>放什么</th><th>时机</th></tr></thead><tbody><tr><td data-l="文件"><div>全局 AGENTS.md</div></td><td data-l="放什么"><div>全局偏好</div></td><td data-l="时机"><div>①②</div></td></tr><tr><td data-l="文件"><div><code>AGENTS.md</code></div></td><td data-l="放什么"><div>项目总约定、红线</div></td><td data-l="时机"><div>①②</div></td></tr><tr><td data-l="文件"><div><code>team-memory/team/protocol.md</code></div></td><td data-l="放什么"><div>机器人前台总纲</div></td><td data-l="时机"><div>②</div></td></tr><tr><td data-l="文件"><div><code>team-memory/team/protocol_detail/</code></div></td><td data-l="放什么"><div>8 个分册</div></td><td data-l="时机"><div>③</div></td></tr><tr><td data-l="文件"><div><code>team-memory/team/roster.md</code></div></td><td data-l="放什么"><div>通讯录</div></td><td data-l="时机"><div>④（脚本读）</div></td></tr><tr><td data-l="文件"><div><code>team-docs/team/memo.md</code></div></td><td data-l="放什么"><div>全项目事实和约定</div></td><td data-l="时机"><div>③</div></td></tr><tr><td data-l="文件"><div>两份共用规定（见第二节）</div></td><td data-l="放什么"><div>专项规则</div></td><td data-l="时机"><div>③</div></td></tr><tr><td data-l="文件"><div><code>team-memory/team/clear-config.json</code></div></td><td data-l="放什么"><div>清理和 INDEX 的开关</div></td><td data-l="时机"><div>④（脚本读）</div></td></tr><tr><td data-l="文件"><div><code>team-memory/team/team-work-config.json</code></div></td><td data-l="放什么"><div>同时进行上限</div></td><td data-l="时机"><div>④（脚本读）</div></td></tr><tr><td data-l="文件"><div><code>shared/</code> 技能包</div></td><td data-l="放什么"><div>各类做事方法</div></td><td data-l="时机"><div>③</div></td></tr><tr><td data-l="文件"><div><code>rules-db/</code> 规则库</div></td><td data-l="放什么"><div>一条条的规则</div></td><td data-l="时机"><div>④（暂停中）</div></td></tr></tbody></table></div>
+<h2 id="team-3">二、全队通用</h2>
+<h3 id="team-4">1. 两份 AGENTS.md</h3>
+<div class="tw"><table><thead><tr><th>文件</th><th>管什么</th><th>什么时候读</th></tr></thead><tbody><tr><td data-l="文件"><div>全局 AGENTS.md</div></td><td data-l="管什么"><div>只有一件事：发网址用纯文本</div></td><td data-l="什么时候读"><div>① 自动带入；② 恢复指令要求重读</div></td></tr><tr><td data-l="文件"><div><code>AGENTS.md</code></div></td><td data-l="管什么"><div>称呼、团队目录、备忘录用法、红线、回复用户的要求、工作项上限、规则申请暂停等</div></td><td data-l="什么时候读"><div>同上</div></td></tr></tbody></table></div>
+<ul><li>出处：清理脚本 <code>team-memory/team/clear.py</code> 生成的恢复指令。</li><li>清理上下文<strong>不会</strong>重新加载它们，系统提示里还是会话打开时的旧版。所以恢复时要主动读一遍；收到“AGENTS.md 已修改”的通知也要读（靠自觉）。</li></ul>
+<h3 id="team-5">2. protocol.md（总纲）</h3>
+<ul><li>内容：前台不自己干活、每次要守的硬规则、恢复做法、“遇到什么事读哪个分册”的清单。</li><li>时机：② 接手和清理后必读（恢复指令里点名，AGENTS.md 也要求）。</li><li>只适用于通讯录里的机器人前台。执行者和子代理不读。</li><li>旁边的 <code>protocol-outline.md</code> 只有一行指路：“请改读 protocol.md”。</li></ul>
+<h3 id="team-6">3. protocol_detail/ 分册</h3>
+<p>全部是 ③ 碰到才读，出处是总纲的“触发清单”。<strong>读不读靠机器人自觉</strong>，没有脚本强制。</p>
+<div class="tw"><table><thead><tr><th>分册</th><th>管什么</th><th>何时读</th></tr></thead><tbody><tr><td data-l="分册"><div><code>1-memory.md</code></div></td><td data-l="管什么"><div>记忆怎么写、待办日历</div></td><td data-l="何时读"><div>记决定、记日历、整理 INDEX</div></td></tr><tr><td data-l="分册"><div><code>2-comms.md</code></div></td><td data-l="管什么"><div>发消息、改称呼、通知谁</div></td><td data-l="何时读"><div>发消息、改通讯录</div></td></tr><tr><td data-l="分册"><div><code>3-clear.md</code></div></td><td data-l="管什么"><div>清理上下文的步骤</div></td><td data-l="何时读"><div>要清理时</div></td></tr><tr><td data-l="分册"><div><code>5-recover.md</code></div></td><td data-l="管什么"><div>恢复和 INDEX 整理顺序</div></td><td data-l="何时读"><div>INDEX 超限时</div></td></tr><tr><td data-l="分册"><div><code>6-takeover.md</code></div></td><td data-l="管什么"><div>换新会话接手</div></td><td data-l="何时读"><div>用户决定换会话时</div></td></tr><tr><td data-l="分册"><div><code>7-git.md</code></div></td><td data-l="管什么"><div>改完怎么提交存版本</div></td><td data-l="何时读"><div>要提交时</div></td></tr><tr><td data-l="分册"><div><code>8-docs.md</code></div></td><td data-l="管什么"><div>文档存放、省钱、派活、验收分档</div></td><td data-l="何时读"><div>派活、验收、交文档时</div></td></tr><tr><td data-l="分册"><div><code>parts-pilots.md</code></div></td><td data-l="管什么"><div>各部分简介、试点中事项</div></td><td data-l="何时读"><div>要改总纲或分册时</div></td></tr></tbody></table></div>
+<p>没有第 4 号分册，第 4 节“兜底”的全文在总纲里。</p>
+<h3 id="team-7">4. 通讯录、共用备忘录、专项规定</h3>
+<div class="tw"><table><thead><tr><th>文件</th><th>放什么</th><th>什么时候读</th></tr></thead><tbody><tr><td data-l="文件"><div><code>team-memory/team/roster.md</code></div></td><td data-l="放什么"><div>六个机器人的角色、状态、编号</div></td><td data-l="什么时候读"><div>④ 脚本读；开工、恢复时用 <code>send.sh roster whoami</code> 查自己</div></td></tr><tr><td data-l="文件"><div><code>team-docs/team/memo.md</code></div></td><td data-l="放什么"><div>技能包位置、模型名、测试提速等</div></td><td data-l="什么时候读"><div>③ 问到技能包或以前定的事时先读（AGENTS.md）</div></td></tr><tr><td data-l="文件"><div><code>team-docs/team/新功能优先用脚本.md</code></div></td><td data-l="放什么"><div>6 条开发要求</div></td><td data-l="什么时候读"><div>③ 写新功能方案、开发、验收时</div></td></tr><tr><td data-l="文件"><div><code>team-docs/team/无适用规则的工作项的执行规定.md</code></div></td><td data-l="放什么"><div>没有现成规则时怎么做</div></td><td data-l="什么时候读"><div>③ 遇到这种工作项时（AGENTS.md 第 5 条）</div></td></tr><tr><td data-l="文件"><div><code>team-memory/team/before-clear-template.md</code></div></td><td data-l="放什么"><div>清理前记录的写法</div></td><td data-l="什么时候读"><div>③ 清理前</div></td></tr></tbody></table></div>
+<h3 id="team-8">5. 影响记忆的配置</h3>
+<div class="tw"><table><thead><tr><th>文件</th><th>控制什么</th><th>现状</th></tr></thead><tbody><tr><td data-l="文件"><div><code>clear-config.json</code>（在 <code>team-memory/team/</code>）</div></td><td data-l="控制什么"><div>清理阈值、INDEX 上限、是否写清理前记录、是否自动续工、任务看板开关</div></td><td data-l="现状"><div>阈值萧何 25%、董仲舒 15%、其余 10%；任务看板只有萧何开</div></td></tr><tr><td data-l="文件"><div><code>team-work-config.json</code>（同目录）</div></td><td data-l="控制什么"><div>工作项流程最多同时几件</div></td><td data-l="现状"><div>3</div></td></tr></tbody></table></div>
+<p>两个都是脚本读，机器人平时不用读。</p>
+<h3 id="team-9">6. 共享技能包 <code>shared/</code></h3>
+<div class="tw"><table><thead><tr><th>文件</th><th>管什么</th><th>什么时候读</th></tr></thead><tbody><tr><td data-l="文件"><div><code>shared/README.md</code></div></td><td data-l="管什么"><div>技能包目录</div></td><td data-l="什么时候读"><div>③ 开工前先读（AGENTS.md，靠自觉）</div></td></tr><tr><td data-l="文件"><div><code>shared/skills/live-work/SKILL.md</code></div></td><td data-l="管什么"><div>前台怎么派活</div></td><td data-l="什么时候读"><div>③ 超过约 40 秒的活</div></td></tr><tr><td data-l="文件"><div><code>shared/skills/live-work/worker.md</code></div></td><td data-l="管什么"><div>执行者守则</div></td><td data-l="什么时候读"><div>③ 执行者开工时（派活提示词要求）</div></td></tr><tr><td data-l="文件"><div><code>shared/skills/flow-mgmt/SKILL.md</code></div></td><td data-l="管什么"><div>工作项流程</div></td><td data-l="什么时候读"><div>③ 走流程时（AGENTS.md）</div></td></tr><tr><td data-l="文件"><div><code>shared/skills/graphic-designer/SKILL.md</code></div></td><td data-l="管什么"><div>设计做法</div></td><td data-l="什么时候读"><div>③ 做设计时</div></td></tr><tr><td data-l="文件"><div><code>shared/skills/tag-extract/SKILL.md</code></div></td><td data-l="管什么"><div>给需求打标签</div></td><td data-l="什么时候读"><div>③ 要打标时</div></td></tr></tbody></table></div>
+<p>流程本身的模板在 <code>team-memory/team/flows/</code>。</p>
+<p>另有 <code>.pi/agents/general-purpose.md</code>：普通子代理的固定开场，① 派出时自动带上。</p>
+<h3 id="team-10">7. 规则库（暂停中）</h3>
+<div class="tw"><table><thead><tr><th>文件</th><th>放什么</th></tr></thead><tbody><tr><td data-l="文件"><div><code>rules-db/rules.ndjson</code>、<code>tag_tree.json</code>、<code>cases/</code></div></td><td data-l="放什么"><div>规则条目、标签、用户的裁决案例</div></td></tr><tr><td data-l="文件"><div><code>rules-tools/操作说明.md</code>、<code>README.md</code></div></td><td data-l="放什么"><div>怎么提申请、查询、维护</div></td></tr><tr><td data-l="文件"><div><code>team-docs/team/rules_mgt/</code></div></td><td data-l="放什么"><div>申请、处理记录、审核日志</div></td></tr></tbody></table></div>
+<ul><li>用户 2026-12-24 定暂停提申请（AGENTS.md）。董仲舒也不处理、不改库。</li><li>查到的和旧规则文件不一致时，以旧文件为准。</li><li>所以它现在<strong>不是机器人日常读规则的地方</strong>。</li></ul>
+<h3 id="team-11">8. 其他相关</h3>
+<ul><li>用户的<strong>待办日历</strong>是网站，不是项目里的文件，只由萧何查和写。</li><li><code>team-docs/team/memory-plan.md</code> 是记忆方案的早期设计稿，④ 只供查。</li><li><code>.pi/extensions/clear-context.ts</code> 是“清空对话”功能本身，不存记忆。</li></ul>
+<h2 id="team-12">四、读取顺序</h2>
+<h3 id="team-13">新会话打开时</h3>
+<ol><li>系统自动带进两份 AGENTS.md。</li><li>按 AGENTS.md：运行 <code>send.sh roster whoami</code> 认自己，读自己的 INDEX.md，读 protocol.md。</li><li>读 <code>shared/README.md</code>。</li><li>如果是换会话接手：用户说“你是某某，请接替”，再按 <code>6-takeover.md</code> 做。</li></ol>
+<p>第 2、3 步靠机器人自觉。</p>
+<h3 id="team-14">清理上下文后恢复时</h3>
+<p>清理脚本会发一条恢复指令，顺序是：</p>
+<ol><li>读项目和全局两份 AGENTS.md。</li><li>运行 <code>send.sh roster whoami</code>。</li><li>读 INDEX.md 和 protocol.md。</li><li>读最新的清理前记录（开了这个开关的人，现在六个人都开了）。</li><li>按指令回答。这一轮只回答，不整理。</li></ol>
+<p>脚本会核对回答里的工作项编号和状态。但它核对的是答得对不对，不是每个文件有没有真读。</p>
+<h3 id="team-15">平时干活时</h3>
+<ol><li>要做的事命中触发清单 → 先读对应分册。</li><li>要用技能 → 读那个技能包。</li><li>要细节 → 读 memo.md、需求卡。</li><li>要查来历 → 读 decisions-log.md。</li></ol>
+<p>执行者另一套：只看派活提示词、worker.md、需求卡和安全红线，不读通讯录和记忆。</p>
+<h2 id="team-16">五、用户说的话记到哪里</h2>
+<div class="tw"><table><thead><tr><th>用户说的是</th><th>记到哪里</th><th>例子（示意）</th></tr></thead><tbody><tr><td data-l="用户说的是"><div>全队规则</div></td><td data-l="记到哪里"><div>AGENTS.md 或 protocol 分册</div></td><td data-l="例子（示意）"><div>“以后所有人发网址都不加符号”</div></td></tr><tr><td data-l="用户说的是"><div>某个机器人的长期偏好</div></td><td data-l="记到哪里"><div>那个机器人的 INDEX.md</div></td><td data-l="例子（示意）"><div>“曹参，做好的东西直接发给我”</div></td></tr><tr><td data-l="用户说的是"><div>进度和教训</div></td><td data-l="记到哪里"><div>memo.md；必须照做的教训进 INDEX</div></td><td data-l="例子（示意）"><div>“这次没做成，原因记一下”</div></td></tr><tr><td data-l="用户说的是"><div>决定的来历</div></td><td data-l="记到哪里"><div>decisions-log.md</div></td><td data-l="例子（示意）"><div>“这个小功能让韩信开发，做完就发布”</div></td></tr><tr><td data-l="用户说的是"><div>待办、提醒</div></td><td data-l="记到哪里"><div>用户的待办日历（只由萧何记）</div></td><td data-l="例子（示意）"><div>“下周提醒我检查一下”</div></td></tr><tr><td data-l="用户说的是"><div>机器人自己没做完的事</div></td><td data-l="记到哪里"><div>任务登记（<code>tasks/</code>）</div></td><td data-l="例子（示意）"><div>“这处下次一起改”</div></td></tr></tbody></table></div>
+<p>判断长期偏好的办法（1-memory.md）：“换一个项目还成立吗”。成立的进 INDEX，不成立的进 decisions-log。</p>
+<p>待办日历那条：对其他机器人说时，它应先回“已转萧何”，拿到编号才能说记好了。</p>
+<h2 id="team-17">六、核对中发现的问题（只列事实，没改）</h2>
+<h3 id="team-18">同一条规则写在多处</h3>
+<ol><li>“新功能优先用脚本”：单独一份文件，<code>8-docs.md</code> 里也有同名段落。</li><li>“收到通知不回收到”：protocol.md 和 <code>2-comms.md</code> 都有。</li></ol>
+<h3 id="team-19">说法不一致</h3>
+<ol><li>清理前记录试点：<code>3-clear.md</code>、<code>parts-pilots.md</code> 写“萧何和四人”，配置里董仲舒也开着。董仲舒 INDEX 自己也注明了这点。</li></ol>
+<h3 id="team-20">内容过期</h3>
+<ol><li><code>roster.md</code> 说明里的脚本路径还是旧目录名 <code>memory/</code>。</li><li><code>team-docs/team/memory-plan.md</code> 开头仍写“草案、尚未实施”，同一段又写已开始实施。</li><li><code>team-docs/team/memo.md</code> 标的最后更新是 12-22，后面已有更晚的内容。</li></ol></article></div>
+<div class="page" id="bots" data-title="各机器人"><details class="toc" open><summary>本页目录</summary><nav aria-label="各机器人目录"><ul><li><a href="#bots/bots-1">总表</a></li><li><a href="#bots/bots-2">三、每个机器人自己的文件</a><ul><li><a href="#bots/bots-3">1. 同类文件的用途（在 <code>team-memory/&lt;名字&gt;/</code> 下）</a></li><li><a href="#bots/bots-4">2. 各人情况</a><ul><li><a href="#bots/bots-5">萧何（统筹、PA/PM）</a></li><li><a href="#bots/bots-6">张良（产品经理）</a></li><li><a href="#bots/bots-7">韩信（软件开发）</a></li><li><a href="#bots/bots-8">虞姬（平面设计）</a></li><li><a href="#bots/bots-9">曹参（市场研究、访谈主持）</a></li><li><a href="#bots/bots-10">董仲舒（规则管理员）</a></li></ul></li></ul></li><li><a href="#bots/bots-11">六、核对中发现的问题（只列事实，没改）</a><ul><li><a href="#bots/bots-12">同一条规则写在多处</a></li><li><a href="#bots/bots-13">说法不一致</a></li><li><a href="#bots/bots-14">内容过期</a></li><li><a href="#bots/bots-15">没人读或没有读取机制</a></li><li><a href="#bots/bots-16">需要留意</a></li></ul></li></ul></nav></details><article><h1>各机器人</h1>
+<p>读取时机分四种，下表用 ①～④ 表示：</p>
+<div class="tw"><table><thead><tr><th>记号</th><th>意思</th></tr></thead><tbody><tr><td data-l="记号"><div>① 自动带入</div></td><td data-l="意思"><div>会话打开时自动进系统提示</div></td></tr><tr><td data-l="记号"><div>② 恢复必读</div></td><td data-l="意思"><div>接手，或清理上下文后必须读</div></td></tr><tr><td data-l="记号"><div>③ 碰到才读</div></td><td data-l="意思"><div>遇到某类事才读</div></td></tr><tr><td data-l="记号"><div>④ 只供查</div></td><td data-l="意思"><div>平时不读，要查时才看；有些只给脚本用</div></td></tr></tbody></table></div>
+<h2 id="bots-1">总表</h2>
+<p>路径没写全的，都相对项目根目录。</p>
+<div class="tw"><table><thead><tr><th>文件</th><th>放什么</th><th>时机</th></tr></thead><tbody><tr><td data-l="文件"><div><code>team-memory/&lt;名字&gt;/INDEX.md</code></div></td><td data-l="放什么"><div>身份、长期偏好、待办清单</div></td><td data-l="时机"><div>②</div></td></tr><tr><td data-l="文件"><div><code>team-memory/&lt;名字&gt;/memo.md</code></div></td><td data-l="放什么"><div>进度、决定、教训</div></td><td data-l="时机"><div>③</div></td></tr><tr><td data-l="文件"><div><code>team-memory/&lt;名字&gt;/decisions-log.md</code></div></td><td data-l="放什么"><div>阶段安排和来历</div></td><td data-l="时机"><div>④</div></td></tr><tr><td data-l="文件"><div><code>team-memory/&lt;名字&gt;/before-clear/</code></div></td><td data-l="放什么"><div>清理前手上的活</div></td><td data-l="时机"><div>②</div></td></tr><tr><td data-l="文件"><div><code>team-memory/&lt;名字&gt;/tasks/</code></div></td><td data-l="放什么"><div>每件工作的需求和状态</div></td><td data-l="时机"><div>③</div></td></tr></tbody></table></div>
+<h2 id="bots-2">三、每个机器人自己的文件</h2>
+<h3 id="bots-3">1. 同类文件的用途（在 <code>team-memory/&lt;名字&gt;/</code> 下）</h3>
+<div class="tw"><table><thead><tr><th>文件</th><th>做什么</th><th>什么时候读</th></tr></thead><tbody><tr><td data-l="文件"><div><code>INDEX.md</code></div></td><td data-l="做什么"><div>我是谁、长期偏好、规则出处、脚本自动生成的工作清单</div></td><td data-l="什么时候读"><div>② 接手和清理后必读</div></td></tr><tr><td data-l="文件"><div><code>memo.md</code></div></td><td data-l="做什么"><div>进度、决定、经验教训的流水账</div></td><td data-l="什么时候读"><div>③ 需要细节时。<strong>清理后不会自动读</strong></div></td></tr><tr><td data-l="文件"><div><code>decisions-log.md</code></div></td><td data-l="做什么"><div>阶段性、项目性决定和来历；只增不改</div></td><td data-l="什么时候读"><div>④ 用户问起或查来历时</div></td></tr><tr><td data-l="文件"><div><code>before-clear/</code></div></td><td data-l="做什么"><div>每次清理前写的“手上的活”，保留最近 20 份</div></td><td data-l="什么时候读"><div>② 清理后读最新一份</div></td></tr><tr><td data-l="文件"><div><code>last-before-clear.md</code></div></td><td data-l="做什么"><div>指向最新那份记录</div></td><td data-l="什么时候读"><div>② 同上</div></td></tr><tr><td data-l="文件"><div><code>tasks/</code></div></td><td data-l="做什么"><div>每件工作的需求卡、状态、产出；<code>index.json</code> 是总登记</div></td><td data-l="什么时候读"><div>③ 做到那件事时</div></td></tr><tr><td data-l="文件"><div><code>任务看板.json</code></div></td><td data-l="做什么"><div>没做完的工作和待用户答复的问题</div></td><td data-l="什么时候读"><div>③ 查进度、汇报、开工时</div></td></tr><tr><td data-l="文件"><div><code>todo-notes.json</code></div></td><td data-l="做什么"><div>旧备忘录，已停用，只读保留</div></td><td data-l="什么时候读"><div>④ 用户问旧备忘才查</div></td></tr><tr><td data-l="文件"><div><code>clear-log.jsonl</code></div></td><td data-l="做什么"><div>清理脚本日志</div></td><td data-l="什么时候读"><div>④ 规则明写<strong>不读</strong></div></td></tr><tr><td data-l="文件"><div><code>auto-resume.json</code></div></td><td data-l="做什么"><div>自动续工的防空转计数</div></td><td data-l="什么时候读"><div>④ 脚本用</div></td></tr><tr><td data-l="文件"><div><code>clear-bg.guard</code>、<code>clear-bg.log</code>、各类 <code>.lock</code></div></td><td data-l="做什么"><div>脚本运行用的锁和日志</div></td><td data-l="什么时候读"><div>④ 不是记忆</div></td></tr></tbody></table></div>
+<ul><li>INDEX 上限 15KB。超了清理时会提醒，下一轮整理。</li><li>为节省阅读量，自动段只列最近 5 项已结束的工作。</li><li>INDEX、memo、decisions-log 要提交版本库（改坏可找回）。清理前记录不提交。</li></ul>
+<h3 id="bots-4">2. 各人情况</h3>
+<p>所有人都有：INDEX.md、memo.md、decisions-log.md、before-clear/、last-before-clear.md、tasks/、clear-log.jsonl、clear-bg 两个文件。下面只写“另外有什么”。</p>
+<h4 id="bots-5">萧何（统筹、PA/PM）</h4>
+<ul><li><strong>大小</strong>：INDEX 约 15KB（快到上限）；memo 24KB；decisions-log 107KB；记忆目录共 44MB。</li><li><strong>另外有</strong>：任务看板.json、todo-notes.json、auto-resume.json。</li><li><strong>少见的文件</strong>：<code>规则测试.md</code>、<code>规则测试-2.md</code>（规则库的临时汇总）；<code>tools/</code> 里的待办日历小工具；一个空壳任务文件夹（里面只有锁文件）。</li><li><strong>INDEX 小节</strong>：我是谁、长期偏好、清理前工作、任务看板、有日期的事、规则出处、日志在哪、自动段。</li><li><strong>长期偏好主要管</strong>：通知谁、派活和流转由谁定、怎么回复用户、做原型、静态页发布、派执行者、写脚本、验收和替换、待办日历、派活资料要给全。</li><li><strong>不同点</strong>：唯一启用任务看板的；自动段不列“进行中”。</li></ul>
+<h4 id="bots-6">张良（产品经理）</h4>
+<ul><li><strong>大小</strong>：INDEX 12KB；memo 103KB；decisions-log 26KB；共 260MB。</li><li><strong>另外有</strong>：todo-notes.json、auto-resume.json。</li><li><strong>INDEX 小节</strong>：我是谁、长期决定和偏好、规则出处、自动段。</li><li><strong>偏好主要管</strong>：产品视角、派活写法、模型和原型、释放执行者、脚本是否进版本库、视觉需求找谁、清理注意事项。</li><li><strong>不同点</strong>：偏好里派活细则最细；没有“日志在哪”一节。</li></ul>
+<h4 id="bots-7">韩信（软件开发）</h4>
+<ul><li><strong>大小</strong>：INDEX 约 15KB（几乎顶到上限）；memo 72KB；decisions-log 36KB；共 768MB。</li><li><strong>另外有</strong>：todo-notes.json、auto-resume.json。</li><li><strong>INDEX 小节</strong>：我是谁、长期决定和偏好、规则出处、自动段。</li><li><strong>偏好主要管</strong>：先问再动手、什么时候找张良评审、开工前问什么、替换上线和备份、安全写法、派执行者、做原型、自己的测试教训。</li><li><strong>不同点</strong>：特别写明“以后必须照做的教训要进 INDEX”，因为清理后不读 memo。进行中的工作最多（20 项）。</li></ul>
+<h4 id="bots-8">虞姬（平面设计）</h4>
+<ul><li><strong>大小</strong>：INDEX 9KB；memo 7KB；decisions-log 不到 1KB；共 47MB。</li><li><strong>另外有</strong>：没有 todo-notes.json、auto-resume.json。</li><li><strong>INDEX 小节</strong>：我是谁、长期决定和偏好、自动段。</li><li><strong>偏好主要管</strong>：共用脚本不自己改、派执行者、设计稿打包方式、做原型、网页优化出稿方式、写脚本。</li><li><strong>不同点</strong>：做设计先读 graphic-designer 技能包；INDEX 没有单独的“规则出处”节。</li></ul>
+<h4 id="bots-9">曹参（市场研究、访谈主持）</h4>
+<ul><li><strong>大小</strong>：INDEX 8KB；memo 5KB；decisions-log 不到 1KB；共 18MB。</li><li><strong>另外有</strong>：todo-notes.json、auto-resume.json。</li><li><strong>INDEX 小节</strong>：我是谁、长期偏好、规则出处、日志在哪、自动段。</li><li><strong>偏好主要管</strong>：访谈怎么做和归档、产品资料、模型和原型、释放执行者、脚本。</li><li><strong>不同点</strong>：有曹参专用的做事文件：<code>team-docs/曹参/focus-group-moderator/SKILL.md</code>（做访谈前读）。</li></ul>
+<h4 id="bots-10">董仲舒（规则管理员）</h4>
+<ul><li><strong>大小</strong>：INDEX 9KB；memo 15KB；decisions-log 不到 1KB；共 2.5MB。</li><li><strong>另外有</strong>：todo-notes.json、auto-resume.json。</li><li><strong>INDEX 小节</strong>：我是谁、长期偏好、清理前工作、规则出处、日志在哪、自动段。</li><li><strong>偏好主要管</strong>：规则库暂停和重启后的做法、规则和 memo 分工、查重复和矛盾、回复和请用户定事、派活、写脚本、做原型。</li><li><strong>不同点</strong>：直接向用户汇报；工作范围在 <code>team-docs/萧何/20261221-董仲舒-工作范围.md</code>；memo 按规定只记事、不留规则。</li></ul>
+<h2 id="bots-11">六、核对中发现的问题（只列事实，没改）</h2>
+<h3 id="bots-12">同一条规则写在多处</h3>
+<ol><li>“做原型用指定模型、只发静态页”：六个人的 INDEX 各写一遍，<code>team-docs/team/memo.md</code> 第 3 节也有。</li><li>“执行者记编号、用完释放”“脚本写明在不在版本库”：多个 INDEX 各写一遍，措辞不完全一样。</li></ol>
+<h3 id="bots-13">说法不一致</h3>
+<ol><li><code>1-memory.md</code> 说 INDEX 手写部分是固定四块。实际各人小节名和数量不同（见第三节）。</li></ol>
+<h3 id="bots-14">内容过期</h3>
+<ol><li>萧何、张良、韩信 memo.md 开头仍写“用户交代的事用 todo.sh 记”，现行是记待办日历。</li></ol>
+<h3 id="bots-15">没人读或没有读取机制</h3>
+<ol><li>萧何的两个“规则测试”文件（约 490KB）和空壳任务文件夹：没找到规定的读取时机。</li><li>各人的 memo.md、decisions-log.md：有用途，但清理后不会自动读。写在里面的要求可能被忘。</li></ol>
+<h3 id="bots-16">需要留意</h3>
+<ul><li>韩信、萧何的 INDEX 快到 15KB 上限。</li></ul></article></div>
+</main>
+<script>
+(function(){
+var PAGES=['team','bots'],pos={},cur=null,timer=0;
+history.scrollRestoration='manual';
+try{pos=JSON.parse(sessionStorage.getItem('memfiles-pos'))||{}}catch(e){}
+var mq=matchMedia('(max-width:859px)');
+function tocs(){document.querySelectorAll('.toc').forEach(function(d){d.open=!mq.matches})}
+mq.addEventListener('change',tocs);tocs();
+function parse(){var p=location.hash.slice(1).split('/');return{page:PAGES.indexOf(p[0])<0?'team':p[0],id:p[1]||''}}
+function save(){
+ clearTimeout(timer);timer=0;
+ if(!cur)return;
+ pos[cur]=scrollY;
+ try{sessionStorage.setItem('memfiles-pos',JSON.stringify(pos))}catch(e){}
+}
+function record(){save();history.replaceState({y:scrollY},'')}
+function show(y){
+ var h=parse();cur=h.page;
+ PAGES.forEach(function(p){document.getElementById(p).classList.toggle('active',p===cur)});
+ document.querySelectorAll('.tab').forEach(function(a){a.dataset.tab===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.title=document.getElementById(cur).dataset.title+' - 规则与记忆文件';
+ var t=h.id&&document.getElementById(h.id);
+ if(typeof y==='number')scrollTo(0,y);
+ else if(t)t.scrollIntoView();
+ else scrollTo(0,pos[cur]||0);
+}
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a[href^="#"]');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();
+ record();
+ if(mq.matches)tocs();
+ var href=a.getAttribute('href');
+ if(href!==location.hash)history.pushState(null,'',href);
+ show();
+ record();
+});
+addEventListener('popstate',function(e){
+ clearTimeout(timer);timer=0;
+ if(mq.matches)tocs();
+ show(e.state?e.state.y:undefined);
+});
+addEventListener('scroll',function(){clearTimeout(timer);timer=setTimeout(record,120)},{passive:true});
+addEventListener('pagehide',record);
+show(history.state?history.state.y:undefined);
+})();
+</script>
+</body>
+</html>
