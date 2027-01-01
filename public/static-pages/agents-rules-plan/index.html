@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md 和团队规则优化：方案（第 1 版，给主公看）</title>
+<style>
+:root{--bg:#fbfcfc;--fg:#1d2427;--mute:#59666b;--line:#d8dfe0;--soft:#eef2f2;--acc:#0b6a72;--warn:#8a5300}
+@media (prefers-color-scheme:dark){:root{--bg:#141819;--fg:#e2e7e8;--mute:#a2aeb2;--line:#2f383b;--soft:#1e2426;--acc:#62c3cb;--warn:#e5b366}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+main{max-width:820px;margin:0 auto;padding:24px 24px 30vh}
+h1{font-size:28px;line-height:1.35;margin:0 0 16px}
+h2{font-size:22px;line-height:1.4;margin:48px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p{margin:10px 0}
+ul,ol{padding-left:1.4em}
+a{color:var(--acc)}
+.status{color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:8px 14px;font-weight:600}
+nav{background:var(--soft);border-radius:6px;padding:10px 16px;margin:16px 0}
+nav p{margin:0;color:var(--mute)}
+nav ul{list-style:none;padding:0;margin:4px 0 0}
+nav a{display:block;padding:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;margin:14px 0;overflow-wrap:break-word}
+table:not(.wide) th:first-child{width:7.5em}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.decide{border:2px solid var(--warn);border-left-width:8px;border-radius:6px;padding:4px 16px 8px;margin:48px 0 16px}
+.decide h2{color:var(--warn);margin-top:10px}
+.decide li{margin:12px 0}
+@media (max-width:859px){
+ main{padding:20px 16px 30vh}
+ h1{font-size:23px}
+ .decide{padding:4px 10px 8px}
+}
+@media (max-width:599px){
+ table.wide,table.wide tbody,table.wide tr,table.wide td{display:block;width:100%}
+ table.wide thead{display:none}
+ table.wide tr{border:1px solid var(--line);border-radius:6px;margin:10px 0;overflow:hidden}
+ table.wide td{border:0;border-top:1px solid var(--line)}
+ table.wide td:first-child{border-top:0;background:var(--soft);font-weight:600}
+ table.wide td.num:first-child::before{content:attr(data-label) " "}
+ table.wide td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12px;color:var(--mute);font-weight:400}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>AGENTS.md 和团队规则优化：方案（第 1 版，给主公看）</h1>
+<nav>
+<p>目录</p>
+<ul>
+<li><a href="#s1">一、先回答：两个 INDEX 技能包在正常使用吗</a></li>
+<li><a href="#s2">二、现在的问题</a></li>
+<li><a href="#s3">三、改完以后，什么放哪里</a></li>
+<li><a href="#s4">四、AGENTS.md 逐条怎么处理</a></li>
+<li><a href="#s5">五、总纲和分册怎么改</a></li>
+<li><a href="#s6">六、重复和矛盾怎么处理</a></li>
+<li><a href="#s7">七、各机器人 INDEX 里该进团队规则的</a></li>
+<li><a href="#s8">八、新技能包：优化团队规则</a></li>
+<li><a href="#s9">九、怎么做、要多久</a></li>
+<li><a href="#s10">十、请主公定</a></li>
+</ul>
+</nav>
+<p class="status">2027-01-01 萧何拟。状态：只是方案，规则、技能包、脚本都没改。数字标“估算”的，要写出副本才准。</p>
+<section id="s1">
+<h2>一、先回答：两个 INDEX 技能包在正常使用吗</h2>
+<p><strong>在用，可以定为 v1。</strong></p>
+<table><thead><tr><th>查了什么</th><th>结果</th></tr></thead><tbody>
+<tr><td data-label="查了什么">放好没有</td><td data-label="结果">2026-12-31 上线，2027-01-01 12:55 更新过一次；都已提交，没有没提交的改动</td></tr>
+<tr><td data-label="查了什么">有没有入口</td><td data-label="结果">共享目录 README、团队规则总纲都写了什么时候用</td></tr>
+<tr><td data-label="查了什么">优化 INDEX</td><td data-label="结果">六个机器人（萧何、韩信、张良、曹参、虞姬、董仲舒）都照它整理过，都换上了，清空后都能正常接手，试用都通过</td></tr>
+<tr><td data-label="查了什么">写 INDEX</td><td data-label="结果">六个机器人整理时都用了它的标准。<strong>平时单独加一条、改一条时是不是每次都先读它，没有逐次查证</strong></td></tr>
+</tbody></table>
+<p><strong>版本号有一处要改</strong>：两个技能包末尾现在写着 v1（12-31）、v2（01-01）。主公定现在的内容是 v1，所以把旧的两条改叫“试用第 1 稿、试用第 2 稿”，现在的内容记成“v1 正式版”，内容一字不动。</p>
+<p><strong>以后怎么管版本</strong>（三个技能包都一样）：</p>
+<ul>
+<li>每个技能包加一个 CHANGELOG.md（更新日志），每次更新写一条：版本号、日期、改了什么、为什么、主公哪天同意的、旧版怎么找回。</li>
+<li>SKILL.md 开头只留一行“当前版本”，更新日志不用每次读。</li>
+<li>改意思的升大号（v2），改错字、改路径的升小号（v1.1）。每个版本在 shared 仓库打标记，能随时退回。</li>
+</ul>
+</section>
+<section id="s2">
+<h2>二、现在的问题</h2>
+<table><thead><tr><th>问题</th><th>查到的情况</th></tr></thead><tbody>
+<tr><td data-label="问题">AGENTS.md 太杂</td><td data-label="查到的情况">10.2KB，只有安全红线约 3KB。清空恢复时它在系统提示里一份、又重读一份，等于读两遍</td></tr>
+<tr><td data-label="问题">重复</td><td data-label="查到的情况">总纲的“恢复”一节和 5-recover.md 有 13 句几乎一样；“通讯录、看板只用脚本改”“提交要带文件名”“AGENTS.md 改了先重读”也各写两处</td></tr>
+<tr><td data-label="问题">过时</td><td data-label="查到的情况">六个机器人都开了任务看板，规则里还到处写“没开的怎么做”，7 个文件都有看板开关说明</td></tr>
+<tr><td data-label="问题">矛盾</td><td data-label="查到的情况">见第六节，已找到 3 处</td></tr>
+<tr><td data-label="问题">分册大小不匀</td><td data-label="查到的情况">10-release、9-dispatch、1-memory 都在 8KB 以上，做一件小事也要整份读</td></tr>
+</tbody></table>
+</section>
+<section id="s3">
+<h2>三、改完以后，什么放哪里</h2>
+<table class="wide"><thead><tr><th>文件</th><th>只放什么</th><th>谁读</th></tr></thead><tbody>
+<tr><td data-label="文件">AGENTS.md</td><td data-label="只放什么">安全红线；项目管理：目录和共享技能包在哪、称呼、测试内容约定、机器人怎么接手</td><td data-label="谁读">本项目所有会话</td></tr>
+<tr><td data-label="文件">protocol.md（总纲）</td><td data-label="只放什么">每个机器人不管做什么都要守的工作规则，和“做什么事 → 读哪个分册”的入口</td><td data-label="谁读">登记过的机器人</td></tr>
+<tr><td data-label="文件">protocol_detail/（分册）</td><td data-label="只放什么">只在做某类事时才用的规则</td><td data-label="谁读">做那件事之前读</td></tr>
+<tr><td data-label="文件">技能包</td><td data-label="只放什么">一整套做法，带脚本</td><td data-label="谁读">用到时读</td></tr>
+<tr><td data-label="文件">各人 INDEX</td><td data-label="只放什么">只管这一个机器人的</td><td data-label="谁读">本人</td></tr>
+</tbody></table>
+<p>同一条规则只写一处，别处只指路。<strong>例外</strong>：安全红线里给执行者看的那几句，执行者读不到 AGENTS.md，必须保留几份，已有脚本检查是否一字不差。</p>
+</section>
+<section id="s4">
+<h2>四、AGENTS.md 逐条怎么处理</h2>
+<table class="wide"><thead><tr><th>现在的内容</th><th>大小</th><th>建议</th></tr></thead><tbody>
+<tr><td data-label="现在的内容">安全红线</td><td data-label="大小">3.0KB</td><td data-label="建议">留，一字不改</td></tr>
+<tr><td data-label="现在的内容">机器人前台接手规定</td><td data-label="大小">1.3KB</td><td data-label="建议">留</td></tr>
+<tr><td data-label="现在的内容">团队目录、共享技能包、称呼、测试内容约定</td><td data-label="大小">0.8KB</td><td data-label="建议">留</td></tr>
+<tr><td data-label="现在的内容">项目备忘录</td><td data-label="大小">0.9KB</td><td data-label="建议">留一行说明在哪；记日历、旧备忘录的做法，1-memory.md 已有，删</td></tr>
+<tr><td data-label="现在的内容">回复和执行主公指令（6 条）</td><td data-label="大小">2.2KB</td><td data-label="建议">移到总纲；AGENTS.md 留一句“说白话，只写核实过的，指令不清楚先问”</td></tr>
+<tr><td data-label="现在的内容">流程管理技能包</td><td data-label="大小">0.3KB</td><td data-label="建议">移到总纲入口</td></tr>
+<tr><td data-label="现在的内容">机器人ID</td><td data-label="大小">0.4KB</td><td data-label="建议">移到 2-comms.md</td></tr>
+<tr><td data-label="现在的内容">规则申请暂停</td><td data-label="大小">0.7KB</td><td data-label="建议">总纲留一句“现在暂停”，重新启用的步骤移到规则管理的文件。董仲舒的备忘录写着“入库前重读 AGENTS.md 确认没暂停”，要同时改</td></tr>
+<tr><td data-label="现在的内容">工作项流程同时进行上限</td><td data-label="大小">0.5KB</td><td data-label="建议">移到流程管理技能包</td></tr>
+</tbody></table>
+<p><strong>效果（估算）</strong>：AGENTS.md 从 10.2KB 降到约 5.7KB。总纲接了这些内容，会从 10.5KB 涨到 12～13KB。一次恢复要读的总量，从约 31KB 降到约 24KB。</p>
+<p><strong>代价</strong>：没登记的临时会话不读总纲，以后只看得到 AGENTS.md 里那一句，看不到完整的 6 条。</p>
+</section>
+<section id="s5">
+<h2>五、总纲和分册怎么改</h2>
+<p><strong>总纲</strong>：加上面移来的 6 条；删“没开任务看板”的说法；各人 INDEX 里都有的“任务看板怎么查”一行，改由总纲写一次；入口跟着分册一起改。</p>
+<p><strong>分册</strong>：两类事从来不一起做的才拆，不为了变小而拆。</p>
+<table><thead><tr><th>现在</th><th>建议</th></tr></thead><tbody>
+<tr><td data-label="现在">1-memory</td><td data-label="建议">拆成“记忆和 INDEX”“待办日历”。日历那部分只有萧何写日历时要全读，其他人只需“转萧何”几句</td></tr>
+<tr><td data-label="现在">9-dispatch</td><td data-label="建议">拆成“派活之前”（模型、派活信息、资料给全）和“派活之后”（汇报、返工、释放、请主公定事）</td></tr>
+<tr><td data-label="现在">10-release</td><td data-label="建议">拆成“测试和试用”“上线、发布、替换”</td></tr>
+<tr><td data-label="现在">5-recover</td><td data-label="建议">取消。恢复时只读总纲，所以恢复规则留在总纲，超限怎么办并进 1-memory</td></tr>
+<tr><td data-label="现在">parts-pilots</td><td data-label="建议">取消。现在没有试点，总纲留一行即可</td></tr>
+<tr><td data-label="现在">2、3、6、7、8、11</td><td data-label="建议">不拆，只删重复和过时的</td></tr>
+</tbody></table>
+<p>旧文件名在很多地方被引用（至少 40 个文件提到这些规则文件），所以留一张“旧名字 → 现在看哪里”的对照表，旧文档不用逐份改。</p>
+</section>
+<section id="s6">
+<h2>六、重复和矛盾怎么处理</h2>
+<p><strong>重复</strong>：留最该看到它的那一处，其他改成指路。意思只差一点的，不算重复，按矛盾处理。</p>
+<p><strong>矛盾</strong>：谁来定，主公还在考虑，三种办法供参考。</p>
+<table class="wide"><thead><tr><th>办法</th><th>怎么做</th><th>好处</th><th>代价</th></tr></thead><tbody>
+<tr><td data-label="办法">甲</td><td data-label="怎么做">每一处都由主公定</td><td data-label="好处">最稳</td><td data-label="代价">小事也要主公看</td></tr>
+<tr><td data-label="办法"><strong>乙（建议）</strong></td><td data-label="怎么做">分三类，见下</td><td data-label="好处">主公只看真正要判断的</td><td data-label="代价">分类可能分错，所以全部列给主公看</td></tr>
+<tr><td data-label="办法">丙</td><td data-label="怎么做">都由萧何定，做完报主公</td><td data-label="好处">最快</td><td data-label="代价">可能改掉主公的本意，不建议</td></tr>
+</tbody></table>
+<p>乙的三类：</p>
+<ol>
+<li><strong>事实写错的</strong>（路径不对、文件已不在、功能已取消）：萧何直接改，列给主公看。</li>
+<li><strong>主公先后说法不同，日期清楚的</strong>：以最新的为准，列出两句原话，主公一次看完、一起同意。</li>
+<li><strong>分不清哪句为准，或碰到安全红线的</strong>：逐条请主公定，每条写两句原文、影响、建议。没定之前，两句都不动。</li>
+</ol>
+<p><strong>已找到的 3 处</strong>（还没逐句查全）：</p>
+<table class="wide"><thead><tr><th>矛盾</th><th>属于哪类</th><th>建议</th></tr></thead><tbody>
+<tr><td data-label="矛盾">总纲写“40 秒以内、不超过 3 个环节自己做”；边干边聊技能包还写“用了 2 次工具没做完就转出去”</td><td class="num" data-label="属于哪类">2</td><td data-label="建议">以总纲为准</td></tr>
+<tr><td data-label="矛盾">共享目录 README 写“超过 1 分钟才用边干边聊”，总纲是 40 秒</td><td class="num" data-label="属于哪类">2</td><td data-label="建议">改成 40 秒</td></tr>
+<tr><td data-label="矛盾">任务脚本的目录写成相对地址，换个目录运行会误报“没有进行中的任务”</td><td class="num" data-label="属于哪类">1</td><td data-label="建议">改成完整地址（主公已同意）</td></tr>
+</tbody></table>
+</section>
+<section id="s7">
+<h2>七、各机器人 INDEX 里该进团队规则的</h2>
+<p>六份 INDEX 我都看过一遍（主公要求看的，只看 INDEX，没翻别的记忆）。</p>
+<p><strong>主公已经定的</strong>：加 5 件（清空前记执行者 ID、记没谈完的事、先确认连的是假服务、开浏览器写明超时、目录用完整地址），这次一起改。“请主公定事的写法”不加；“执行者不看记忆目录”等待办日历 T-94 再谈。</p>
+<p><strong>对比后新发现 4 件</strong>（几个人都写了，团队规则没有或没写清）：</p>
+<table class="wide"><thead><tr><th>内容</th><th>谁写了</th><th>建议</th></tr></thead><tbody>
+<tr><td data-label="内容">改团队规则文字之前，先告诉董仲舒</td><td data-label="谁写了">张良、曹参、虞姬</td><td data-label="建议">加进 7-git.md，和“改规则先读哪里”放一起</td></tr>
+<tr><td data-label="内容">写脚本前先运行 scripts.py 查现成的</td><td data-label="谁写了">曹参、虞姬、董仲舒</td><td data-label="建议">11-scripts.md 只说“用脚本查询工具”，没写是哪个，补上文件名</td></tr>
+<tr><td data-label="内容">做新页面、跑测试前看项目备忘录的两段约定</td><td data-label="谁写了">做新页面：张良、韩信、虞姬；跑测试：张良、韩信</td><td data-label="建议">总纲入口加一行，各人 INDEX 删</td></tr>
+<tr><td data-label="内容">保险箱代码不派韩信</td><td data-label="谁写了">萧何、张良、韩信</td><td data-label="建议">11-scripts.md 现在只有半句，写清楚，各人 INDEX 删</td></tr>
+</tbody></table>
+</section>
+<section id="s8">
+<h2>八、新技能包：优化团队规则</h2>
+<p>名字暂定 rules-optimize，放 shared/skills/。<strong>只由主公触发</strong>，由萧何做，主公可以另指定人。</p>
+<p><strong>里面有什么</strong></p>
+<ul>
+<li>SKILL.md：什么时候用、放哪里的判断表（第三节）、步骤、矛盾处理办法、怎么算通过。</li>
+<li>两种用法：平时加、改、删一条；整份整理。</li>
+<li>对照稿模板、CHANGELOG.md。</li>
+</ul>
+<p><strong>脚本</strong>（机械的交给脚本，判断留给模型）</p>
+<table><thead><tr><th>脚本</th><th>做什么</th></tr></thead><tbody>
+<tr><td data-label="脚本">拆句编号</td><td data-label="做什么">把规则文件逐句拆开、编号，不靠手抄</td></tr>
+<tr><td data-label="脚本">找重复</td><td data-label="做什么">列出写法相近的句子。意思一样但写法不同的找不出来，要模型再通读一遍</td></tr>
+<tr><td data-label="脚本">查指路</td><td data-label="做什么">检查指向的文件、段名还在不在，入口有没有漏</td></tr>
+<tr><td data-label="脚本">查漏句</td><td data-label="做什么">旧文件每一句，在对照稿里都要有去处，少一句就报错</td></tr>
+</tbody></table>
+<p>现有的两个检查脚本（规则结构、红线一字不差）接着用；结构检查要跟着新结构改。备份和替换照现在的规定做，先不写脚本。</p>
+<p><strong>和 INDEX 技能包的分工</strong>：INDEX 技能包管各人自己的文件；这个管 AGENTS.md、总纲、分册。INDEX 里发现该进团队规则的，主公同意后，转到这个技能包做。</p>
+</section>
+<section id="s9">
+<h2>九、怎么做、要多久</h2>
+<table class="wide"><thead><tr><th>步</th><th>做什么</th><th>谁做</th><th>用时</th></tr></thead><tbody>
+<tr><td class="num" data-label="步">1</td><td data-label="做什么">INDEX 技能包定为 v1，建更新日志</td><td data-label="谁做">萧何</td><td data-label="用时">约 2 分钟</td></tr>
+<tr><td class="num" data-label="步">2</td><td data-label="做什么">写新技能包和 4 个脚本，测好</td><td data-label="谁做">萧何派执行者写说明，韩信写脚本</td><td data-label="用时">说明约 4 分钟；脚本约 9 分钟</td></tr>
+<tr><td class="num" data-label="步">3</td><td data-label="做什么">用它逐句整理，在副本里写出全部新文件、对照稿、矛盾清单</td><td data-label="谁做">萧何定，执行者成文</td><td data-label="用时">约 10 分钟</td></tr>
+<tr><td class="num" data-label="步">4</td><td data-label="做什么">逐句核对，看有没有漏的、意思变了的</td><td data-label="谁做">张良</td><td data-label="用时">约 4～7 分钟一轮</td></tr>
+<tr><td class="num" data-label="步">5</td><td data-label="做什么"><strong>主公看改前改后，定矛盾</strong></td><td data-label="谁做">主公</td><td data-label="用时">看主公时间</td></tr>
+<tr><td class="num" data-label="步">6</td><td data-label="做什么">主公说“换”以后：备份、替换、跑检查</td><td data-label="谁做">萧何</td><td data-label="用时">约 2 分钟</td></tr>
+<tr><td class="num" data-label="步">7</td><td data-label="做什么">萧何先清空试用，通过后其他人重读新规则</td><td data-label="谁做">萧何，再到全队</td><td data-label="用时">未估</td></tr>
+<tr><td class="num" data-label="步">8</td><td data-label="做什么">新技能包定为 v1；规则库要跟着改的，记进董仲舒的清单</td><td data-label="谁做">萧何、董仲舒</td><td data-label="用时">约 1 分钟</td></tr>
+</tbody></table>
+<p>用时说明：执行者和核对的时间，取自以前同类工作的中位数；萧何自己的是按写字量估的。第 3 步没有完全同类的记录，是粗估。机器人干活的时间加起来约半小时出头，不含排队和主公看的时间。</p>
+<p><strong>出错怎么退</strong>：每步不通过就停下报主公。替换前整份备份，换上后检查不过，马上退回旧文件。</p>
+</section>
+<section id="s10" class="decide">
+<h2>十、请主公定</h2>
+<ol>
+<li>“回复和执行主公指令”6 条，移到总纲、AGENTS.md 留一句，行不行？<strong>建议行。</strong></li>
+<li>矛盾由谁定：甲、乙、丙？<strong>建议乙。</strong>主公还在考虑的，可以先不定，不影响第 1、2 步。</li>
+<li>分册照第五节拆 3 个、取消 2 个，行不行？<strong>建议行。</strong></li>
+<li>第七节新发现的 4 件，加不加？<strong>建议都加。</strong></li>
+<li>方向没问题的话，先做第 1、2 步，行不行？<strong>建议行</strong>，这两步不动 AGENTS.md 和团队规则。</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
