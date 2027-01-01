@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGENTS.md 和团队规则优化：方案（第 2 版）</title>
+<title>AGENTS.md 和团队规则优化：方案（第 5 版）</title>
 <style>
 :root{--bg:#fbfcfc;--fg:#1d2427;--mute:#59666b;--line:#d8dfe0;--soft:#eef2f2;--acc:#0b6a72;--warn:#8a5300}
 @media (prefers-color-scheme:dark){:root{--bg:#141819;--fg:#e2e7e8;--mute:#a2aeb2;--line:#2f383b;--soft:#1e2426;--acc:#62c3cb;--warn:#e5b366}}
@@ -47,15 +47,17 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
 table.even th:first-child{width:60%}
 table.split th:first-child{width:10.5em!important}
 .decide p strong{color:var(--warn);font-size:19px}
+div.decide{margin:20px 0;background:color-mix(in srgb,var(--warn) 12%,transparent)}
+li>ul{margin:6px 0}
 </style>
 </head>
 <body>
 <main>
-<h1>AGENTS.md 和团队规则优化：方案（第 2 版）</h1>
+<h1>AGENTS.md 和团队规则优化：方案（第 5 版）</h1>
 <nav>
 <p>目录</p>
 <ul>
-<li><a href="#s1">一、和第 1 版比，改了什么</a></li>
+<li><a href="#s1">一、改了什么</a></li>
 <li><a href="#s2">二、要解决的问题</a></li>
 <li><a href="#s3">三、改完以后，什么放哪里</a></li>
 <li><a href="#s4">四、AGENTS.md 逐条怎么处理</a></li>
@@ -69,9 +71,36 @@ table.split th:first-child{width:10.5em!important}
 <li><a href="#s12">十二、张良评审的结果</a></li>
 </ul>
 </nav>
-<p class="status">2027-01-01 萧何拟，张良评审后已改。状态：方向主公都已定，评审带出 3 件要主公定（第十二节）；还没动手，规则、技能包、脚本都没改。数字标“估算”的，要写出副本才准。第 1 版：20270101-AGENTS和团队规则优化-方案-v1.md。</p>
+<p class="status">2027-01-02 萧何拟，按张良第 4 轮评审意见改，他的结论是能开工。状态：方向主公都已定，第十二节 5 件主公 2027-01-02 都已定；这一版恢复第二句有 1 处小改要主公再看一眼（第十二节）；主公还没说开工。还没动手，规则、技能包、脚本都没改。数字标“估算”的，要写出副本才准。前四版：20270101-AGENTS和团队规则优化-方案-v1.md、-v2.md，20270102-AGENTS和团队规则优化-方案-v3.md、-v4.md。</p>
 <section id="s1">
-<h2>一、和第 1 版比，改了什么</h2>
+<h2>一、改了什么</h2>
+<h3>第 5 版和第 4 版比（按主公的决定和张良第 4 轮意见改）</h3>
+<table class="wide"><thead><tr><th>项目</th><th>第 4 版</th><th>第 5 版</th></tr></thead><tbody>
+<tr><td data-label="项目">替换前的测试</td><td data-label="第 4 版">跑全套</td><td data-label="第 5 版">只跑受影响的 13 个测试文件（主公 2027-01-02 定）</td></tr>
+<tr><td data-label="项目">恢复第二句</td><td data-label="第 4 版">记录里已经做完的项，写不写说不清</td><td data-label="第 5 版">写，状态写“看板上已没有”</td></tr>
+<tr><td data-label="项目">试恢复怎么算通过</td><td data-label="第 4 版">查不出读错了记录</td><td data-label="第 5 版">加一条：答的时间要和刚存的那份一致</td></tr>
+<tr><td data-label="项目">跑测试</td><td data-label="第 4 版">没写副本要带哪些文件</td><td data-label="第 5 版">写明带哪些文件；跳过的要报出来，不算通过</td></tr>
+<tr><td data-label="项目">过后退回</td><td data-label="第 4 版">检查会报什么没写全</td><td data-label="第 5 版">写全</td></tr>
+<tr><td data-label="项目">机器人ID</td><td data-label="第 4 版">只移走</td><td data-label="第 5 版">AGENTS.md 留一句指路</td></tr>
+</tbody></table>
+<h3>第 4 版和第 3 版比（按张良第 3 轮意见改）</h3>
+<table class="wide"><thead><tr><th>项目</th><th>第 3 版</th><th>第 4 版</th></tr></thead><tbody>
+<tr><td data-label="项目">手动清空后读哪份记录</td><td data-label="第 3 版">读 last-before-clear.md 指的那份，会读到上一次的</td><td data-label="第 4 版">读 before-clear/ 里时间最新的那份</td></tr>
+<tr><td data-label="项目">恢复第二句</td><td data-label="第 3 版">一长句，正在做、排队的可能漏报</td><td data-label="第 4 版">分两种情况写，正在做、排队、清理后开工的都逐项报</td></tr>
+<tr><td data-label="项目">过后才发现问题怎么退</td><td data-label="第 3 版">第②步检查一定报错，退到一半卡住</td><td data-label="第 4 版">先在副本上检查，等大家都清完再删新文件</td></tr>
+<tr><td data-label="项目">第 8 步试不过</td><td data-label="第 3 版">先清理，再报主公</td><td data-label="第 4 版">先报主公，再清理；期间清理过的机器人也通知再清一次</td></tr>
+<tr><td data-label="项目">第 6 步测试不过</td><td data-label="第 3 版">只写回第 3 步</td><td data-label="第 4 版">写明改哪里回哪步，谁再核，超 2 轮停</td></tr>
+</tbody></table>
+<h3>第 3 版和第 2 版比（按张良第 2 轮意见和自审改）</h3>
+<table class="wide"><thead><tr><th>项目</th><th>第 2 版</th><th>第 3 版</th></tr></thead><tbody>
+<tr><td data-label="项目">恢复第二句</td><td data-label="第 2 版">没写要回答哪些</td><td data-label="第 3 版">写明报什么、没有记录时和主公直接派活时怎么答</td></tr>
+<tr><td data-label="项目">替换前</td><td data-label="第 2 版">只跑受影响的测试</td><td data-label="第 3 版">加跑一遍原件测试全套，先给主公讲清影响和风险</td></tr>
+<tr><td data-label="项目">过后退回</td><td data-label="第 2 版">只写“同意后退回”</td><td data-label="第 3 版">分四步，最后再通知大家清理一次</td></tr>
+<tr><td data-label="项目">试恢复</td><td data-label="第 2 版">没写怎么算通过</td><td data-label="第 3 版">写明通过标准；不通过当场恢复</td></tr>
+<tr><td data-label="项目">分册</td><td data-label="第 2 版">派活前要用的几句放进了 13</td><td data-label="第 3 版">留在 9-dispatch；要改的指路列全</td></tr>
+<tr><td data-label="项目">请主公定的</td><td data-label="第 2 版">3 件</td><td data-label="第 3 版">5 件</td></tr>
+</tbody></table>
+<h3>第 2 版和第 1 版比</h3>
 <table class="wide"><thead><tr><th>项目</th><th>第 1 版</th><th>第 2 版（主公 2027-01-01 定）</th></tr></thead><tbody>
 <tr><td data-label="项目">恢复一节</td><td data-label="第 1 版">整节留在总纲</td><td data-label="第 2 版（主公 2027-01-01 定）">只留三句，步骤由 clear.py 发</td></tr>
 <tr><td data-label="项目">大小阈值</td><td data-label="第 1 版">没有</td><td data-label="第 2 版（主公 2027-01-01 定）">分册 8KB（8000 字节）、总纲 12KB（12000 字节），只提醒，不拦</td></tr>
@@ -113,13 +142,13 @@ table.split th:first-child{width:10.5em!important}
 <tr><td data-label="现在的内容">项目备忘录</td><td data-label="怎么处理">留一行说明在哪、什么时候读、内容有变化时要更新；记日历和旧备忘录的做法删，分册里已有。总纲现在写着“照 AGENTS.md‘项目备忘录’条办”，同时改成指向待办日历分册</td></tr>
 <tr><td data-label="现在的内容">回复和执行主公指令（6 条）</td><td data-label="怎么处理">原文移到总纲。AGENTS.md 留一句：“说白话，只写核实过的，指令不清楚先问，发现指令有问题先说明再动手。”</td></tr>
 <tr><td data-label="现在的内容">流程管理技能包</td><td data-label="怎么处理">移到总纲入口</td></tr>
-<tr><td data-label="现在的内容">机器人ID</td><td data-label="怎么处理">移到 2-comms.md，编号本身不变</td></tr>
+<tr><td data-label="现在的内容">机器人ID</td><td data-label="怎么处理">移到 2-comms.md，编号本身不变。AGENTS.md 留一句指路：“机器人ID 的规定见 protocol_detail/2-comms.md，待办日历见 protocol_detail/12-calendar.md。”因为 lw.py 给新 INDEX 写的指路还指向 AGENTS.md，留这句就不用改 lw.py</td></tr>
 <tr><td data-label="现在的内容">规则申请暂停</td><td data-label="怎么处理">总纲留三句：①现在暂停，不提规则申请，其他文件里要求提的也不执行，直到主公说重新启用；②主公定的新规则、改的规则，照旧写进对应的规则文件或自己的 INDEX.md，照常遵守；③规则库只由萧何查询，查到的和规则文件不一致时，以规则文件为准。重新启用的步骤移到 rules-tools/操作说明.md</td></tr>
 <tr><td data-label="现在的内容">工作项流程同时进行上限</td><td data-label="怎么处理">移到流程管理技能包；配置文件 team-work-config.json 不动</td></tr>
 </tbody></table>
 <p><strong>要跟着改指路的地方</strong>（已查到的）：张良 memo（规则申请暂停）、董仲舒 memo（6 条的出处）、index-optimize 的例子。别人的文件由本人改。</p>
 <p><strong>影响</strong>：登记过的机器人恢复时都读总纲，看得到完整 6 条。执行者本来就不加载 AGENTS.md。没登记的临时会话只看得到那一句，近 7 天只有 2 个，开头是“hello”“你好”。</p>
-<p><strong>效果（估算）</strong>：AGENTS.md 从 10.2KB 降到约 5.7KB，总纲仍约 10KB。一次恢复要读的，从约 31KB 降到约 22KB。</p>
+<p><strong>效果（估算）</strong>：AGENTS.md 从 10.2KB 降到约 5.7KB，总纲约 10.5KB（入口压得下时）。一次恢复要读的，从约 31KB 降到约 22KB。</p>
 </section>
 <section id="s5">
 <h2>五、总纲和分册怎么改</h2>
@@ -127,7 +156,12 @@ table.split th:first-child{width:10.5em!important}
 <blockquote>
 <ul>
 <li>恢复步骤由脚本发：清空后，team-memory/team/clear.py 会告诉你先读什么、怎么回答，照它做。清空后会话没换，不改名，不运行 update-self、takeover-check，不查空档消息。以后要改恢复步骤，改 clear.py，不写在这里；改前先问主公。</li>
-<li>清空了但没收到恢复指令的（比如主公手动清空，或只说“请重新接手”）：照 AGENTS.md“机器人前台接手规定”做，再读自己记忆目录的 last-before-clear.md 指的那份记录。回答里写明那份记录是什么时间写的；工作状态以 task_board.py 现查的为准。</li>
+<li>清空了但没收到恢复指令的（比如主公手动清空，或只说“请重新接手”）：照 AGENTS.md“机器人前台接手规定”做，再读自己记忆目录 before-clear/ 里时间最新的那一份记录（手动清空不会更新 last-before-clear.md）。然后分两种：
+<ul>
+<li>主公发来的是普通任务：先用一句话报名字和 task_board.py 统计的数量，接着做任务。不受下一句“只回答”限制。</li>
+<li>其他情况，只回答：名字、机器人ID；记录是什么时间写的、主公最后说话的时间（没有记录就写“没有清理前记录”）；下面三类工作项逐项写编号、状态、下一步：①记录里自己写的（已经做完、看板上查不到的也写，状态写“看板上已没有”）；②看板上没做完、编号日期是记录当天或之后的；③看板上正在做、排队、清理后开工的（没有记录时只有③）。最后原样写 task_board.py 统计输出的第一行。状态以现查为准。看板读不了，先核对、重建。</li>
+</ul>
+</li>
 <li>恢复这一轮只回答，不整理 INDEX；不读 clear-log.jsonl；主公问还有哪些没做完，用 task_board.py 查。</li>
 </ul>
 </blockquote>
@@ -137,16 +171,16 @@ table.split th:first-child{width:10.5em!important}
 <li>接进第四节移来的内容。</li>
 <li>“40 秒”改成“30 秒”。同时改：边干边聊技能包 3 处、共享目录 README 和边干边聊 INSTALL.md 各 1 处（现在写 1 分钟）、规则结构检查脚本、萧何 memo 1 处。“已确认业务需求开发流程”里的两处 40 秒管的是验收时跑检查命令，不改。</li>
 <li>开头 <code>$L</code> 的 --tasks-dir 写成完整地址。</li>
-<li>删“没开任务看板”的说法；“任务看板怎么查”由总纲写一次。新加的机器人默认没开看板，所以在 2-comms.md 加机器人的步骤里补一句：登记后先开任务看板。</li>
-<li>入口每行改短，目标从约 3.6KB 减到 2.5KB（压不到的话，总纲约 11.5KB，仍不超阈值）；加一行：做新页面、跑测试前，看 team-docs/team/memo.md 的“页面设计约定”“测试提速约定”。</li>
+<li>删“没开任务看板”的说法；“任务看板怎么查”由总纲写一次，并带上 5-recover 里的那句“给主公汇报前先 <code>列表 --待答复</code>”。新加的机器人默认没开看板，所以在 2-comms.md“增减机器人、改角色只有萧何能做”后面补一句：登记后，在 clear-config.json 给它开 preclear_file 和 task_board。</li>
+<li>入口每行改短，目标从约 3.6KB 减到 2.5KB（压不到的话，总纲约 12KB，可能略超阈值；超了先删重复的，不为凑数删规则）；加一行：做新页面、跑测试前，看 team-docs/team/memo.md 的“页面设计约定”“测试提速约定”。</li>
 </ul>
 <h3>3. 分册</h3>
 <p>旧名字留给其中一半，另一半用新编号，少改一些指路。</p>
 <table class="split"><thead><tr><th>现在</th><th>改成</th><th>大小（估算）</th></tr></thead><tbody>
 <tr><td data-label="现在" rowspan="2">1-memory，8.1KB</td><td data-label="改成">1-memory：记忆和 INDEX，加 INDEX 超限怎么办</td><td data-label="大小（估算）">4.6KB</td></tr>
 <tr><td data-label="改成">12-calendar：待办日历；别的机器人要看的“转萧何”几条排在最前面</td><td data-label="大小（估算）">4.4KB</td></tr>
-<tr><td data-label="现在" rowspan="2">9-dispatch，8.4KB</td><td data-label="改成">9-dispatch：派活之前（模型、派活信息、资料给全、执行者怎么跑、一律放后台、同时工作上限）</td><td data-label="大小（估算）">6.7KB</td></tr>
-<tr><td data-label="改成">13-followup：派活之后（汇报交接、返工、释放、请主公定事）</td><td data-label="大小（估算）">1.9KB</td></tr>
+<tr><td data-label="现在" rowspan="2">9-dispatch，8.4KB</td><td data-label="改成">9-dispatch：派活之前（模型、派活信息、资料给全、执行者怎么跑、一律放后台、同时工作上限）</td><td data-label="大小（估算）">约 7.2KB</td></tr>
+<tr><td data-label="改成">13-followup：派活之后（汇报交接、返工、释放、请主公定事）</td><td data-label="大小（估算）">约 1.5KB</td></tr>
 <tr><td data-label="现在" rowspan="2">10-release，8.8KB</td><td data-label="改成">10-release：上线、发布、替换、原型</td><td data-label="大小（估算）">4KB</td></tr>
 <tr><td data-label="改成">14-testing：测试和试用，加“跑成套测试前先讲清、主公同意才跑”那段</td><td data-label="大小（估算）">5.2KB</td></tr>
 <tr><td data-label="现在">5-recover</td><td data-label="改成">取消。恢复归总纲和 clear.py，INDEX 超限怎么办并进 1-memory</td><td data-label="大小（估算）"></td></tr>
@@ -154,7 +188,9 @@ table.split th:first-child{width:10.5em!important}
 <tr><td data-label="现在">2、3、6、7、8、11</td><td data-label="改成">不拆，只删重复和过时的</td><td data-label="大小（估算）"></td></tr>
 </tbody></table>
 <ul>
-<li>1-memory、9-dispatch、10-release 开头各加一行，写明搬走的那一半去哪个文件看，照旧指路打开的人不会以为看全了。</li>
+<li>1-memory、9-dispatch、10-release 开头各加一行，写明搬走的那一半去哪个文件看，照旧指路打开的人不会以为看全了。9-dispatch 写“派完、要请主公定事，看 13”；10-release 写“上线、替换前要跑测试，也读 14”；14-testing 写“测试输出怎么存，看 9-dispatch D2”。</li>
+<li>派活前就要用的留在 9-dispatch：“启动执行者就记下 ID”、“<code>$L admin</code> 只在主公下指令时运行”、“第一步派给哪个机器人由主公定”。E2（评审超 2 轮停下）随 E1 放 13，总纲入口写明“评审时”读 13。</li>
+<li>跟着改的指路：3-clear 第 2 步的“按第 1 节‘记日历’办”和 1-memory 的“见下面‘记日历’”，改指 12；D4 的“照下面‘上线和验收’问主公”，改指 14 里搬来的那段。那段从“开发中只跑”起搬走，前半句“主公没答复，不上线”留在 10。</li>
 <li>旧名字、旧段名出现在十几个在用文件里（各人 INDEX 和 memo、三个技能包、项目备忘录）。8-docs.md 现有的“旧名字看哪里”那几行扩成一张对照表；技能包、项目备忘录、9-dispatch 开头、11-scripts 和总纲入口里的直接改。</li>
 <li>阈值由规则结构检查脚本顺带提醒，超了不算检查失败。超了先删重复和过时的；还超，再看有没有从来不一起做的两类事，有才拆。</li>
 </ul>
@@ -217,12 +253,12 @@ table.split th:first-child{width:10.5em!important}
 <tr><td class="num" data-label="步">2</td><td data-label="做什么">用它逐句整理，在副本里写出全部新文件、对照稿、矛盾总表</td><td data-label="谁做">萧何定，执行者成文</td><td data-label="用时">约 10 分钟（粗估）</td></tr>
 <tr><td class="num" data-label="步">3</td><td data-label="做什么">在副本里改规则结构检查脚本（逐句核对的内容、分册名、段名、入口都要改，加大小提醒），和 clear.py 那一处文字；跑受影响的测试</td><td data-label="谁做">韩信</td><td data-label="用时">约 9 分钟</td></tr>
 <tr><td class="num" data-label="步">4</td><td data-label="做什么">逐句核对，看有没有漏的、意思变了的</td><td data-label="谁做">张良</td><td data-label="用时">约 4～7 分钟一轮</td></tr>
-<tr><td class="num" data-label="步">5</td><td data-label="做什么"><strong>主公看改前改后，定矛盾总表</strong></td><td data-label="谁做">主公</td><td data-label="用时">看主公时间</td></tr>
-<tr><td class="num" data-label="步">6</td><td data-label="做什么">主公定完有改动的，只对改动处再核一次，再跑检查脚本</td><td data-label="谁做">张良、萧何</td><td data-label="用时">约 4 分钟</td></tr>
-<tr><td class="num" data-label="步">7</td><td data-label="做什么">主公说“换”：先核对在用文件中间有没有被改过，有人正在用的等做完；备份、替换、跑检查脚本</td><td data-label="谁做">萧何</td><td data-label="用时">约 2 分钟</td></tr>
-<tr><td class="num" data-label="步">8</td><td data-label="做什么">萧何试两种恢复：正常清理一次；请主公手动清空一次，再说“请重新接手”</td><td data-label="谁做">萧何，主公帮一次</td><td data-label="用时">没估</td></tr>
-<tr><td class="num" data-label="步">9</td><td data-label="做什么">试通过，马上通知其他五人清理上下文；手上有活的做完就清。同时请各人改自己文件里的指路</td><td data-label="谁做">萧何通知</td><td data-label="用时">没估</td></tr>
-<tr><td class="num" data-label="步">10</td><td data-label="做什么">换上满 3 天没问题，各人再删自己文件里重复的句子；新技能包定为 v1；规则库要跟着改的，记进董仲舒重新启用前的清单</td><td data-label="谁做">各人、萧何、董仲舒</td><td data-label="用时">没估</td></tr>
+<tr><td class="num" data-label="步">5</td><td data-label="做什么"><strong>主公看改前改后，定矛盾总表</strong>；主公不同意的，按主公意见改，再到第 6 步</td><td data-label="谁做">主公</td><td data-label="用时">看主公时间</td></tr>
+<tr><td class="num" data-label="步">6</td><td data-label="做什么">主公定完有改动的，只对改动处再核一次，再跑检查脚本。然后在副本上把受影响的 13 个测试文件（名单见第十二节第 4 件）跑 1 遍，不含断电测试。副本带齐 AGENTS.md、shared/、.pi/agents/，test_clear.py、test_clear_fifo.py 要对照的旧版 clear.py 也放好；报结果时写通过几条、跳过几条、为什么跳过，跳过的不算通过。测试不过：改脚本回第 3 步，要改规则文字回第 2 步；改处张良再核后重跑，超 2 轮停下报主公</td><td data-label="谁做">张良、萧何核；韩信跑测试</td><td data-label="用时">核对约 4 分钟；13 个测试没查到用时记录</td></tr>
+<tr><td class="num" data-label="步">7</td><td data-label="做什么">萧何先讲清影响、最坏情况、测了什么、不验收的风险、验收要做什么和多久，并约好第 8 步的时间。主公说“换”：核对在用文件有没有被改过，改过的先并进新文件、重跑检查；有人正在用的等做完；备份、替换、跑检查脚本；两个仓库（项目和 shared/）各提交一次；shared/README.md 技能表加新技能包</td><td data-label="谁做">萧何</td><td data-label="用时">约 2 分钟</td></tr>
+<tr><td class="num" data-label="步">8</td><td data-label="做什么">换完马上试两种恢复：正常清理一次；萧何先照 3-clear 第 2 步存好，再请主公在萧何会话里输入 /clear，说“请重新接手”。之后再接一件平常的活。<strong>算通过</strong>：两次回答的内容都对得上规则和看板；手动清空那次答的记录时间、主公最后说话时间，和刚存的那份一致；接活时找得到该读的分册。不通过，当场用备份恢复、提交，先报主公，萧何再清理一次；换上后自己清理过的其他机器人，也通知他们再清一次</td><td data-label="谁做">萧何，主公帮一次</td><td data-label="用时">没估</td></tr>
+<tr><td class="num" data-label="步">9</td><td data-label="做什么">试通过，马上给其他五人发一条通知，按顺序做：①改自己文件里的指路，删“改规则前先告诉董仲舒”；②提交；③清理上下文。手上有活的做完就清；各人清完回一句，萧何逐个核对</td><td data-label="谁做">萧何通知</td><td data-label="用时">没估</td></tr>
+<tr><td class="num" data-label="步">10</td><td data-label="做什么">换上满 3 天没问题（萧何登记工作项盯着），各人再删自己文件里重复的句子；新技能包定为 v1；规则库要跟着改的，记进董仲舒重新启用前的清单</td><td data-label="谁做">各人、萧何、董仲舒</td><td data-label="用时">没估</td></tr>
 </tbody></table>
 <p>第 1、3、4、6 步取自同类工作用时的中位数，第 7 步按写字量估。都是机器人干活的时间，不含排队和主公看的时间。</p>
 <p><strong>为什么第 9 步不能等各人下次清空</strong>：总纲是恢复时读的，开着的会话手里还是旧的；分册是用到时现读，读到的是新的。两边对不上，会找错文件、漏规则。</p>
@@ -235,10 +271,10 @@ table.split th:first-child{width:10.5em!important}
 <tr><td data-label="风险">结构检查脚本逐字核对总纲，只改一边会报错</td><td data-label="怎么防">脚本和规则一起改、一起换</td></tr>
 <tr><td data-label="风险">指路断了</td><td data-label="怎么防">查指路脚本，加旧名字对照表</td></tr>
 <tr><td data-label="风险">换完当场检查不过</td><td data-label="怎么防">马上用备份恢复，再报主公</td></tr>
-<tr><td data-label="风险">过后才发现问题</td><td data-label="怎么防">先报主公，同意后退回；已经删过重复句子的，先把句子补回各人文件</td></tr>
+<tr><td data-label="风险">过后才发现问题</td><td data-label="怎么防">先报主公，同意后按顺序退：①查换上后规则文件又改过什么，并进旧文件；②恢复旧文件（含 5-recover、parts-pilots、检查脚本、clear.py、shared/README.md），先在副本上跑检查脚本（副本带 .gitignore、是一个 git 仓库，不放 12、13、14 和新技能包），过了再提交两个仓库；③发一条通知：各人把指路改回、补回删过的句子、提交、清理上下文，清完回一句；④五人都回了、萧何自己也清理过，再删 12、13、14 和新技能包，在正式目录再跑一次检查并提交。④做完之前，正式目录的检查会报这三个分册没有指路、一些行出现两次，是正常的</td></tr>
 <tr><td data-label="风险">旧总纲配新分册，找错地方</td><td data-label="怎么防">试通过后马上通知清理（第九节第 9 步）</td></tr>
 </tbody></table>
-<p>备份放 files-backup/，清单里写明新增的文件（12、13、14 三个分册和新技能包），退回时删。每步不通过就停下报主公。</p>
+<p>备份放 files-backup/，清单里写明新增的文件（12、13、14 三个分册和新技能包），退回时删。每步不通过就停下报主公；第 4 步核不过，回第 2 步改，超 2 轮没过就停下报主公；第 6 步照第九节写的办。</p>
 </section>
 <section id="s11">
 <h2>十一、不在本方案里的</h2>
@@ -248,20 +284,38 @@ table.split th:first-child{width:10.5em!important}
 <li>部署包（给同事的安装包）里的规则副本：这次不改。</li>
 </ul>
 </section>
-<section id="s12" class="decide">
+<section id="s12">
 <h2>十二、张良评审的结果</h2>
-<p>必须改 5 条、建议改 9 条、可以不改 5 条，都处理了，已写进上面各节。其中两条和他的建议不完全一样：</p>
+<p><strong>第 4 轮（2027-01-02，主公要求加评）</strong>：能开工，没有必须改的。第 3 轮 8 条里 6 条已改好，2 条有小问题。建议改 5 条，都采纳，已写进第 5 版。测试清单漏了 1 个，已补。都是读代码得出的，没实跑。原文：team-docs/张良/20270102-团队规则优化方案v4-第4轮评审意见.md</p>
+<div class="decide">
+<p><strong>要主公再看一眼的 1 处</strong>：第 3 件，恢复第二句。清理前记录里写过、后来已经做完的工作项，也报一行，状态写“看板上已没有”。其他意思没变，只是把三类标了①②③。</p>
+</div>
+<p><strong>第 3 轮（2027-01-02，主公要求加评）</strong>：第 2 轮 15 条里 12 条已改好，3 条改出新问题。新提必须改 2 条、建议改 4 条、可以不改 2 条，都采纳，已写进第 4 版。两条必须改，萧何对过代码，没实跑。原文：team-docs/张良/20270102-团队规则优化方案v3-第3轮评审意见.md</p>
+<p><strong>第 4 版改到这 5 件的 2 处，主公 2027-01-02 已同意</strong>：</p>
+<ul>
+<li>第 3 件，恢复第二句换了写法，见第五节。正在做、排队、清理后开工的也逐项报；<strong>记录以外的其他项和待答复问题，只报数量，不逐项列</strong>，第 3 版的说明漏写了这一点。</li>
+<li>第 1 件，多一种要通知的情况：第 8 步试不过、退回旧规则时，换上后自己清理过的机器人，也通知他们再清一次。</li>
+</ul>
+<p><strong>第 2 轮（2027-01-02）</strong>：第 1 轮 19 条里 17 条已改好，2 条改出新问题。新提必须改 3 条、建议改 9 条、可以不改 3 条，已写进第 3 版各节。写 4 个新脚本，主公 2027-01-01 已同意，不用再问。原文：team-docs/张良/20270102-团队规则优化方案v2-第2轮评审意见.md</p>
+<p><strong>第 1 轮（2027-01-01）</strong>：必须改 5 条、建议改 9 条、可以不改 5 条，都处理了。其中两条和他的建议不完全一样：</p>
 <ul>
 <li>新机器人没开看板：他给了两个办法，我选“写进加机器人的步骤”，不改配置的默认值，少动一处。</li>
 <li>他问汇总第 5 件怎么定的：主公 2027-01-01 已定不加，补写明白。</li>
 </ul>
-<p><strong>要主公定的 3 件</strong>：</p>
+<p><strong>主公 2027-01-02 已同意的 5 件</strong>（第 4 件已按主公后来的决定改写；第 1、3 件写的是同意时的内容，改动见上面）：</p>
 <ol>
 <li>换上、试通过后，马上通知其他五人清理上下文。主公定过“改规则不通知”，这次要破例。</li>
-<li>clear.py 改一处提示文字。它是核心脚本，改前要主公同意。</li>
-<li>恢复三句里，第一句、第二句比主公看过的多了几个字，见第五节。</li>
+<li>改两个在用的脚本：clear.py 改一处提示文字；规则结构检查脚本跟着新分册改，并加大小提醒。</li>
+<li>恢复三句里的前两句改了，第三句没动：
+<ul>
+<li>第一句，加了“清空后会话没换，不改名，不运行 update-self、takeover-check，不查空档消息”，是从现在的规则搬来的。</li>
+<li>第二句，主公看过的是（第 2 版最初稿里的写法）：“没收到恢复指令，主公只说‘请重新接手’的：照 AGENTS.md‘机器人前台接手规定’做，再读自己记忆目录的 last-before-clear.md，报里面自己写的工作项和主公最后说话的时间。”现在改成第五节那样。多了三点：主公手动清空也算；记录可能是旧的，所以状态要现查，记录之后新建的也要报；写明没有记录时、主公直接派活时怎么答。</li>
+</ul>
+</li>
+<li>替换前，在副本上只跑受影响的 13 个测试文件，不跑全套（主公 2027-01-02 定，取代先前同意的跑全套）：test_clear、test_clear_cancel、test_clear_fifo、test_clear_report、test_clear_resume、test_lw_hardcap、test_lw_index、test_protocol_split（规则结构检查脚本）、test_redline_sync、test_sec_part1、test_task_board、test_todo，和张良核对后补的 test_flow_change。这是这一次的例外，项目备忘录“测试提速约定”不改。剩下的风险：清单是看代码对出来的，没跑的 15 个查的东西这次都不改，风险很小。做的过程中多改了别的脚本，清单重新对一次；clear.py 如果不只改文字、还要改做法，先停下问主公。</li>
+<li>第 8 步请主公帮忙一次：在萧何会话里输入 /clear，再发一句“请重新接手”。时间到第 7 步再约，约好了才换。</li>
 </ol>
-<p>评审原文：team-docs/张良/20270101-团队规则优化方案v2-评审意见.md</p>
+<p>第 1 轮评审原文：team-docs/张良/20270101-团队规则优化方案v2-评审意见.md</p>
 </section>
 </main>
 </body>
