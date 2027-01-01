@@ -26,7 +26,7 @@ td:first-child,th:first-child{width:6.5em;white-space:nowrap}
 .head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
 .tag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 7px;font-size:13px;line-height:1.7;color:var(--warn);font-weight:600}
 .tag::before{content:"▲ "}
-dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px}
+dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px}
 dt{color:var(--mute)}
 dd{margin:0;min-width:0}
 @media (max-width:859px){
@@ -39,28 +39,36 @@ dd{margin:0;min-width:0}
 <body>
 <main>
 <h1>团队规则和 INDEX 整理：执行步骤</h1>
-<p class="status">状态：待主公确认，还没开始。日期：2027-01-01。编写：萧何。</p>
+<p class="status">状态：第 3 版，还没开始，等主公说“开始”。日期：2027-01-01。编写：萧何；张良评审过两轮，意见都已改进本版。</p>
 <section>
 <h2>一句话说明</h2>
 <p>先把团队规则和两个 INDEX 技能包改好，一次换上；萧何自己试一次没问题，再从韩信开始，一个机器人一个机器人地整理 INDEX。</p>
 </section>
 <section>
-<h2>为什么这样排</h2>
+<h2>主公已经定的</h2>
 <ul>
-<li>规则先改、INDEX 后整理：各人的 INDEX 会引用团队规则，反过来做可能要返工。</li>
-<li>6 处文字和团队规则的修改合成一批：两批都要改 protocol.md 和它的测试脚本，分开做要测两遍、换两遍。</li>
-<li>一次只做一个机器人：出了问题只影响一个人。</li>
+<li>逐个机器人整理；每个机器人第一次整理，由另一个机器人逐句核对。</li>
+<li>团队共用的脚本，新写、改旧，动手前都先问主公；主公直接派的，算已经同意；走工作流程的活，照流程，不另外问。同意动手不等于同意上线。</li>
+<li>protocol 的修改同意做：3 处不一致、重复内容、detail 段改成指路写法。</li>
+<li>给韩信开任务看板。</li>
+</ul>
+</section>
+<section>
+<h2>不通过怎么办</h2>
+<ul>
+<li>任何一步验收不过，就停在这一步，告诉主公，不做下一步。各步怎么退回，写在各步里。</li>
+<li>核对两轮还不过的，停下报主公。</li>
 </ul>
 </section>
 <section>
 <h2>要主公参与的地方</h2>
 <table><thead><tr><th>步骤</th><th>主公要做什么</th></tr></thead><tbody>
-<tr><td>第 3 步</td><td>看改前改后，说“换”才替换</td></tr>
-<tr><td>第 4 步</td><td>清空萧何时说一声，再派一件小事</td></tr>
+<tr><td>第 3 步</td><td>看改前改后。可以一次回复“换，换完清空试一次”，第 4 步就不用再问</td></tr>
+<tr><td>第 4 步</td><td>从张良拟的题目里选 2 件小事，派给萧何；派完后在对话页面看它有没有先读文件</td></tr>
 <tr><td>第 5 步</td><td>定哪些没完成的工作可以关闭</td></tr>
-<tr><td>第 7 步</td><td>看韩信的改前改后，说“换”才替换</td></tr>
-<tr><td>第 8 步</td><td>清空韩信时说一声</td></tr>
-<tr><td>第 9 步</td><td>其他机器人，每人重复第 5、7、8 步</td></tr>
+<tr><td>第 7 步</td><td>看韩信的改前改后。可以一次回复“换，换完清空试一次”</td></tr>
+<tr><td>第 8 步</td><td>从张良拟的题目里选 2 件小事，派给韩信；派完后在对话页面看它有没有先读文件</td></tr>
+<tr><td>第 9 步</td><td>其他机器人，每人重复第 5、7、8 步；另外定每人开不开任务看板</td></tr>
 </tbody></table>
 </section>
 <section>
@@ -68,34 +76,42 @@ dd{margin:0;min-width:0}
 <div class="step"><div class="head"><h3>第 1 步：写副本</h3></div>
 <dl>
 <dt>谁做：</dt><dd>萧何定内容，派执行者成文</dd>
-<dt>做什么：</dt><dd>写好 6 处文字、protocol.md 的 3 处不一致和重复内容、detail 段的指路写法，并附改前改后对照。只改副本，不碰正在用的文件。</dd>
-<dt>目的：</dt><dd>先看清楚再换。</dd>
-<dt>涉及文件：</dt><dd>AGENTS.md；protocol.md；protocol_detail 里的 1-memory.md、5-recover.md、9-dispatch.md；技能包 index-write、index-optimize；测试脚本 test_protocol_split.py；萧何的 INDEX.md</dd>
-<dt>怎么验收：</dt><dd>副本上结构测试全过；旧的每个“什么时候读”，在新写法里都找得到。</dd>
+<dt>做什么：</dt><dd>① 先列全旧 detail 段的所有场景，以及“不用读”的提示该怎么做。② 建一个临时 git 仓库，复制要改的文件，以及整个 protocol_detail、protocol-outline.md 和 .gitignore（结构测试都要读），在副本里写好：7 处文字（见文末附录）、protocol 的 3 处不一致和重复内容、detail 段的指路写法。③ 结构测试要求每个 detail 文件都写“里面有什么”，新写法删掉了，所以测试的检查办法一起改，并列出改了哪几处。改测试脚本属于改团队共用脚本：主公说“开始”，就包含同意这一处，由萧何派执行者改，这次不交韩信。④ 写改前改后对照稿，放 team-docs/萧何/。</dd>
+<dt>目的：</dt><dd>先看清楚再换，不碰正在用的文件。</dd>
+<dt>涉及文件：</dt><dd>AGENTS.md；protocol.md；protocol_detail 里的 1-memory.md、5-recover.md、9-dispatch.md、11-scripts.md；技能包 index-write、index-optimize；测试脚本 test_protocol_split.py；萧何的 INDEX.md。detail 段标题开头的“detail 文件”四个字不改；后半截改了的，同步改 AGENTS.md 里引用的那一处</dd>
+<dt>怎么验收：</dt><dd>旧场景逐条在新写法里找到，一条不少；在副本上跑 test_protocol_split.py 和 test_redline_sync.py 全过；在副本里故意删掉一个场景，测试会报错。</dd>
+<dt>不通过怎么办：</dt><dd>只改副本，改到通过为止。</dd>
+<dt>预计用时：</dt><dd>成文约 4.4 分钟（同类活的中位数）；两个测试实测一共不到 1 秒</dd>
 </dl></div>
 <div class="step"><div class="head"><h3>第 2 步：核对副本</h3></div>
 <dl>
 <dt>谁做：</dt><dd>张良</dd>
-<dt>做什么：</dt><dd>逐条对照原文和副本，写出核对意见。</dd>
+<dt>做什么：</dt><dd>逐条对照旧文件和副本，连测试脚本的改动一起核对，写出意见。萧何 INDEX 的改动，把改前改后放进对照稿，张良只看对照稿。</dd>
 <dt>目的：</dt><dd>找出漏掉的、意思变了的地方。</dd>
-<dt>涉及文件：</dt><dd>第 1 步的副本和对照稿；张良的核对意见</dd>
+<dt>涉及文件：</dt><dd>第 1 步的副本和对照稿；意见放 team-docs/张良/</dd>
 <dt>怎么验收：</dt><dd>没有“必须改”的问题。</dd>
+<dt>不通过怎么办：</dt><dd>萧何改副本，张良只复核改动的地方。</dd>
+<dt>预计用时：</dt><dd>约 6.6 分钟（同类活的中位数）</dd>
 </dl></div>
 <div class="step you"><div class="head"><h3>第 3 步：主公说“换”，再替换</h3><span class="tag">要主公参与</span></div>
 <dl>
 <dt>谁做：</dt><dd>主公定，萧何换</dd>
-<dt>做什么：</dt><dd>主公看改前改后；说“换”以后，萧何先核对原文件有没有被别人改过，再备份、替换、提交。</dd>
+<dt>做什么：</dt><dd>主公看改前改后，说“换”以后，萧何先核对原文件有没有被别人改过，再备份、替换、提交。不发全员通知；其他机器人轮到自己整理时，先重读新规则。</dd>
 <dt>目的：</dt><dd>新规则生效，出错能退回。</dd>
-<dt>涉及文件：</dt><dd>第 1 步列的那些文件；备份放 files-backup</dd>
-<dt>怎么验收：</dt><dd>替换后结构测试全过；不过就马上恢复原样，并告诉主公。</dd>
+<dt>涉及文件：</dt><dd>第 1 步列的那些文件；备份放 files-backup/</dd>
+<dt>怎么验收：</dt><dd>替换后再跑一遍第 1 步那两个测试，全过；正在用的文件和核对过的副本一致。</dd>
+<dt>不通过怎么办：</dt><dd>马上用备份恢复原样，再告诉主公。</dd>
+<dt>预计用时：</dt><dd>暂无数据；要等主公看完</dd>
 </dl></div>
 <div class="step you"><div class="head"><h3>第 4 步：萧何先试一次</h3><span class="tag">要主公参与</span></div>
 <dl>
-<dt>谁做：</dt><dd>萧何</dd>
-<dt>做什么：</dt><dd>清空上下文再恢复，然后接一件主公派的小事。</dd>
-<dt>目的：</dt><dd>确认规则变短后恢复正常，也会照指路去读文件。</dd>
-<dt>涉及文件：</dt><dd>不改规则文件，只有清空时照常存档</dd>
-<dt>怎么验收：</dt><dd>身份、工作项和清空前一致；接到小事，先读对应的文件再动手。</dd>
+<dt>谁做：</dt><dd>萧何；张良拟题目</dd>
+<dt>做什么：</dt><dd>张良先拟几件小事，每件都必须先读某个规则文件才能做对，各件读的文件不同。每道题附上“该先读哪个文件”。题目和答案只在张良的会话里给主公看，存在张良自己的记忆目录，不告诉萧何。萧何清空上下文、恢复以后，主公选 2 件派给萧何，不提该读哪个文件。</dd>
+<dt>目的：</dt><dd>确认规则变短以后恢复正常，也会照指路去读文件。</dd>
+<dt>涉及文件：</dt><dd>不改规则文件；清空时照常存档</dd>
+<dt>怎么验收：</dt><dd>① 身份正确；清空前记录里的工作项，和“另有几项没完成”那句，都和恢复指令一致。② 两件事都是先读了该读的文件再动手。主公在萧何的对话页面上看：动手之前，有没有一行 read 加上那个文件名（用 bash 读的，要点开那一行看）；看不出来的，算没通过。两件通过，只说明这两类事没问题。</dd>
+<dt>不通过怎么办：</dt><dd>停下报主公，由主公定是补改，还是用第 3 步的备份退回。</dd>
+<dt>预计用时：</dt><dd>暂无数据；要等主公派事</dd>
 </dl></div>
 </section>
 <section>
@@ -103,64 +119,74 @@ dd{margin:0;min-width:0}
 <div class="step you"><div class="head"><h3>第 5 步：清理没完成的工作</h3><span class="tag">要主公参与</span></div>
 <dl>
 <dt>谁做：</dt><dd>韩信核对，主公定</dd>
-<dt>做什么：</dt><dd>逐项核对 20 项没完成的工作，列出建议关闭的；主公定了才关。</dd>
+<dt>做什么：</dt><dd>韩信先重读新的 AGENTS.md、protocol.md、11-scripts.md 和两个 INDEX 技能包；再逐项核对当时全部没完成的工作（现在约 20 项），失败的单独列，写出建议关闭的和理由；主公定了才关。</dd>
 <dt>目的：</dt><dd>不把过时的工作带进任务看板。</dd>
-<dt>涉及文件：</dt><dd>韩信的工作项记录，只用脚本改</dd>
-<dt>怎么验收：</dt><dd>20 项都有结论，只关主公同意的。</dd>
+<dt>涉及文件：</dt><dd>韩信的工作项记录，只用脚本改；重读的规则文件只读不改</dd>
+<dt>怎么验收：</dt><dd>每一项都有结论；只关主公同意的。</dd>
+<dt>不通过怎么办：</dt><dd>主公没定的不关，照旧留着。</dd>
+<dt>预计用时：</dt><dd>约 4.3 分钟（同类活的中位数）；要等主公定</dd>
 </dl></div>
 <div class="step"><div class="head"><h3>第 6 步：开任务看板</h3></div>
 <dl>
-<dt>谁做：</dt><dd>萧何</dd>
-<dt>做什么：</dt><dd>给韩信打开任务看板，没完成的工作和待答复的问题改存到单独的文件，要用时再查。</dd>
+<dt>谁做：</dt><dd>萧何改开关，韩信建看板</dd>
+<dt>做什么：</dt><dd>① 确认韩信没有正在跑的执行者；韩信先跑一次看板核对，工作记录有坏的先修（这时提示“还没有看板”是正常的）。② 记下没完成的几项、待答复的几个。③ 萧何备份 clear-config.json，打开韩信的开关并提交。④ 韩信马上重建看板、重新生成 INDEX、再核对一次。</dd>
 <dt>目的：</dt><dd>把“进行中”和“待用户确认”移出 INDEX，恢复时不用每次都读。</dd>
 <dt>涉及文件：</dt><dd>clear-config.json；韩信的 任务看板.json、INDEX.md</dd>
-<dt>怎么验收：</dt><dd>看板核对通过；工作项和问题的数量前后一致；INDEX 里没有这两段。</dd>
+<dt>怎么验收：</dt><dd>看板核对一致；没完成的项数（失败的单独数）和待答复的个数，和第②点记下的一致；INDEX 里没有这两段。</dd>
+<dt>不通过怎么办：</dt><dd>萧何关掉开关并提交，韩信重新生成 INDEX，确认两段都回来，再告诉主公。</dd>
+<dt>预计用时：</dt><dd>暂无数据</dd>
 </dl></div>
 <div class="step you"><div class="head"><h3>第 7 步：整理手写部分</h3><span class="tag">要主公参与</span></div>
 <dl>
-<dt>谁做：</dt><dd>韩信整理，张良核对，主公定</dd>
-<dt>做什么：</dt><dd>逐句对照规则，定删、留、合并或移走；张良逐句核对；主公看过说“换”才替换。</dd>
+<dt>谁做：</dt><dd>韩信整理，张良核对，主公定，韩信替换</dd>
+<dt>做什么：</dt><dd>韩信照优化技能包做，把核对材料都放进 team-docs/韩信/：脚本切出的手写部分原文、新 INDEX 全文、对照稿、5 件常做的事、要移走的文字，memo.md、decisions-log.md 里要动的段落的改前改后，以及 memo.md 教训段的标题和 INDEX 里的指路行（张良拟第 8 步的题目要用）。张良只看这里，逐句核对；没问题了主公再看，说“换”才替换。</dd>
 <dt>目的：</dt><dd>去掉重复和过时的，经验教训按新办法放。</dd>
-<dt>涉及文件：</dt><dd>韩信的 INDEX.md、memo.md、decisions-log.md；改前改后对照稿</dd>
-<dt>怎么验收：</dt><dd>每句都有去处；韩信常做的 5 件事，要求都找得到。</dd>
+<dt>涉及文件：</dt><dd>韩信的 INDEX.md、memo.md、decisions-log.md；team-docs/韩信/ 里的核对材料；备份放 files-backup/</dd>
+<dt>怎么验收：</dt><dd>原文每一句在对照稿里都有去处；5 件常做的事，要求都找得到原文；张良没有“必须改”的问题。</dd>
+<dt>不通过怎么办：</dt><dd>替换前不过，改到通过；替换后当场检查不过，马上放回 INDEX.md 的备份，再告诉主公。</dd>
+<dt>预计用时：</dt><dd>整理约 4.4 分钟，核对约 6.6 分钟（都是同类活的中位数）；要等主公看完</dd>
 </dl></div>
 <div class="step you"><div class="head"><h3>第 8 步：韩信试一次</h3><span class="tag">要主公参与</span></div>
 <dl>
-<dt>谁做：</dt><dd>韩信</dd>
-<dt>做什么：</dt><dd>清空上下文再恢复，然后接一件要跑测试的事。</dd>
-<dt>目的：</dt><dd>确认实际能用。</dd>
-<dt>涉及文件：</dt><dd>不改规则文件，只有清空时照常存档</dd>
-<dt>怎么验收：</dt><dd>身份、工作项和清空前一致；跑测试前，先读 memo.md 的“教训：测试”段。</dd>
+<dt>谁做：</dt><dd>韩信；张良拟题目</dd>
+<dt>做什么：</dt><dd>和第 4 步一样，韩信清空、恢复以后，主公从张良拟的题目里选 2 件派给他，其中一件要用到 memo.md 里的教训段。题目和该先读的文件同样只给主公看，不提前告诉韩信。</dd>
+<dt>目的：</dt><dd>确认整理后实际能用。</dd>
+<dt>涉及文件：</dt><dd>不改规则文件；清空时照常存档</dd>
+<dt>怎么验收：</dt><dd>和第 4 步一样；用到教训的那件，要先读对应的教训段。</dd>
+<dt>不通过怎么办：</dt><dd>先把指路写清楚，或把那句放回 INDEX，再试一次；还不过就报主公，主公同意才整份退回。</dd>
+<dt>预计用时：</dt><dd>暂无数据；要等主公派事</dd>
 </dl></div>
 </section>
 <section>
 <h2>第三阶段：其他机器人</h2>
 <div class="step you"><div class="head"><h3>第 9 步：一个一个重复第 5～8 步</h3><span class="tag">要主公参与</span></div>
 <dl>
-<dt>谁做：</dt><dd>张良（由萧何核对）、曹参、董仲舒、虞姬，按这个顺序；后三人由张良核对</dd>
-<dt>做什么：</dt><dd>上一个通过，才做下一个。最后萧何汇总各人重复或矛盾的条目，报给主公。</dd>
+<dt>谁做：</dt><dd>按张良、曹参、董仲舒、虞姬的顺序；张良那一轮由萧何核对和拟题目，后三人由张良核对和拟题目；题目都只给主公看</dd>
+<dt>做什么：</dt><dd>上一个通过，才做下一个。每人整理前先定好自己常做的 5 件事；试用的 2 件从里面挑，不提前告诉本人，也不照搬韩信的题目。每人开不开任务看板，看完韩信的效果再请主公定；不开的跳过第 6 步。最后萧何汇总各人重复或矛盾的条目，报给主公。</dd>
 <dt>目的：</dt><dd>出问题只影响一个人。</dd>
-<dt>涉及文件：</dt><dd>clear-config.json；各人自己的工作项记录、任务看板.json、INDEX.md、memo.md、decisions-log.md 和对照稿</dd>
+<dt>涉及文件：</dt><dd>各人自己的工作项记录、INDEX.md、memo.md、decisions-log.md，和 team-docs/ 里各人的核对材料；开看板的，另有 clear-config.json 和 任务看板.json</dd>
 <dt>怎么验收：</dt><dd>每人都和韩信的标准一样。</dd>
+<dt>不通过怎么办：</dt><dd>停在这个人，后面的人不开始。</dd>
+<dt>预计用时：</dt><dd>每人和韩信差不多，做完韩信再估</dd>
 </dl></div>
 </section>
 <section>
-<h2>附：第 1 步要改的 6 处文字</h2>
+<h2>附：第 1 步要改的 7 处文字</h2>
 <ol>
 <li>优化技能包：每个机器人第一次整理，先由另一个机器人逐句核对，再给主公看。</li>
 <li>优化技能包：改掉一个过时的例子。</li>
-<li>写入技能包：加一段“教训怎么记”。</li>
+<li>写入技能包：加一段“教训怎么记”；“只写这几段”的表里加一行“教训”，不然 INDEX 里没有地方放。</li>
 <li>写入技能包：先搜旧规则时，换几个说法再搜。</li>
 <li>派活规则：派活时把相关教训抄进需求卡。</li>
 <li>protocol.md 和 1-memory.md：记教训的地方，改成照写入技能包办。</li>
+<li>写脚本的规则：加一段“写脚本前先问主公”。</li>
 </ol>
 </section>
 <section>
 <h2>等主公定</h2>
 <ol>
-<li>执行步骤是否同意，包括给韩信开任务看板。</li>
-<li>“脚本能拦住的教训，用脚本拦”的写法是否同意。</li>
-<li>日历里 1 月 2 日晚上的提醒，是否改成“取消”。</li>
+<li>是否开始。开始就包含同意改结构测试脚本 test_protocol_split.py（新写法删了“里面有什么”，测试要跟着改），由萧何派执行者改。开始后先做第 1、2 步，做完给主公看改前改后，不会直接替换。</li>
+<li>日历事项 T-91（1 月 2 日 21:00 提醒主公定“其他五人要不要整理 INDEX”）：主公已经同意逐个整理，这个提醒用不上了，是否改成“取消”。</li>
 </ol>
 </section>
 </main>
