@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队规则和 INDEX 整理：执行步骤</title>
+<style>
+:root{--bg:#fbfcfc;--fg:#1d2427;--mute:#59666b;--line:#d8dfe0;--soft:#eef2f2;--acc:#0b6a72;--warn:#8a5300}
+@media (prefers-color-scheme:dark){:root{--bg:#141819;--fg:#e2e7e8;--mute:#a2aeb2;--line:#2f383b;--soft:#1e2426;--acc:#62c3cb;--warn:#e5b366}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+main{max-width:820px;margin:0 auto;padding:24px 24px 30vh}
+h1{font-size:28px;line-height:1.35;margin:0 0 16px}
+h2{font-size:22px;line-height:1.4;margin:48px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;line-height:1.4;margin:0}
+p{margin:10px 0}
+ul,ol{padding-left:1.4em}
+.status{color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:8px 14px;font-weight:600}
+.status::before{content:"▲ "}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;margin:14px 0}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+td:first-child,th:first-child{width:6.5em;white-space:nowrap}
+.step{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:16px 0}
+.step.you{border:2px solid var(--warn);border-left-width:8px}
+.head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 7px;font-size:13px;line-height:1.7;color:var(--warn);font-weight:600}
+.tag::before{content:"▲ "}
+dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px}
+dt{color:var(--mute)}
+dd{margin:0;min-width:0}
+@media (max-width:859px){
+ main{padding:20px 16px 30vh}
+ h1{font-size:23px}
+ .step{padding:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>团队规则和 INDEX 整理：执行步骤</h1>
+<p class="status">状态：待主公确认，还没开始。日期：2027-01-01。编写：萧何。</p>
+<section>
+<h2>一句话说明</h2>
+<p>先把团队规则和两个 INDEX 技能包改好，一次换上；萧何自己试一次没问题，再从韩信开始，一个机器人一个机器人地整理 INDEX。</p>
+</section>
+<section>
+<h2>为什么这样排</h2>
+<ul>
+<li>规则先改、INDEX 后整理：各人的 INDEX 会引用团队规则，反过来做可能要返工。</li>
+<li>6 处文字和团队规则的修改合成一批：两批都要改 protocol.md 和它的测试脚本，分开做要测两遍、换两遍。</li>
+<li>一次只做一个机器人：出了问题只影响一个人。</li>
+</ul>
+</section>
+<section>
+<h2>要主公参与的地方</h2>
+<table><thead><tr><th>步骤</th><th>主公要做什么</th></tr></thead><tbody>
+<tr><td>第 3 步</td><td>看改前改后，说“换”才替换</td></tr>
+<tr><td>第 4 步</td><td>清空萧何时说一声，再派一件小事</td></tr>
+<tr><td>第 5 步</td><td>定哪些没完成的工作可以关闭</td></tr>
+<tr><td>第 7 步</td><td>看韩信的改前改后，说“换”才替换</td></tr>
+<tr><td>第 8 步</td><td>清空韩信时说一声</td></tr>
+<tr><td>第 9 步</td><td>其他机器人，每人重复第 5、7、8 步</td></tr>
+</tbody></table>
+</section>
+<section>
+<h2>第一阶段：改规则</h2>
+<div class="step"><div class="head"><h3>第 1 步：写副本</h3></div>
+<dl>
+<dt>谁做：</dt><dd>萧何定内容，派执行者成文</dd>
+<dt>做什么：</dt><dd>写好 6 处文字、protocol.md 的 3 处不一致和重复内容、detail 段的指路写法，并附改前改后对照。只改副本，不碰正在用的文件。</dd>
+<dt>目的：</dt><dd>先看清楚再换。</dd>
+<dt>涉及文件：</dt><dd>AGENTS.md；protocol.md；protocol_detail 里的 1-memory.md、5-recover.md、9-dispatch.md；技能包 index-write、index-optimize；测试脚本 test_protocol_split.py；萧何的 INDEX.md</dd>
+<dt>怎么验收：</dt><dd>副本上结构测试全过；旧的每个“什么时候读”，在新写法里都找得到。</dd>
+</dl></div>
+<div class="step"><div class="head"><h3>第 2 步：核对副本</h3></div>
+<dl>
+<dt>谁做：</dt><dd>张良</dd>
+<dt>做什么：</dt><dd>逐条对照原文和副本，写出核对意见。</dd>
+<dt>目的：</dt><dd>找出漏掉的、意思变了的地方。</dd>
+<dt>涉及文件：</dt><dd>第 1 步的副本和对照稿；张良的核对意见</dd>
+<dt>怎么验收：</dt><dd>没有“必须改”的问题。</dd>
+</dl></div>
+<div class="step you"><div class="head"><h3>第 3 步：主公说“换”，再替换</h3><span class="tag">要主公参与</span></div>
+<dl>
+<dt>谁做：</dt><dd>主公定，萧何换</dd>
+<dt>做什么：</dt><dd>主公看改前改后；说“换”以后，萧何先核对原文件有没有被别人改过，再备份、替换、提交。</dd>
+<dt>目的：</dt><dd>新规则生效，出错能退回。</dd>
+<dt>涉及文件：</dt><dd>第 1 步列的那些文件；备份放 files-backup</dd>
+<dt>怎么验收：</dt><dd>替换后结构测试全过；不过就马上恢复原样，并告诉主公。</dd>
+</dl></div>
+<div class="step you"><div class="head"><h3>第 4 步：萧何先试一次</h3><span class="tag">要主公参与</span></div>
+<dl>
+<dt>谁做：</dt><dd>萧何</dd>
+<dt>做什么：</dt><dd>清空上下文再恢复，然后接一件主公派的小事。</dd>
+<dt>目的：</dt><dd>确认规则变短后恢复正常，也会照指路去读文件。</dd>
+<dt>涉及文件：</dt><dd>不改规则文件，只有清空时照常存档</dd>
+<dt>怎么验收：</dt><dd>身份、工作项和清空前一致；接到小事，先读对应的文件再动手。</dd>
+</dl></div>
+</section>
+<section>
+<h2>第二阶段：韩信先做</h2>
+<div class="step you"><div class="head"><h3>第 5 步：清理没完成的工作</h3><span class="tag">要主公参与</span></div>
+<dl>
+<dt>谁做：</dt><dd>韩信核对，主公定</dd>
+<dt>做什么：</dt><dd>逐项核对 20 项没完成的工作，列出建议关闭的；主公定了才关。</dd>
+<dt>目的：</dt><dd>不把过时的工作带进任务看板。</dd>
+<dt>涉及文件：</dt><dd>韩信的工作项记录，只用脚本改</dd>
+<dt>怎么验收：</dt><dd>20 项都有结论，只关主公同意的。</dd>
+</dl></div>
+<div class="step"><div class="head"><h3>第 6 步：开任务看板</h3></div>
+<dl>
+<dt>谁做：</dt><dd>萧何</dd>
+<dt>做什么：</dt><dd>给韩信打开任务看板，没完成的工作和待答复的问题改存到单独的文件，要用时再查。</dd>
+<dt>目的：</dt><dd>把“进行中”和“待用户确认”移出 INDEX，恢复时不用每次都读。</dd>
+<dt>涉及文件：</dt><dd>clear-config.json；韩信的 任务看板.json、INDEX.md</dd>
+<dt>怎么验收：</dt><dd>看板核对通过；工作项和问题的数量前后一致；INDEX 里没有这两段。</dd>
+</dl></div>
+<div class="step you"><div class="head"><h3>第 7 步：整理手写部分</h3><span class="tag">要主公参与</span></div>
+<dl>
+<dt>谁做：</dt><dd>韩信整理，张良核对，主公定</dd>
+<dt>做什么：</dt><dd>逐句对照规则，定删、留、合并或移走；张良逐句核对；主公看过说“换”才替换。</dd>
+<dt>目的：</dt><dd>去掉重复和过时的，经验教训按新办法放。</dd>
+<dt>涉及文件：</dt><dd>韩信的 INDEX.md、memo.md、decisions-log.md；改前改后对照稿</dd>
+<dt>怎么验收：</dt><dd>每句都有去处；韩信常做的 5 件事，要求都找得到。</dd>
+</dl></div>
+<div class="step you"><div class="head"><h3>第 8 步：韩信试一次</h3><span class="tag">要主公参与</span></div>
+<dl>
+<dt>谁做：</dt><dd>韩信</dd>
+<dt>做什么：</dt><dd>清空上下文再恢复，然后接一件要跑测试的事。</dd>
+<dt>目的：</dt><dd>确认实际能用。</dd>
+<dt>涉及文件：</dt><dd>不改规则文件，只有清空时照常存档</dd>
+<dt>怎么验收：</dt><dd>身份、工作项和清空前一致；跑测试前，先读 memo.md 的“教训：测试”段。</dd>
+</dl></div>
+</section>
+<section>
+<h2>第三阶段：其他机器人</h2>
+<div class="step you"><div class="head"><h3>第 9 步：一个一个重复第 5～8 步</h3><span class="tag">要主公参与</span></div>
+<dl>
+<dt>谁做：</dt><dd>张良（由萧何核对）、曹参、董仲舒、虞姬，按这个顺序；后三人由张良核对</dd>
+<dt>做什么：</dt><dd>上一个通过，才做下一个。最后萧何汇总各人重复或矛盾的条目，报给主公。</dd>
+<dt>目的：</dt><dd>出问题只影响一个人。</dd>
+<dt>涉及文件：</dt><dd>clear-config.json；各人自己的工作项记录、任务看板.json、INDEX.md、memo.md、decisions-log.md 和对照稿</dd>
+<dt>怎么验收：</dt><dd>每人都和韩信的标准一样。</dd>
+</dl></div>
+</section>
+<section>
+<h2>附：第 1 步要改的 6 处文字</h2>
+<ol>
+<li>优化技能包：每个机器人第一次整理，先由另一个机器人逐句核对，再给主公看。</li>
+<li>优化技能包：改掉一个过时的例子。</li>
+<li>写入技能包：加一段“教训怎么记”。</li>
+<li>写入技能包：先搜旧规则时，换几个说法再搜。</li>
+<li>派活规则：派活时把相关教训抄进需求卡。</li>
+<li>protocol.md 和 1-memory.md：记教训的地方，改成照写入技能包办。</li>
+</ol>
+</section>
+<section>
+<h2>等主公定</h2>
+<ol>
+<li>执行步骤是否同意，包括给韩信开任务看板。</li>
+<li>“脚本能拦住的教训，用脚本拦”的写法是否同意。</li>
+<li>日历里 1 月 2 日晚上的提醒，是否改成“取消”。</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
