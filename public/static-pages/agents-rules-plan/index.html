@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGENTS.md 和团队规则优化：方案（第 5 版）</title>
+<title>AGENTS.md 和团队规则优化：方案和结果</title>
 <style>
 :root{--bg:#fbfcfc;--fg:#1d2427;--mute:#59666b;--line:#d8dfe0;--soft:#eef2f2;--acc:#0b6a72;--warn:#8a5300}
 @media (prefers-color-scheme:dark){:root{--bg:#141819;--fg:#e2e7e8;--mute:#a2aeb2;--line:#2f383b;--soft:#1e2426;--acc:#62c3cb;--warn:#e5b366}}
@@ -49,30 +49,109 @@ table.split th:first-child{width:10.5em!important}
 .decide p strong{color:var(--warn);font-size:19px}
 div.decide{margin:20px 0;background:color-mix(in srgb,var(--warn) 12%,transparent)}
 li>ul{margin:6px 0}
+#s1{border:2px solid var(--acc);border-left-width:8px;border-radius:6px;background:color-mix(in srgb,var(--acc) 7%,transparent);padding:2px 16px 12px;margin:24px 0}
+#s1 h2{color:var(--acc);font-size:25px;margin-top:12px}
+nav li:first-child a{font-weight:700;font-size:18px}
+@media (max-width:859px){#s1{padding:2px 10px 10px}#s1 h2{font-size:21px}}
+@media (max-width:599px){table.wide td:empty{display:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>AGENTS.md 和团队规则优化：方案（第 5 版）</h1>
+<h1>AGENTS.md 和团队规则优化：方案和结果</h1>
 <nav>
 <p>目录</p>
 <ul>
-<li><a href="#s1">一、改了什么</a></li>
-<li><a href="#s2">二、要解决的问题</a></li>
-<li><a href="#s3">三、改完以后，什么放哪里</a></li>
-<li><a href="#s4">四、AGENTS.md 逐条怎么处理</a></li>
-<li><a href="#s5">五、总纲和分册怎么改</a></li>
-<li><a href="#s6">六、重复和矛盾怎么处理</a></li>
-<li><a href="#s7">七、各人 INDEX 里进团队规则的</a></li>
-<li><a href="#s8">八、新技能包 team-protocol-mgmt</a></li>
-<li><a href="#s9">九、怎么做、要多久</a></li>
-<li><a href="#s10">十、风险和怎么退</a></li>
-<li><a href="#s11">十一、不在本方案里的</a></li>
-<li><a href="#s12">十二、张良评审的结果</a></li>
+<li><a href="#s1">换上的情况和测试结果</a></li>
+<li><a href="#s2">一、改了什么</a></li>
+<li><a href="#s3">二、要解决的问题</a></li>
+<li><a href="#s4">三、改完以后，什么放哪里</a></li>
+<li><a href="#s5">四、AGENTS.md 逐条怎么处理</a></li>
+<li><a href="#s6">五、总纲和分册怎么改</a></li>
+<li><a href="#s7">六、重复和矛盾怎么处理</a></li>
+<li><a href="#s8">七、各人 INDEX 里进团队规则的</a></li>
+<li><a href="#s9">八、新技能包 team-protocol-mgmt</a></li>
+<li><a href="#s10">九、怎么做、要多久</a></li>
+<li><a href="#s11">十、风险和怎么退</a></li>
+<li><a href="#s12">十一、不在本方案里的</a></li>
+<li><a href="#s13">十二、张良评审的结果</a></li>
 </ul>
 </nav>
-<p class="status">2027-01-02 萧何拟，按张良第 4 轮评审意见改，他的结论是能开工。状态：方向主公都已定，第十二节 5 件主公 2027-01-02 都已定；这一版恢复第二句有 1 处小改要主公再看一眼（第十二节）；主公还没说开工。还没动手，规则、技能包、脚本都没改。数字标“估算”的，要写出副本才准。前四版：20270101-AGENTS和团队规则优化-方案-v1.md、-v2.md，20270102-AGENTS和团队规则优化-方案-v3.md、-v4.md。</p>
+<p class="status">2027-01-02 萧何拟。状态：<strong>新规则 2027-01-02 09:25 已换上，主公同日确认试用通过</strong>，第九节第 9 步（通知其他五人）也已做完，正在观察 3 天。下面先写换上的情况和测试结果；第一到十二节是当时定下的方案，只把后来改过的地方标了出来。数字标“估算”的是写方案时的估计，实际大小看下面的表。</p>
 <section id="s1">
+<h2>换上的情况和测试结果</h2>
+<h3>1. 做到哪一步</h3>
+<table class="wide"><thead><tr><th>步</th><th>做什么</th><th>结果</th></tr></thead><tbody>
+<tr><td class="num" data-label="步">1</td><td data-label="做什么">写新技能包和 4 个脚本</td><td data-label="结果">做完，脚本自己的 36 个测试全过</td></tr>
+<tr><td class="num" data-label="步">2</td><td data-label="做什么">在副本里逐句整理</td><td data-label="结果">做完，801 句都有去处，查漏句 0 个问题</td></tr>
+<tr><td class="num" data-label="步">3</td><td data-label="做什么">改规则结构检查脚本和 clear.py</td><td data-label="结果">做完；clear.py 比方案多改一处文字，主公已同意</td></tr>
+<tr><td class="num" data-label="步">4</td><td data-label="做什么">张良逐句核对</td><td data-label="结果">提了 6 条必须改、7 条建议改，都改了，复核通过</td></tr>
+<tr><td class="num" data-label="步">5</td><td data-label="做什么">主公看改前改后、定矛盾</td><td data-label="结果">20 条对照和 3 处矛盾，主公都已定</td></tr>
+<tr><td class="num" data-label="步">6</td><td data-label="做什么">跑 13 个测试文件</td><td data-label="结果">跑完，结果见下面第 3 段</td></tr>
+<tr><td class="num" data-label="步">7</td><td data-label="做什么">备份、替换</td><td data-label="结果">2027-01-02 09:25 换上</td></tr>
+<tr><td class="num" data-label="步">8</td><td data-label="做什么">试恢复、接平常的活</td><td data-label="结果">主公 2027-01-02 确认通过，见下面第 4 段</td></tr>
+<tr><td class="num" data-label="步">9</td><td data-label="做什么">通知张良、韩信、虞姬、曹参、董仲舒</td><td data-label="结果">做完，五人都改了指路、提交、清理上下文，恢复都通过，萧何逐个核对过</td></tr>
+<tr><td class="num" data-label="步">10</td><td data-label="做什么">换上满 3 天没问题，再删重复的句子、技能包定 v1</td><td data-label="结果">观察中，到 2027-01-05 09:25 满 3 天</td></tr>
+</tbody></table>
+<h3>2. 换了什么</h3>
+<p>改 26 个文件，新增 10 个，删 2 个。替换前已把 28 个原文件备份，退回的步骤也写好了。</p>
+<table><thead><tr><th>文件</th><th>换前</th><th>换后</th></tr></thead><tbody>
+<tr><td data-label="文件">AGENTS.md</td><td data-label="换前">10.2KB</td><td data-label="换后">6.0KB</td></tr>
+<tr><td data-label="文件">protocol.md（总纲）</td><td data-label="换前">10.5KB</td><td data-label="换后">12.2KB</td></tr>
+<tr><td data-label="文件">1-memory</td><td data-label="换前">8.1KB</td><td data-label="换后">4.5KB</td></tr>
+<tr><td data-label="文件">12-calendar（新）</td><td data-label="换前">没有</td><td data-label="换后">4.4KB</td></tr>
+<tr><td data-label="文件">9-dispatch</td><td data-label="换前">8.4KB</td><td data-label="换后">7.6KB</td></tr>
+<tr><td data-label="文件">13-followup（新）</td><td data-label="换前">没有</td><td data-label="换后">1.6KB</td></tr>
+<tr><td data-label="文件">10-release</td><td data-label="换前">8.8KB</td><td data-label="换后">4.0KB</td></tr>
+<tr><td data-label="文件">14-testing（新）</td><td data-label="换前">没有</td><td data-label="换后">5.6KB</td></tr>
+<tr><td data-label="文件">5-recover</td><td data-label="换前">3.2KB</td><td data-label="换后">取消</td></tr>
+<tr><td data-label="文件">parts-pilots</td><td data-label="换前">0.4KB</td><td data-label="换后">取消</td></tr>
+</tbody></table>
+<ul>
+<li>分册都在 8KB 以内。</li>
+<li><strong>总纲比 12KB 的提醒线多 224 字节</strong>，因为接进了从 AGENTS.md 移来的内容。超了只提醒，不影响使用。</li>
+</ul>
+<h3>3. 测试结果</h3>
+<p>替换前，在副本上跑了 13 个测试文件，共 609 条：</p>
+<table class="wide"><thead><tr><th>结果</th><th>条数</th><th>说明</th></tr></thead><tbody>
+<tr><td data-label="结果">通过</td><td data-label="条数">549</td><td data-label="说明"></td></tr>
+<tr><td data-label="结果">失败</td><td data-label="条数">52</td><td data-label="说明">1 条是老问题：测试脚本没有用自己的配置，换之前在正式目录跑同样失败。另外 51 条都在 test_flow_change，正在用的脚本不允许这样测：3 条在正式目录实跑过，同样失败；48 条按报错归类，没有逐条实跑</td></tr>
+<tr><td data-label="结果">跳过</td><td data-label="条数">5</td><td data-label="说明">都有对应的新用例代替，并且通过了</td></tr>
+<tr><td data-label="结果">没和旧版比</td><td data-label="条数">3</td><td data-label="说明">缺当时那一版旧脚本</td></tr>
+</tbody></table>
+<ul>
+<li>没有发现还没处理的、由这次改动引起的失败。测试中查出 1 处文字要改，已改好并重跑通过。</li>
+<li><strong>验不到的</strong>：上面那 48 条停在前面的步骤，这次改动对它们有没有影响，验不出来。</li>
+<li><strong>没跑的</strong>：全套测试和断电测试。</li>
+<li>换上后马上检查：规则结构检查 49 条、安全红线检查 2 条全过，查指路 0 个问题。</li>
+</ul>
+<h3>4. 试用结果</h3>
+<table><thead><tr><th>试了什么</th><th>结果</th></tr></thead><tbody>
+<tr><td data-label="试了什么">主公手动清空后说“请重新接手”</td><td data-label="结果">恢复了，记录时间、主公最后说话时间、3 个工作项都和存的记录一致</td></tr>
+<tr><td data-label="试了什么">正常清理一次</td><td data-label="结果">恢复了，回答和记录、看板对得上，主公确认通过</td></tr>
+<tr><td data-label="试了什么">平常的活 1：记一条日历提醒</td><td data-label="结果">找到了日历分册，记好并读回核对</td></tr>
+<tr><td data-label="试了什么">平常的活 2：把 3 个规则文件发给主公</td><td data-label="结果">做完，和原文件一致</td></tr>
+<tr><td data-label="试了什么">平常的活 3：查一个模型能不能用</td><td data-label="结果">找到了派活分册，实测后报了结果和原因</td></tr>
+</tbody></table>
+<p>主公 2027-01-02 确认：试用通过。</p>
+<h3>5. 和方案不一样的地方</h3>
+<ul>
+<li>前台自己做的界线没有改成 30 秒，写成“小于 40 秒、并且 3 个环节以内”（主公 2027-01-02 定）。</li>
+<li>“每次回复最多调用 2 次工具”去掉（主公 2027-01-02 定）。</li>
+<li>指令不清楚时：影响做什么、为什么做的，先问并等确认；只影响细节的，记成假设接着做（主公 2027-01-02 定）。</li>
+<li>写明执行者可以写自己任务的目录和任务登记的目录（主公 2027-01-02 定）。</li>
+<li>clear.py 改了两处文字，方案写的是一处（主公 2027-01-02 同意）。</li>
+<li>总纲入口约 3.0KB，没有压到方案写的 2.5KB。</li>
+<li>第 8 步先试手动清空，后试正常清理，和方案写的顺序相反。</li>
+</ul>
+<h3>6. 接下来</h3>
+<ul>
+<li>观察到 2027-01-05 09:25。看三件事：清理后恢复正不正常，做事前找不找得到该读的分册，有没有漏规则或断掉的指路。</li>
+<li>满 3 天没问题：各人删自己文件里重复的句子，新技能包定为 v1，规则库要跟着改的记进清单。</li>
+<li>有问题：先报主公，主公同意才退回。</li>
+</ul>
+</section>
+<section id="s2">
 <h2>一、改了什么</h2>
 <h3>第 5 版和第 4 版比（按主公的决定和张良第 4 轮意见改）</h3>
 <table class="wide"><thead><tr><th>项目</th><th>第 4 版</th><th>第 5 版</th></tr></thead><tbody>
@@ -106,13 +185,13 @@ li>ul{margin:6px 0}
 <tr><td data-label="项目">大小阈值</td><td data-label="第 1 版">没有</td><td data-label="第 2 版（主公 2027-01-01 定）">分册 8KB（8000 字节）、总纲 12KB（12000 字节），只提醒，不拦</td></tr>
 <tr><td data-label="项目">分册入口</td><td data-label="第 1 版">跟着分册改</td><td data-label="第 2 版（主公 2027-01-01 定）">留在总纲，每行改短，不放知识库</td></tr>
 <tr><td data-label="项目">矛盾由谁定</td><td data-label="第 1 版">没定</td><td data-label="第 2 版（主公 2027-01-01 定）">按情况分，见第六节</td></tr>
-<tr><td data-label="项目">前台自己做的界线</td><td data-label="第 1 版">40 秒</td><td data-label="第 2 版（主公 2027-01-01 定）">30 秒以内、不超过 3 个环节</td></tr>
+<tr><td data-label="项目">前台自己做的界线</td><td data-label="第 1 版">40 秒</td><td data-label="第 2 版（主公 2027-01-01 定）">小于 40 秒、并且 3 个环节以内（主公 2027-01-02 确认不改成 30 秒；本版原写 30 秒）</td></tr>
 <tr><td data-label="项目">技能包名字</td><td data-label="第 1 版">rules-optimize</td><td data-label="第 2 版（主公 2027-01-01 定）">team-protocol-mgmt</td></tr>
 <tr><td data-label="项目">新发现的 4 件</td><td data-label="第 1 版">建议都加</td><td data-label="第 2 版（主公 2027-01-01 定）">加 2 件，另 2 件不加</td></tr>
 <tr><td data-label="项目">客户要求放哪里</td><td data-label="第 1 版">没写</td><td data-label="第 2 版（主公 2027-01-01 定）">不在本方案里，另做（日历 T-95）</td></tr>
 </tbody></table>
 </section>
-<section id="s2">
+<section id="s3">
 <h2>二、要解决的问题</h2>
 <table><thead><tr><th>问题</th><th>查到的情况</th></tr></thead><tbody>
 <tr><td data-label="问题">AGENTS.md 太杂</td><td data-label="查到的情况">10.2KB，只有安全红线约 3KB；清空恢复时系统提示里一份、又重读一份</td></tr>
@@ -122,7 +201,7 @@ li>ul{margin:6px 0}
 <tr><td data-label="问题">分册大小不匀</td><td data-label="查到的情况">1-memory、9-dispatch、10-release 都超过 8KB，做一件小事也要整份读</td></tr>
 </tbody></table>
 </section>
-<section id="s3">
+<section id="s4">
 <h2>三、改完以后，什么放哪里</h2>
 <table class="wide"><thead><tr><th>文件</th><th>只放什么</th><th>谁读</th></tr></thead><tbody>
 <tr><td data-label="文件">AGENTS.md</td><td data-label="只放什么">安全红线；项目管理：目录和共享技能包在哪、称呼、测试内容约定、机器人怎么接手</td><td data-label="谁读">本项目所有会话（执行者不加载）</td></tr>
@@ -133,7 +212,7 @@ li>ul{margin:6px 0}
 </tbody></table>
 <p>同一条规则只写一处，别处只指路。例外两处：给执行者看的安全红线那几句，执行者读不到 AGENTS.md，必须保留几份，已有脚本检查是否一字不差；AGENTS.md 给临时会话留的那一句指令要点。</p>
 </section>
-<section id="s4">
+<section id="s5">
 <h2>四、AGENTS.md 逐条怎么处理</h2>
 <table><thead><tr><th>现在的内容</th><th>怎么处理</th></tr></thead><tbody>
 <tr><td data-label="现在的内容">安全红线</td><td data-label="怎么处理">留，一字不改</td></tr>
@@ -150,7 +229,7 @@ li>ul{margin:6px 0}
 <p><strong>影响</strong>：登记过的机器人恢复时都读总纲，看得到完整 6 条。执行者本来就不加载 AGENTS.md。没登记的临时会话只看得到那一句，近 7 天只有 2 个，开头是“hello”“你好”。</p>
 <p><strong>效果（估算）</strong>：AGENTS.md 从 10.2KB 降到约 5.7KB，总纲约 10.5KB（入口压得下时）。一次恢复要读的，从约 31KB 降到约 22KB。</p>
 </section>
-<section id="s5">
+<section id="s6">
 <h2>五、总纲和分册怎么改</h2>
 <h3>1. 总纲“恢复”一节，整节换成三句</h3>
 <blockquote>
@@ -165,11 +244,11 @@ li>ul{margin:6px 0}
 <li>恢复这一轮只回答，不整理 INDEX；不读 clear-log.jsonl；主公问还有哪些没做完，用 task_board.py 查。</li>
 </ul>
 </blockquote>
-<p>clear.py 只改一处文字：INDEX 超限提示里的“再按 protocol 第 5 节整理”，改成“告诉主公，主公说整理才动手，照 1-memory.md”。第 5 节（5-recover）取消后，原来的说法会指空。3-clear.md 第 3 步的“照第 5 节登记”同样改。</p>
+<p>clear.py 改一处文字（实际改了两处，第二处主公 2027-01-02 已同意）：INDEX 超限提示里的“再按 protocol 第 5 节整理”，改成“告诉主公，主公说整理才动手，照 1-memory.md”。第 5 节（5-recover）取消后，原来的说法会指空。3-clear.md 第 3 步的“照第 5 节登记”同样改。</p>
 <h3>2. 总纲其他改动</h3>
 <ul>
 <li>接进第四节移来的内容。</li>
-<li>“40 秒”改成“30 秒”。同时改：边干边聊技能包 3 处、共享目录 README 和边干边聊 INSTALL.md 各 1 处（现在写 1 分钟）、规则结构检查脚本、萧何 memo 1 处。“已确认业务需求开发流程”里的两处 40 秒管的是验收时跑检查命令，不改。</li>
+<li>“40 秒”不改成 30 秒，写成“小于 40 秒、并且 3 个环节以内”（主公 2027-01-02 确认；本版原写改 30 秒）。同时改：边干边聊技能包 3 处、共享目录 README 和边干边聊 INSTALL.md 各 1 处（现在写 1 分钟）、规则结构检查脚本、萧何 memo 1 处。“已确认业务需求开发流程”里的两处 40 秒管的是验收时跑检查命令，不改。</li>
 <li>开头 <code>$L</code> 的 --tasks-dir 写成完整地址。</li>
 <li>删“没开任务看板”的说法；“任务看板怎么查”由总纲写一次，并带上 5-recover 里的那句“给主公汇报前先 <code>列表 --待答复</code>”。新加的机器人默认没开看板，所以在 2-comms.md“增减机器人、改角色只有萧何能做”后面补一句：登记后，在 clear-config.json 给它开 preclear_file 和 task_board。</li>
 <li>入口每行改短，目标从约 3.6KB 减到 2.5KB（压不到的话，总纲约 12KB，可能略超阈值；超了先删重复的，不为凑数删规则）；加一行：做新页面、跑测试前，看 team-docs/team/memo.md 的“页面设计约定”“测试提速约定”。</li>
@@ -195,7 +274,7 @@ li>ul{margin:6px 0}
 <li>阈值由规则结构检查脚本顺带提醒，超了不算检查失败。超了先删重复和过时的；还超，再看有没有从来不一起做的两类事，有才拆。</li>
 </ul>
 </section>
-<section id="s6">
+<section id="s7">
 <h2>六、重复和矛盾怎么处理</h2>
 <p><strong>重复</strong>：留最该看到它的那一处，其他改成指路。意思只差一点的，按矛盾处理。</p>
 <p><strong>矛盾</strong>：管的对象、工作、场景都一样，照了这句就没法照那句，才算。</p>
@@ -207,10 +286,10 @@ li>ul{margin:6px 0}
 <tr><td data-label="情况">碰到安全红线</td><td data-label="怎么办">逐条请主公定，没定之前照更严的做</td></tr>
 </tbody></table>
 <p>整理时全部矛盾列成一张总表，要逐条定的放最前面。</p>
-<p><strong>已找到、主公已定的 3 处</strong>：边干边聊技能包的“用了 2 次工具没做完就转出去”，删；README 的“超过 1 分钟才用”，改 30 秒；<code>$L</code> 的相对地址，改完整地址。</p>
-<p><strong>自审时新发现 1 处，还没定</strong>：边干边聊技能包写“每次回复最多调用 2 次工具”，总纲是“不超过 3 个环节自己做”。前一句管回复快慢，后一句管要不要派出去，是不是真矛盾，第 2 步列进矛盾总表请主公定。</p>
+<p><strong>已找到、主公已定的 3 处</strong>：边干边聊技能包的“用了 2 次工具没做完就转出去”，删；README 的“超过 1 分钟才用”，改 40 秒（原写 30 秒，主公 2027-01-02 确认）；<code>$L</code> 的相对地址，改完整地址。</p>
+<p><strong>自审时新发现 1 处，主公 2027-01-02 已定：去掉“每次回复最多调用 2 次工具”</strong>。当时的情况：边干边聊技能包写“每次回复最多调用 2 次工具”，总纲是“不超过 3 个环节自己做”。前一句管回复快慢，后一句管要不要派出去，列进了矛盾总表请主公定。</p>
 </section>
-<section id="s7">
+<section id="s8">
 <h2>七、各人 INDEX 里进团队规则的</h2>
 <table class="even"><thead><tr><th>内容</th><th>放哪里</th></tr></thead><tbody>
 <tr><td data-label="内容">清理前记录写上没释放的执行者 ID，和为什么留着</td><td data-label="放哪里">3-clear.md、before-clear-template.md</td></tr>
@@ -227,7 +306,7 @@ li>ul{margin:6px 0}
 <li>换上满 3 天没问题，再请提的人删掉自己文件里重复的句子。</li>
 </ul>
 </section>
-<section id="s8">
+<section id="s9">
 <h2>八、新技能包 team-protocol-mgmt</h2>
 <p>放 shared/skills/。<strong>只由主公触发</strong>，由萧何做，主公可以另指定人。</p>
 <ul>
@@ -246,7 +325,7 @@ li>ul{margin:6px 0}
 <li>分工：INDEX 技能包管各人自己的文件，这个管 AGENTS.md、总纲、分册。矛盾表只在写 INDEX 技能包里写一次，这里指过去。</li>
 </ul>
 </section>
-<section id="s9">
+<section id="s10">
 <h2>九、怎么做、要多久</h2>
 <table class="wide"><thead><tr><th>步</th><th>做什么</th><th>谁做</th><th>用时</th></tr></thead><tbody>
 <tr><td class="num" data-label="步">1</td><td data-label="做什么">写新技能包和 4 个脚本，测好</td><td data-label="谁做">执行者写说明，韩信写脚本</td><td data-label="用时">说明约 3 分钟；脚本约 9 分钟</td></tr>
@@ -263,7 +342,7 @@ li>ul{margin:6px 0}
 <p>第 1、3、4、6 步取自同类工作用时的中位数，第 7 步按写字量估。都是机器人干活的时间，不含排队和主公看的时间。</p>
 <p><strong>为什么第 9 步不能等各人下次清空</strong>：总纲是恢复时读的，开着的会话手里还是旧的；分册是用到时现读，读到的是新的。两边对不上，会找错文件、漏规则。</p>
 </section>
-<section id="s10">
+<section id="s11">
 <h2>十、风险和怎么退</h2>
 <table><thead><tr><th>风险</th><th>怎么防</th></tr></thead><tbody>
 <tr><td data-label="风险">整理时漏掉一句，或改了意思</td><td data-label="怎么防">查漏句脚本，加张良逐句核对，加主公看改前改后</td></tr>
@@ -276,7 +355,7 @@ li>ul{margin:6px 0}
 </tbody></table>
 <p>备份放 files-backup/，清单里写明新增的文件（12、13、14 三个分册和新技能包），退回时删。每步不通过就停下报主公；第 4 步核不过，回第 2 步改，超 2 轮没过就停下报主公；第 6 步照第九节写的办。</p>
 </section>
-<section id="s11">
+<section id="s12">
 <h2>十一、不在本方案里的</h2>
 <ul>
 <li>广义通讯录和执行要求库：独立做，日历 T-95。做完后在 protocol.md 加一行，并改写 INDEX 技能包里“客户要求放哪里”那一行。</li>
@@ -284,12 +363,10 @@ li>ul{margin:6px 0}
 <li>部署包（给同事的安装包）里的规则副本：这次不改。</li>
 </ul>
 </section>
-<section id="s12">
+<section id="s13">
 <h2>十二、张良评审的结果</h2>
 <p><strong>第 4 轮（2027-01-02，主公要求加评）</strong>：能开工，没有必须改的。第 3 轮 8 条里 6 条已改好，2 条有小问题。建议改 5 条，都采纳，已写进第 5 版。测试清单漏了 1 个，已补。都是读代码得出的，没实跑。原文：team-docs/张良/20270102-团队规则优化方案v4-第4轮评审意见.md</p>
-<div class="decide">
-<p><strong>要主公再看一眼的 1 处</strong>：第 3 件，恢复第二句。清理前记录里写过、后来已经做完的工作项，也报一行，状态写“看板上已没有”。其他意思没变，只是把三类标了①②③。</p>
-</div>
+<p><strong>主公 2027-01-02 又同意的 1 处</strong>：第 3 件，恢复第二句。清理前记录里写过、后来已经做完的工作项，也报一行，状态写“看板上已没有”。其他意思没变，只是把三类标了①②③。</p>
 <p><strong>第 3 轮（2027-01-02，主公要求加评）</strong>：第 2 轮 15 条里 12 条已改好，3 条改出新问题。新提必须改 2 条、建议改 4 条、可以不改 2 条，都采纳，已写进第 4 版。两条必须改，萧何对过代码，没实跑。原文：team-docs/张良/20270102-团队规则优化方案v3-第3轮评审意见.md</p>
 <p><strong>第 4 版改到这 5 件的 2 处，主公 2027-01-02 已同意</strong>：</p>
 <ul>
