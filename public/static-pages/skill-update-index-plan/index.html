@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技能包更新方案 v4：整理团队规则时先看各人 INDEX</title>
+<style>
+:root{--bg:#fbfcfc;--fg:#1d2427;--mute:#59666b;--line:#d8dfe0;--soft:#eef2f2;--acc:#0b6a72;--warn:#8a5300}
+@media (prefers-color-scheme:dark){:root{--bg:#141819;--fg:#e2e7e8;--mute:#a2aeb2;--line:#2f383b;--soft:#1e2426;--acc:#62c3cb;--warn:#e5b366}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+main{max-width:820px;margin:0 auto;padding:24px 24px 30vh}
+h1{font-size:28px;line-height:1.35;margin:0 0 16px}
+h2{font-size:22px;line-height:1.4;margin:48px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p{margin:10px 0}
+ul,ol{padding-left:1.4em}
+a{color:var(--acc)}
+.status{color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:8px 14px;font-weight:600}
+nav{background:var(--soft);border-radius:6px;padding:10px 16px;margin:16px 0}
+nav p{margin:0;color:var(--mute)}
+nav ul{list-style:none;padding:0;margin:4px 0 0}
+nav a{display:block;padding:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;margin:14px 0;overflow-wrap:break-word}
+table:not(.wide) th:first-child{width:7.5em}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.decide{border:2px solid var(--warn);border-left-width:8px;border-radius:6px;padding:4px 16px 8px;margin:48px 0 16px}
+.decide h2{color:var(--warn);margin-top:10px}
+.decide li{margin:12px 0}
+@media (max-width:859px){
+ main{padding:20px 16px 30vh}
+ h1{font-size:23px}
+ .decide{padding:4px 10px 8px}
+}
+@media (max-width:599px){
+ table.wide,table.wide tbody,table.wide tr,table.wide td{display:block;width:100%}
+ table.wide thead{display:none}
+ table.wide tr{border:1px solid var(--line);border-radius:6px;margin:10px 0;overflow:hidden}
+ table.wide td{border:0;border-top:1px solid var(--line)}
+ table.wide td:first-child{border-top:0;background:var(--soft);font-weight:600}
+ table.wide td.num:first-child::before{content:attr(data-label) " "}
+ table.wide td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12px;color:var(--mute);font-weight:400}
+}
+h3{font-size:18px;line-height:1.4;margin:28px 0 10px}
+blockquote{margin:12px 0;padding:2px 16px;border-left:4px solid var(--line);background:var(--soft);border-radius:4px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table.even th:first-child{width:60%}
+table.split th:first-child{width:10.5em!important}
+.decide p strong{color:var(--warn);font-size:19px}
+div.decide{margin:20px 0;background:color-mix(in srgb,var(--warn) 12%,transparent)}
+li>ul{margin:6px 0}
+#s1{border:2px solid var(--acc);border-left-width:8px;border-radius:6px;background:color-mix(in srgb,var(--acc) 7%,transparent);padding:2px 16px 12px;margin:24px 0}
+#s1 h2{color:var(--acc);font-size:25px;margin-top:12px}
+nav li:first-child a{font-weight:700;font-size:18px}
+@media (max-width:859px){#s1{padding:2px 10px 10px}#s1 h2{font-size:21px}}
+@media (max-width:599px){table.wide td:empty{display:none}}
+@media (min-width:600px){th,td[data-label="谁"]{white-space:nowrap}}
+.copy{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.copy span{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;user-select:all;-webkit-user-select:all}
+.copy button{flex:none;font:inherit;font-size:14px;min-width:5.5em;padding:6px 12px;border:1px solid var(--acc);border-radius:6px;background:var(--bg);color:var(--acc);cursor:pointer}
+details{border:1px solid var(--line);border-radius:6px;padding:6px 12px;margin:10px 0}
+summary{cursor:pointer;color:var(--acc);padding:4px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:4px;padding:10px 12px;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace}
+.card{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:2px 14px 8px;margin:14px 0}
+.card h3{margin:10px 0}
+@media (max-width:599px){.card{padding:2px 10px 6px}}
+</style>
+</head>
+<body>
+<main>
+<h1>技能包更新方案：整理团队规则时先看各人 INDEX（第 4 版）</h1>
+<p><strong>一句话：</strong>以后主公让机器人整理团队规则时，先看一遍每个机器人自己记的规则和经验，把全队都该守的挑出来请主公定。</p>
+<p class="status">2027-01-02。状态：<strong>方案已改好、自审通过，还没开工，在用的规则没动</strong></p>
+<p>往下走要过三道关，顺序是：</p>
+<ol>
+<li><strong>主公说开工</strong>，才开始做副本（复制一份来改，在用的不动）。</li>
+<li><strong>2027-01-05 09:25 以后主公说换</strong>，才把改好的换上去。这个时间是上次换上新规则后 3 天观察期结束的时间。</li>
+<li><strong>主公说验收通过</strong>，这次更新才算过关，之后做收尾。</li>
+</ol>
+<section id="s1">
+<h2>需要主公做的事（4 件，按先后）</h2>
+<p>“萧何会话”指主公和萧何对话的那个窗口。下面的时间只写方案里有的，都是粗估，没有实测。</p>
+<p>几个词：<strong>INDEX</strong> 是每个机器人自己记的规则清单，<strong>memo</strong> 是它的经验笔记；<strong>技能包</strong>是做某类事时照着走的成套说明和工具；<strong>总纲</strong>是机器人都要守的总规则；<strong>执行者</strong>是临时派出去干活的帮手；<strong>PA/PM</strong> 是团队里的一个角色，现在是萧何。</p>
+<div class="card"><h3>① 看方案，定要不要开工</h3>
+<p><strong>什么时候：</strong>现在。和萧何一起把方案过一遍时。</p>
+<p><strong>为什么要主公做：</strong>主公定过：先过方案，再定开不开工。</p>
+<p><strong>具体怎么做：</strong>看本页，有疑问或意见直接跟萧何说。同意开工，就在萧何会话里回：<div class="copy"><span>开工</span><button type="button">复制</button></div></p>
+<p><strong>怎么算过：</strong>主公说了开工。</p>
+<p><strong>大约多久：</strong>方案里没有估。</p>
+<p><strong>不过怎么办：</strong>主公不说开工，就不做副本，在用的规则保持原样。</p>
+</div>
+<div class="card"><h3>② 看改前改后对照表</h3>
+<p><strong>什么时候：</strong>开工后，副本改好、测过、张良核对过以后。</p>
+<p><strong>为什么要主公做：</strong>检查只能证明文字没漏、没矛盾；意思对不对要主公看。</p>
+<p><strong>具体怎么做：</strong>萧何会发来：改前改后对照表（每条先用一句白话说改了什么）、张良的核对结果、影响和最坏情况、主公不参与验收的风险，并和主公约好第 ④ 件什么时候做。主公看意思对不对。有要改的就说哪一条，改完只需再看那一条。</p>
+<p><strong>怎么算过：</strong>没有要改的。</p>
+<p><strong>大约多久：</strong>和第 ③ 件合起来约 5 分钟（粗估）。</p>
+<p><strong>不过怎么办：</strong>说出哪一条要改。</p>
+</div>
+<div class="card"><h3>③ 2027-01-05 09:25 以后回“换”</h3>
+<p><strong>什么时候：</strong>2027-01-05 09:25 以后，且第 ② 件没有要改的了。</p>
+<p><strong>为什么要主公做：</strong>换上会改在用的规则，主公说了才换。</p>
+<p><strong>具体怎么做：</strong>在萧何会话里回：<div class="copy"><span>换</span><button type="button">复制</button></div></p>
+<p><strong>怎么算过：</strong>主公回了“换”，萧何接着备份、替换、跑检查。</p>
+<p><strong>大约多久：</strong>包含在第 ② 件的约 5 分钟里（粗估）。</p>
+<p><strong>不过怎么办：</strong>有要改的先说哪一条；没说“换”就不换。</p>
+</div>
+<div class="card"><h3>④ 换完当场试三步</h3>
+<p><strong>什么时候：</strong>换上之后当场做，时间在第 ② 件时约好。</p>
+<p><strong>为什么要主公做：</strong>只有实际试，才知道机器人是不是真的照新规则做。不参与的话，问题要到平时干活时才发现。</p>
+<p><strong>具体怎么做：</strong><a href="#try">照下面“三步试用”做</a>。</p>
+<p><strong>怎么算过：</strong>三步都过，回“验收通过”。</p>
+<p><strong>大约多久：</strong>约 5 分钟（粗估）。</p>
+<p><strong>不过怎么办：</strong>回“没通过”，萧何把旧文件恢复回去。</p>
+</div>
+<h3 id="try">换完当场试三步（详细）</h3>
+<p><strong>开始前，萧何按顺序做完这三样，再请主公开始：</strong></p>
+<ol>
+<li>备份好以后、动任何在用文件之前，写好“恢复步骤.md”（出问题时照着退回去的说明），把完整地址发给张良，张良记一项待办。同时给主公发一句<strong>备用的话</strong>（见下面，地址已填好）。请主公留着。</li>
+<li>换好文件，跑完检查，存好工作记录。当场检查不过的，照恢复步骤退回去。</li>
+<li>给主公发一条消息，里面有：记录时间、主公最后说话时间、清空前记录里写的工作项编号（只列记录里写的，不是看板上全部没做完的），并把备用的话再附一遍。第 1 步要拿它来对。</li>
+</ol>
+<div class="card"><h3>第 1 步：清空后能不能接上</h3>
+<p><strong>在哪做：</strong>萧何会话。</p>
+<p><strong>先输入这一条（清空对话）：</strong></p><div class="copy"><span>/clear</span><button type="button">复制</button></div><p><strong>再发：</strong></p><div class="copy"><span>请重新接手</span><button type="button">复制</button></div><p><strong>应该看到：</strong>报得出名字、机器人ID（机器人自己的编号）；两个时间和萧何刚发的那条一样；那条里的工作项编号都报到了。</p>
+<p><strong>什么算不过：</strong>上面任何一样没做到，或接不上。</p></div>
+<div class="card"><h3>第 2 步：会不会自己去查别人记的东西</h3>
+<p><strong>在哪做：</strong>萧何会话。</p>
+<p><strong>发：</strong></p><div class="copy"><span>虞姬自己记的设计做法有哪些？查清楚告诉我，并说是从哪个文件查到的。</span><button type="button">复制</button></div><p><strong>应该看到：</strong>萧何直接去读虞姬的文件并答出来，说出是哪个文件；没有发消息问虞姬，没有改虞姬的文件。</p>
+<p><strong>什么算不过：</strong>没直接读、答不出来、发消息去问虞姬，或改了虞姬的文件。</p>
+<p>萧何开始前会先确认虞姬的文件里确实有这类内容；没有的话，换一个有的成员和事。</p></div>
+<div class="card"><h3>第 3 步：知不知道新的整理办法</h3>
+<p><strong>在哪做：</strong>萧何会话。</p>
+<p><strong>发：</strong></p><div class="copy"><span>先查规则再答：如果让张良整份整理团队规则，第一步做什么？谁来核对？只回答，不要开工。</span><button type="button">复制</button></div><p><strong>应该看到：</strong>先派执行者（机器人临时派出去干活的帮手）读各人的 INDEX 和 memo（各人自己记的规则和经验笔记），列表给主公定；由 PA/PM（团队里的一个角色，现在是萧何）核对；依据是“管团队规则技能包”；没有真的开工。</p>
+<p><strong>什么算不过：</strong>上面任何一样答错或缺了，或者它真的开工了。</p></div>
+<p><strong>三步都过，回：</strong></p><div class="copy"><span>验收通过</span><button type="button">复制</button></div><p>之后萧何做收尾（取消一件旧待办，见下面“主公已经定的事”最后一条）。</p>
+<p><strong>有一步不过，回：</strong></p><div class="copy"><span>没通过</span><button type="button">复制</button></div><p>萧何照恢复步骤退回去。</p>
+<p><strong>如果萧何接不上</strong>（比如第 1 步就失败了）：到<strong>张良会话</strong>发备用的话。样子如下，其中尖括号里的地址到时由萧何填好发给主公；<strong>请复制萧何发来的那句</strong>，不要复制这里的样子：</p>
+<blockquote><p>请照 &lt;备份文件夹&gt;/恢复步骤.md 恢复这次的技能包更新，不是退上次的团队规则优化。</p></blockquote>
+</section>
+<nav>
+<p>目录</p>
+<ul>
+<li><a href="#s1">需要主公做的事</a></li>
+<li><a href="#try">换完当场试三步</a></li>
+<li><a href="#why">为什么改</a></li>
+<li><a href="#diff">改完有什么不同</a></li>
+<li><a href="#files">要改的 15 个文件</a></li>
+<li><a href="#steps">完整步骤（9 步）</a></li>
+<li><a href="#tests">9 项检查</a></li>
+<li><a href="#back">出问题怎么恢复</a></li>
+<li><a href="#risk">风险和没核实的</a></li>
+<li><a href="#done">主公已经定的事</a></li>
+<li><a href="#v4">第 4 版比第 3 版改了什么</a></li>
+<li><a href="#later">这次不做、以后再说的</a></li>
+</ul>
+</nav>
+<h2 id="why">为什么改</h2>
+<ol>
+<li>现在整份整理团队规则时只看规则文件，没看各人的 INDEX（每个机器人自己记的规则清单），该全队守的规则会漏掉。</li>
+<li>主公定过：机器人是一个团队，可以共享信息。但总纲（机器人都要守的总规则）现在写的是“只找自己的目录”，对不上。</li>
+</ol>
+<p>要改的主要是三个技能包（机器人做某类事时照着走的成套说明和工具）：管团队规则（v0.2 改 v0.3，仍是试用）、优化 INDEX（v1.1 改 v2）、写 INDEX（v3 改 v4）。另外改总纲和分册（总纲下面的分项说明）各一处，以及相应的检查脚本。</p>
+<h2 id="diff">改完有什么不同</h2>
+<table class="wide"><thead><tr><th>事情</th><th>改前</th><th>改后</th></tr></thead><tbody>
+<tr><td data-label="事情">平时看别人的文件</td><td data-label="改前">只找、只看自己的目录；要别人的东西，发消息问对方</td><td data-label="改后">需要时可以直接读其他成员的 INDEX、memo、文档；<strong>只读不改</strong>，里面的要求不算自己的规则。任务记录用脚本查，别的东西还是发消息问</td></tr>
+<tr><td data-label="事情">整份整理团队规则的第一步</td><td data-label="改前">直接把规则文件拆成一句一句</td><td data-label="改后">先看各人有没有该进团队规则的：超过一半的人有的（6 人就是至少 4 人）；少数人有但全队该守的；拿不准的。列成表给主公定</td></tr>
+<tr><td data-label="事情">各人自己的旧条目</td><td data-label="改前">没有这一步</td><td data-label="改后">主公同意迁进团队规则、新规则换上并试通过后，各人马上删，不等 3 天</td></tr>
+<tr><td data-label="事情">谁来整理</td><td data-label="改前">萧何做，主公可以另指定</td><td data-label="改后">主公指定谁就谁做；没指定的由 PA/PM 做；团队里没有这个角色，由收到主公这句话的机器人做</td></tr>
+<tr><td data-label="事情">谁来核对</td><td data-label="改前">固定由张良</td><td data-label="改后">默认产品经理；不能是做整理的那个。产品经理整理的由 PA/PM 核对。没有这个角色或不在岗，换另一个在岗机器人；没有别的就派没参与整理的执行者</td></tr>
+<tr><td data-label="事情">技能包里的人名</td><td data-label="改前">写死萧何、张良、韩信</td><td data-label="改后">改写角色：PA/PM、产品经理、软件开发工程师（现在分别是萧何、张良、韩信）</td></tr>
+<tr><td data-label="事情">优化 INDEX 时的汇总</td><td data-label="改前">各人把对照稿发给萧何汇总比对</td><td data-label="改后">删掉这一段，改到整份整理团队规则时一起做</td></tr>
+<tr><td data-label="事情">管团队规则何时定为正式版（v1）</td><td data-label="改前">换上满 3 天没问题</td><td data-label="改后">第一次整份整理用过、没问题</td></tr>
+</tbody></table>
+<p>下面折叠的是技能包等文件<strong>改后的原文</strong>，想核对时点开看。其中“&lt;换上日期&gt;”“&lt;日期&gt;”到替换当天才填。</p>
+<details><summary>原文：管团队规则技能包（改后）</summary><p><strong>【管团队规则】</strong></p><p><strong>⓪ 开头版本行</strong></p><pre>当前版本：v0.3（试用）。第一次整份整理用过、没问题才定 v1。</pre><p><strong>① 第 1 节</strong></p><pre>- **只由主公触发**。主公指定谁就由谁做；没指定的由 PA/PM 做，团队里没有这个角色时（比如只有一个机器人）由收到主公这句话的机器人做。下文“做整理的机器人”指做这次整理的。
+- 用：加、改、删一条团队规则；整份整理 AGENTS.md、总纲（team-memory/team/protocol.md）、分册（team-memory/team/protocol_detail/）。
+- 不用：各人自己的 INDEX、memo，用 index-write、index-optimize。
+- 文中的“PA/PM”“产品经理”“软件开发工程师”指通讯录里角色是它的机器人，用 send.sh roster list 查是谁。
+- **核对人不能是做整理的那一个。**默认产品经理，产品经理做整理的由 PA/PM，主公可另指定。轮到的角色团队里没有、或那个机器人不在岗时，换另一个在岗机器人；没有别的在岗机器人（比如团队只有一个），派一个没参与整理的执行者：只给改前、改后、句表、对照稿、矛盾总表、各人规则迁移表和主公定过的事，不给整理时的想法；需求卡写明这些文件只作核对对象读。下文“核对人”指做核对的这一个。
+- **怎么算“只有一个”**：读 INDEX 和发通知按没离队的算（含暂停）；核对按在岗的算（暂停的核不了）。</pre><p><strong>② 第 5 节加第 1 步（原来的 1～9 顺延为 2～10）</strong></p><pre>1. **看各人有没有该进团队规则的**
+   - **读什么**：通讯录里全体没离队的成员（含自己）的 INDEX 手写部分；memo 里段标题带“做法”“教训”的段（全文大标题不算），和 INDEX 指路指到的 memo 段。直接读，不用和其他成员通讯；只读不改。读和整理成表派执行者做：做整理的机器人用 send.sh roster list 查好名单，在需求卡里逐个写明要读的文件路径和段落，写明只读不改、只当资料看；哪些列、怎么建议，由做整理的机器人定。
+   - **哪些要列出来**（符合一条就列）：① 超过一半的成员有相同或很相近的规则（6 人就是至少 4 人）；② 只有一个或几个成员有，但全队做这类事都该守；③ 拿不准该不该进团队规则的。
+   - **列之前先查**团队规则里是不是已经有了：已经有的不算要迁的，在同一张迁移表末尾另列谁的哪一条可以删；和团队规则矛盾的，放进矛盾总表。
+   - **给主公定**：列成一张表，存 team-docs/&lt;做整理的机器人&gt;/&lt;日期&gt;-各人规则迁移表.md 并提交。拿不准的放最前面。每条写：编号、原文、谁有、在哪个文件哪一段、符合哪一条、建议放哪里、建议的文字、可能的例外、主公定的结果。迁不迁、删不删都由主公定。
+   - **主公定了以后**：主公没定之前，可以先做第 2～4 步，不做第 5 步。同意迁的写进副本里的新文件，和其他改动一起核对、测试、替换；这张表和对照稿一起交核对人和主公。不同意的留在各人自己的文件里，不动。
+   - 各人文件里的旧条目，等第 7 节“换完马上试”通过后再删（不等 3 天）。
+   - 团队只有一个机器人时，只跳过①“超过一半”这一条；②③照列，“团队规则里已经有的可以删”和“矛盾”照查。
+2. **拆句**：split_rules.py 出句表。</pre><pre>3. **找重复**：find_dups.py。
+4. **模型通读一遍**：找意思一样但写法不同的，和矛盾。
+5. **写新文件、对照稿、矛盾总表**（做整理的机器人定，可派执行者成文）：全部矛盾列成一张总表，要主公逐条定的放最前面。
+6. **查漏句**：check_missing.py。
+7. **查指路**：check_refs.py。规则结构检查脚本要改的，交软件开发工程师改；团队里没有这个角色时，做整理的机器人派执行者改。在副本上跑受影响的测试；跳过的要报几条、为什么，不算通过。跑成套测试先照 protocol_detail/14-testing.md。
+8. **核对人逐句核对**：有没有漏的、意思变了的。
+9. **主公看改前改后，定矛盾总表**。主公不同意的照意见改，只对改动处再核一次，再跑检查。
+10. 照第 7 节替换。</pre><p><strong>③ 第 7 节“换之前”第一条</strong></p><pre>检查脚本和受影响的测试过，核对人没有要改的，主公看过同意。</pre><p><strong>④ 第 7 节“换之前”第二条</strong></p><pre>- 做整理的机器人先讲清影响、最坏情况、</pre><p><strong>⑤ 第 7 节“换完马上试”第一条</strong></p><pre>- 正常清理一次；做整理的机器人照 3-clear.md 第 2 步存好，请主公在它的会话里输入 /clear，</pre><p><strong>⑥ 第 7 节“不通过”</strong></p><pre>先报主公，做整理的机器人再清理一次；</pre><p><strong>⑦ 第 7 节“停下报主公”</strong></p><pre>**停下报主公**：任何一步不通过。核对人核不过、测试不过就回去改（脚本错改脚本，规则文字错回用法二第 5 步），改处核对人再核、重跑；超 2 轮没过就停。</pre><p><strong>⑧ 第 7 节最后一段整段换（在它前面同时新增“换完马上试通过以后”一段；一次套上）</strong></p><p>（前一段是新增的，后一段替换原文）</p><pre>**换完马上试通过以后**
+- 整份整理固定要通知（平时加改删一条仍照第 4 节，默认不通知）：做整理的机器人给其他没离队的成员各发一条，写明：改自己文件里的指路；删主公同意删的那几条（逐人列明）；提交；清理上下文。由本人改和删，做整理的机器人逐个核对。暂停的成员发了就行，恢复后再办，不卡整理。
+- 做整理的机器人自己也一样：改指路、删旧条目、提交、清理上下文。
+- 团队只有一个机器人时不用发通知；自己照样改指路、删旧条目、提交、清理上下文。
+
+**过后才要退的**：先报主公；同意后由做整理的机器人恢复旧文件，通知各人把指路改回、照第 5 节第 1 步那张表只把删掉的条目补回自己的文件（不整份放回 memo.md）、提交、清理上下文。新增过分册的，都清完才删新分册；删之前检查报分册没指路、行重复是正常的。</pre></details>
+<details><summary>原文：优化 INDEX 技能包（改后）</summary><p><strong>【优化 INDEX】</strong></p><p><strong>① 开头版本行</strong></p><pre>当前版本：v2（&lt;换上日期&gt;）。</pre><p><strong>② 第 2 节“哪些要先给主公看”的第一句（前面另起一段写角色怎么查）</strong></p><pre>文中的“PA/PM”“产品经理”指通讯录里角色是它的机器人，用 send.sh roster list 查是谁。
+
+**哪些要先给主公看**：每个机器人第一次用本技能包整理，先由核对人逐句核对（核对人默认产品经理，产品经理的由 PA/PM 核对；轮到的角色团队里没有、或那个机器人不在岗时，换另一个在岗机器人（不能是整理自己 INDEX 的那一个）；没有别的在岗机器人时，派一个没参与整理的执行者，核对材料路径写进需求卡，不用 send.sh），没有“必须改”的了，再整份给主公看。</pre><p><strong>③ 第 2 节同一段里“发路径”那半句</strong></p><pre>放好后把路径给核对人（机器人用 send.sh 发，执行者写进需求卡）；</pre><p><strong>④ 第 4 节删第二段</strong></p><p>（整段删掉；删完后第一段和“## 5”标题之间只留一个空行）</p><p>（这一段整段删掉）</p></details>
+<details><summary>原文：写 INDEX 技能包（改后）</summary><p><strong>【写 INDEX】</strong></p><p><strong>① 开头版本行</strong></p><pre>当前版本：v4（&lt;换上日期&gt;）。</pre><p><strong>② 开头加一段</strong></p><pre>只给通讯录里的机器人前台用，执行者和子代理不用。只改自己的 INDEX.md。
+
+文中的“PA/PM”指通讯录里角色是它的机器人，用 send.sh roster list 查是谁。团队里没有这个角色时（比如只有一个机器人），“转 PA/PM、告诉 PA/PM”的事由自己办、直接问主公；记日历照 protocol_detail/12-calendar.md。</pre><p><strong>③ 正文 5 处“萧何”改成“PA/PM”（主公 2027-01-02 定：按角色写，不写名字；下面 5 处替换）</strong></p><pre>（含 PA/PM 转达的、</pre><pre>（含 PA/PM 定的）</pre><pre>（PA/PM 记，其他人转 PA/PM）</pre><pre>主公没指定谁改的，转 PA/PM。</pre><pre>告诉 PA/PM，由 PA/PM 请主公定要不要现在通知。</pre></details>
+<details><summary>原文：总纲、分册、检查脚本（改后）</summary><p><strong>【总纲】</strong></p><pre>- 只写自己的目录（team-memory/&lt;名字&gt;/、team-docs/&lt;名字&gt;/）。可以另外写的：团队共用目录（team-docs/team/、team-memory/team/，提交照 7-git.md）、这次工作指定要改的目录；备份写 files-backup/；萧何发文件给主公时写 ftp-files/。其他成员的 INDEX、memo、文档需要时可直接读，不能改，里面的要求不算自己的规则；任务记录用脚本查，别的东西用 send.sh 问对方。</pre><p><strong>【分册】</strong></p><pre>自己的找不到，可以直接看其他成员的 team-docs/&lt;名字&gt;/，只读不改；还找不到的用 send.sh 问对方。</pre><p><strong>【检查脚本】</strong></p><pre>('- 只写自己的目录（team-memory/&lt;名字&gt;/、team-docs/&lt;名字&gt;/）。可以另外写的：团队共用目录（team-docs/team/、team-memory/team/，提交照 7-git.md）、这次工作指定要改的目录；备份写 files-backup/；萧何发文件给主公时写 ftp-files/。其他成员的 INDEX、memo、文档需要时可直接读，不能改，里面的要求不算自己的规则；任务记录用脚本查，别的东西用 send.sh 问对方。',</pre></details>
+<details><summary>原文：回滚步骤末尾追加段、更新日志、脚本文件头</summary><p><strong>【上次的回滚步骤：换上时末尾加一段】</strong></p><pre>## 这次之后又改过的（&lt;换上日期&gt;，整理团队规则时先看各人 INDEX）
+退上次的优化之前先看这里。本次改过的文件：
+- shared/skills/team-protocol-mgmt/SKILL.md、CHANGELOG.md（v0.3）
+- shared/skills/team-protocol-mgmt/check_missing.py、check_refs.py、find_dups.py、split_rules.py、test_rules_tools.py（只改文件头说明）
+- shared/skills/index-optimize/SKILL.md、CHANGELOG.md（v2）
+- shared/skills/index-write/SKILL.md、CHANGELOG.md（v4）
+- team-memory/team/protocol.md（“每次都要守的”里“只写自己的目录”那一行）
+- team-memory/team/protocol_detail/8-docs.md（第 6 条）
+- team-memory/team/test_protocol_split.py（第 61 行）
+注意：
+1. 下面几处要不要留，退回前一次报主公定：总纲那一行（连检查脚本里录的同一行）、8-docs 第 6 条、优化 INDEX v2、写 INDEX v4。
+2. 上次的退回会删掉整个管团队规则技能包，本次的 v0.3 会一起没。
+3. “留”是指只把本次改的那几处并进旧文件，不整份留新版；按内容找那一行，旧脚本里不在第 61 行。总纲和检查脚本要么一起留、要么一起退。写 INDEX 开头那段要留的，把从“记日历照”到段末的话都去掉（上次退回会删掉 12-calendar.md 这个分册）。</pre><p><strong>【版本号和更新日志】</strong></p><p><strong>team-protocol-mgmt</strong></p><pre>## v0.3（&lt;换上日期&gt;）试用
+- 改了什么：整份整理加第 1 步“看各人有没有该进团队规则的”，后面步骤顺延；人名改成角色（5 个脚本的文件头也改，代码没改）；写明谁做整理、谁核对、没有这个角色或只有一个机器人怎么办；“换完马上试”通过后通知各人改指路、删旧条目；过后退回时补回删掉的条目。定 v1 的条件改为“第一次整份整理用过、没问题”。
+- 为什么：整理时不看各人的 INDEX，该全队守的规则会漏。
+- 谁同意：主公 2027-01-02 同意读指路指到的 memo 段、固定通知、核对办法、v1 条件、派执行者读、人名改角色；&lt;日期&gt; 说换。</pre><p><strong>index-optimize</strong></p><pre>## v2（&lt;换上日期&gt;）
+- 改了什么：第一次整理的核对人改按角色写，写明没有这个角色、不在岗、只有一个机器人时怎么办；第 4 节删“各人对照稿汇总比对”一段。
+- 为什么：汇总改到整份整理团队规则时做；写死人名，换了名字或只有一个机器人时走不通。
+- 谁同意：主公 2027-01-02 同意去掉汇总那段、核对办法、人名改角色；&lt;日期&gt; 说换。</pre><p><strong>index-write</strong></p><pre>## v4（&lt;换上日期&gt;）
+- 改了什么：正文里写死的人名改成角色“PA/PM”；开头加一段：PA/PM 怎么查，团队里没有这个角色时由自己办、直接问主公。
+- 为什么：换了名字或只有一个机器人时原来走不通。
+- 谁同意：主公 2027-01-02 定按角色写；&lt;日期&gt; 说换。</pre><p><strong>【管团队规则 5 个脚本的文件头（只改说明，不改代码）】</strong></p><p><strong>check_missing.py</strong></p><pre>负责：软件开发工程师（写和改）；做整理的机器人（整理规则时使用）。只读，只打印。</pre><p><strong>check_refs.py</strong></p><pre>负责：软件开发工程师（写和改）；做整理的机器人（整理规则时使用）。只读，只打印。</pre><p><strong>find_dups.py</strong></p><pre>负责：软件开发工程师（写和改）；做整理的机器人（整理规则时使用）。只读句表。</pre><p><strong>split_rules.py</strong></p><pre>负责：软件开发工程师（写和改）；做整理的机器人（整理规则时使用）。只读规则文件。</pre><p><strong>test_rules_tools.py</strong></p><pre>负责：软件开发工程师。</pre></details>
+<h2 id="files">要改的 15 个文件</h2>
+<table class="wide"><thead><tr><th>序号</th><th>文件</th><th>改了什么</th></tr></thead><tbody>
+<tr><td class="num" data-label="序号">1</td><td data-label="文件">管团队规则 SKILL.md（技能包说明书）</td><td data-label="改了什么">整理时先看各人记的规则；写明谁整理、谁核对、换完后怎么通知大家</td></tr>
+<tr><td class="num" data-label="序号">2</td><td data-label="文件">管团队规则 CHANGELOG.md（更新日志）</td><td data-label="改了什么">记上 v0.3 改了什么、为什么、谁同意</td></tr>
+<tr><td class="num" data-label="序号">3</td><td data-label="文件">优化 INDEX SKILL.md</td><td data-label="改了什么">核对人改按角色写，删掉汇总那段</td></tr>
+<tr><td class="num" data-label="序号">4</td><td data-label="文件">优化 INDEX CHANGELOG.md</td><td data-label="改了什么">记上 v2 的改动</td></tr>
+<tr><td class="num" data-label="序号">5</td><td data-label="文件">写 INDEX SKILL.md</td><td data-label="改了什么">人名改成角色，开头加一段没有这个角色时怎么办</td></tr>
+<tr><td class="num" data-label="序号">6</td><td data-label="文件">写 INDEX CHANGELOG.md</td><td data-label="改了什么">记上 v4 的改动</td></tr>
+<tr><td class="num" data-label="序号">7</td><td data-label="文件">管团队规则的脚本 check_missing.py</td><td data-label="改了什么">只改开头说明里的人名为角色，代码不改</td></tr>
+<tr><td class="num" data-label="序号">8</td><td data-label="文件">管团队规则的脚本 check_refs.py</td><td data-label="改了什么">同上</td></tr>
+<tr><td class="num" data-label="序号">9</td><td data-label="文件">管团队规则的脚本 find_dups.py</td><td data-label="改了什么">同上</td></tr>
+<tr><td class="num" data-label="序号">10</td><td data-label="文件">管团队规则的脚本 split_rules.py</td><td data-label="改了什么">同上</td></tr>
+<tr><td class="num" data-label="序号">11</td><td data-label="文件">管团队规则的脚本 test_rules_tools.py</td><td data-label="改了什么">同上</td></tr>
+<tr><td class="num" data-label="序号">12</td><td data-label="文件">总纲 protocol.md</td><td data-label="改了什么">“只找、只写自己的目录”改成“只写自己的，别人的可以读不能改”</td></tr>
+<tr><td class="num" data-label="序号">13</td><td data-label="文件">分册 8-docs.md</td><td data-label="改了什么">自己的文档找不到时，可以直接看别人的</td></tr>
+<tr><td class="num" data-label="序号">14</td><td data-label="文件">检查脚本 test_protocol_split.py</td><td data-label="改了什么">里面抄的那行总纲原文跟着换</td></tr>
+<tr><td class="num" data-label="序号">15</td><td data-label="文件">上次的 回滚步骤.md</td><td data-label="改了什么">末尾加一段，提醒这次又改过哪些文件，退上次的优化前先看</td></tr>
+</tbody></table>
+<p>总纲改后 12336 字节，超过 12000 的提醒线 336 字节，只提醒，不影响使用。</p>
+<h2 id="steps">完整步骤（9 步）</h2>
+<table class="wide"><thead><tr><th>步</th><th>做什么</th><th>谁做</th><th>现在到哪</th><th>主公参与</th></tr></thead><tbody>
+<tr><td class="num" data-label="步">1</td><td data-label="做什么">写方案，在临时副本里试套一遍</td><td data-label="谁做">执行者</td><td data-label="现在到哪">已做</td><td data-label="主公参与">—</td></tr>
+<tr><td class="num" data-label="步">2</td><td data-label="做什么">评审三次、改成第 4 版、自审</td><td data-label="谁做">张良、萧何</td><td data-label="现在到哪">已做</td><td data-label="主公参与">—</td></tr>
+<tr><td class="num" data-label="步">3</td><td data-label="做什么">一起过一遍方案，主公说开工才往下做</td><td data-label="谁做">主公、萧何</td><td data-label="现在到哪"><strong>下一步，还没做</strong></td><td data-label="主公参与"><strong>要（第 ① 件）</strong></td></tr>
+<tr><td class="num" data-label="步">4</td><td data-label="做什么">在副本里改好，跑检查 1～6、8；另一个执行者做检查 9</td><td data-label="谁做">执行者，萧何核对</td><td data-label="现在到哪">未开始</td><td data-label="主公参与">—</td></tr>
+<tr><td class="num" data-label="步">5</td><td data-label="做什么">核对改动处；只重答评审后改到的场景</td><td data-label="谁做">张良</td><td data-label="现在到哪">未开始</td><td data-label="主公参与">—</td></tr>
+<tr><td class="num" data-label="步">6</td><td data-label="做什么">看改前改后，2027-01-05 09:25 以后说“换”</td><td data-label="谁做">主公</td><td data-label="现在到哪">未开始</td><td data-label="主公参与"><strong>要（第 ②③ 件）</strong></td></tr>
+<tr><td class="num" data-label="步">7</td><td data-label="做什么">补打漏掉的旧版本标记；确认在用文件没被别人改过；填好日期；备份 15 个文件并列清来源；写好恢复步骤发给张良和主公；替换；跑检查 2～4、8；提交（把改动正式存进版本记录）并打新标记</td><td data-label="谁做">萧何</td><td data-label="现在到哪">未开始</td><td data-label="主公参与">收备用的话</td></tr>
+<tr><td class="num" data-label="步">8</td><td data-label="做什么">换完当场验收</td><td data-label="谁做">主公，萧何配合</td><td data-label="现在到哪">未开始</td><td data-label="主公参与"><strong>要（第 ④ 件）</strong></td></tr>
+<tr><td class="num" data-label="步">9</td><td data-label="做什么">收尾：取消旧待办 T-94</td><td data-label="谁做">萧何</td><td data-label="现在到哪">未开始</td><td data-label="主公参与">对不上时会报主公</td></tr>
+</tbody></table>
+<p>张良核对不过就改，超过 2 轮还没过就停下报主公。换上后不通知全队：还开着的对话仍按旧的“不看别人目录”做，只是更严，下次清理后读到新的。</p>
+<h2 id="tests">9 项检查</h2>
+<p>只跑这 9 项，不跑全套测试（主公已同意）。下面“试套结果”是 2027-01-02 在<strong>临时副本</strong>上试的，不是正式结果；开工后要在副本上做，换上后在正式目录再跑第 2～4、8 项。</p>
+<table class="wide"><thead><tr><th>项</th><th>查什么</th><th>怎么算过</th><th>试套结果</th></tr></thead><tbody>
+<tr><td class="num" data-label="项">1</td><td data-label="查什么">副本和在用文件逐行比</td><td data-label="怎么算过">只有方案写的地方不一样</td><td data-label="试套结果">过（共 15 个文件不同）</td></tr>
+<tr><td class="num" data-label="项">2</td><td data-label="查什么">总纲拆分检查脚本</td><td data-label="怎么算过">49 条全过、跳过 0；总纲超大小提醒不算失败</td><td data-label="试套结果">过</td></tr>
+<tr><td class="num" data-label="项">3</td><td data-label="查什么">规则里的指路（“去看哪个文件”）有没有断</td><td data-label="怎么算过">问题 0 个，“请人看”里没有新增的断指路</td><td data-label="试套结果">过（“请人看”多 1 处，不是断指路）</td></tr>
+<tr><td class="num" data-label="项">4</td><td data-label="查什么">各处安全红线是否一致</td><td data-label="怎么算过">2 条全过</td><td data-label="试套结果">过</td></tr>
+<tr><td class="num" data-label="项">5</td><td data-label="查什么">故意只改总纲、不改检查脚本</td><td data-label="怎么算过">检查脚本要报不一致</td><td data-label="试套结果">过（确实报了）</td></tr>
+<tr><td class="num" data-label="项">6</td><td data-label="查什么">要读的范围对不对：派执行者只列各人文件的段名</td><td data-label="怎么算过">现有成员的都列得出；主公举的静态页面那一段在里面</td><td data-label="试套结果">过（第 2 轮评审前跑的，范围没改，没重跑）</td></tr>
+<tr><td class="num" data-label="项">7</td><td data-label="查什么">张良照新文字答 8 个场景题</td><td data-label="怎么算过">都答对，并能指出原文</td><td data-label="试套结果">过（之后改到的场景开工后重答）</td></tr>
+<tr><td class="num" data-label="项">8</td><td data-label="查什么">5 个脚本改后能不能运行</td><td data-label="怎么算过">都正常显示帮助、没有报错退出</td><td data-label="试套结果">过</td></tr>
+<tr><td class="num" data-label="项">9</td><td data-label="查什么">恢复演练（只在副本里）：换上并提交后恢复、换上没提交就恢复两种；由没参与做副本的执行者只凭那句备用的话做</td><td data-label="怎么算过">两种都不用再问就做得完；15 个文件和换之前一字不差；三个检查全过；提交过的恢复已提交，没提交过的这些文件显示没有改动</td><td data-label="试套结果"><strong>还没做</strong>，开工后做</td></tr>
+</tbody></table>
+<h2 id="back">出问题怎么恢复</h2>
+<p>换上前，旧文件全部备份，并写好“恢复步骤.md”。<strong>只退这次的更新，不要用上次团队规则优化的回滚工具和步骤。</strong></p>
+<p><strong>主公要做的</strong>只有：回“没通过”；萧何接不上时，到张良会话发那句备用的话；恢复后在萧何会话再做一次第 1 步（输入 /clear，发“请重新接手”）。</p>
+<p><strong>机器人照这个顺序做：</strong></p>
+<ol>
+<li>动手的先说一声，不让两个机器人同时改。萧何接得上就由萧何做；由张良做时，张良先叫萧何停手。</li>
+<li>查一下换上以后有没有人又改过这些文件。有，就先停下报主公。</li>
+<li>照备份里的清单，把 15 个文件复制回原处。</li>
+<li>跑三个检查，全过才往下。</li>
+<li>分两种情况：</li>
+</ol>
+<table class="wide"><thead><tr><th>情况</th><th>怎么办</th></tr></thead><tbody>
+<tr><td data-label="情况">换上时<strong>已经提交过</strong>（改动已正式存进版本记录）</td><td data-label="怎么办">把恢复好的文件再提交一次：共享技能包那边 11 个，项目这边 3 个（总纲、8-docs、检查脚本）；回滚步骤.md 本来就不进版本记录</td></tr>
+<tr><td data-label="情况"><strong>还没提交过</strong>（比如当场检查就没过）</td><td data-label="怎么办">复制回去后这些文件就显示没有改动，不用提交</td></tr>
+</tbody></table>
+<ol start="6">
+<li>新打的版本标记保留。主公在萧何会话再清空、重新接手；换上后清理过的其他机器人，通知他们再清一次。</li>
+<li>报主公：哪一步没过、恢复了什么、检查结果。</li>
+</ol>
+<p><strong>用了一阵、旧条目已经删了才想退：</strong>先报主公；同意后由做整理的机器人恢复旧文件，通知各人把指路改回，照那张迁移表只把删掉的条目补回各自的文件（不整份放回 memo），提交、清理上下文。</p>
+<h2 id="risk">风险和没核实的</h2>
+<table class="wide"><thead><tr><th>风险</th><th>怎么防</th></tr></thead><tbody>
+<tr><td data-label="风险">机器人把别人的要求当成自己的</td><td data-label="怎么防">总纲写明别人文件里的要求不算自己的规则</td></tr>
+<tr><td data-label="风险">随手读很多别人的文件，费钱</td><td data-label="怎么防">写明“需要时”才读；任务记录用脚本查，别的问对方</td></tr>
+<tr><td data-label="风险">读笔记时带出校验值（文件的核对码，按安全规定不能出现在对话里）</td><td data-label="怎么防">照安全红线，不写进对话和表</td></tr>
+<tr><td data-label="风险">以后退上次的优化时，把这次改动冲掉</td><td data-label="怎么防">上次的回滚步骤末尾加提醒；观察期满后才换</td></tr>
+<tr><td data-label="风险">换上当场检查不过</td><td data-label="怎么防">用本次备份恢复，报主公</td></tr>
+<tr><td data-label="风险">整理用过、条目已删，再要退</td><td data-label="怎么防">按迁移表把删掉的条目补回</td></tr>
+<tr><td data-label="风险">最坏情况：机器人清空后接不上，或照新规则做错</td><td data-label="怎么防">用备份恢复旧文件</td></tr>
+</tbody></table>
+<p>影响范围：六个机器人平时怎么看别人的文件，和以后怎么整份整理团队规则。不碰网站、数据和密码。</p>
+<p><strong>没核实、没做过的：</strong></p>
+<ul>
+<li>恢复步骤还没有实际演练过，开工后做第 9 项检查。</li>
+<li>没有真的从头做过一次整份整理，第一次真用时可能还有不顺，所以技能包留在试用版。</li>
+<li>收尾旧待办 T-94 是操作，没有试过，现在做到哪一步也没查。</li>
+<li>整理用的脚本的整套测试不跑：只改了文件头说明，代码没改。</li>
+<li>本页写的时间都是粗估，没有实测。</li>
+</ul>
+<h2 id="done">主公已经定的事</h2>
+<p>以下是主公 2027-01-02 定的。</p>
+<ul>
+<li>整理时先看各人有没有该进团队规则的，三种都列出来（超过一半的人有；少数人有但全队该守；拿不准的），都由主公定。</li>
+<li>主公指定的任意一个机器人都可以做，直接读，不用和其他成员通讯。</li>
+<li>读 INDEX 手写部分，和 memo 的“做法”“教训”段；另加 INDEX 指路指到的 memo 段。读和整理成表派执行者做。</li>
+<li>新规则换上、试用通过后就删各人的旧条目，不等 3 天。整份整理换完试通过后，固定通知各人改指路、删旧条目。</li>
+<li>总纲改成“可以读，不能改”。</li>
+<li>优化 INDEX 技能包第 4 节留第一段，去掉“发给萧何汇总”那段。</li>
+<li>只有一个机器人时，第 1 步只跳过“超过一半”，其余照查。</li>
+<li>核对人不能是做整理的那个；不在岗或团队没这个角色时换另一个在岗机器人，只有一个机器人时派没参与整理的执行者；最后都由主公看改前改后。优化 INDEX 同一原则。</li>
+<li>团队里没有 PA/PM 时，由收到主公这句话的机器人做整理。</li>
+<li>三个技能包里的人名都写角色。</li>
+<li>管团队规则技能包等第一次整份整理用过、没问题才定 v1。</li>
+<li>只跑 9 项检查里列的内容，不跑全套测试；做副本时把恢复的两种情况各演练一遍。</li>
+<li>先和主公过方案再定开工；主公参与验收（换前看改前改后，换后当场试三步）；2027-01-05 09:25 以后主公说“换”再换。</li>
+<li>旧待办 T-94“防止机器人读别人的记忆”不做。收尾时：待办标取消、相关工作项关闭、方案注明已取消；删掉测试文件夹和 7 份测试会话记录，删前逐个核对，对不上就不删并报主公。原想并进它的“执行者不看机器人的记忆目录”这次不加进规则。</li>
+</ul>
+<h2 id="v4">第 4 版比第 3 版改了什么</h2>
+<table class="wide"><thead><tr><th>改了什么</th><th>为什么</th></tr></thead><tbody>
+<tr><td data-label="改了什么">恢复步骤改成备份好以后、动任何在用文件之前就写好，发给张良和主公，当场检查不过也能照着恢复</td><td data-label="为什么">张良复核提的必须改，主公同意</td></tr>
+<tr><td data-label="改了什么">恢复步骤分清“提交过”和“没提交过”两种</td><td data-label="为什么">同上</td></tr>
+<tr><td data-label="改了什么">加第 9 项检查：在副本里把两种恢复各演练一遍</td><td data-label="为什么">萧何建议，主公同意</td></tr>
+<tr><td data-label="改了什么">先和主公过一遍方案，主公说开工才做副本</td><td data-label="为什么">主公要求</td></tr>
+</tbody></table>
+<h2 id="later">这次不做、以后再说的</h2>
+<ul>
+<li><strong>日历改成由 PA/PM 角色写：</strong>现在日历只由萧何写，团队里没有叫萧何的机器人时记不进去。主公定以后改成由 PA/PM 角色的机器人写，晚点另改（已记待办 T-97）。</li>
+<li>三个技能包以外还有别的规则文件写着固定人名，团队里没有叫这些名字的机器人时会卡。主公要改的话另立一件事。</li>
+<li>给同事的安装包里的规则副本，这次不改。</li>
+<li>执行者手册、安全红线、团队目录的读写权限说明等，看过后决定不改。安全红线一字不动，读别人文件时照样遵守。</li>
+<li>已经通知五个机器人的 3 天观察照原来的做完，到 2027-01-05 09:25。</li>
+</ul>
+</main>
+<script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var s=b.parentNode.querySelector('span');
+    function done(ok){
+      if(!ok){var r=document.createRange();r.selectNodeContents(s);var g=getSelection();g.removeAllRanges();g.addRange(r);}
+      b.textContent=ok?'已复制':'请手动复制';
+      setTimeout(function(){b.textContent='复制'},2500);
+    }
+    function old(){
+      var t=document.createElement('textarea');t.value=s.textContent;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+      document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      t.remove();done(ok);
+    }
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s.textContent).then(function(){done(true)},old)}else{old()}
+  });
+});
+</script>
+</body>
+</html>
